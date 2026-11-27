@@ -1,0 +1,45 @@
+// Pruebas de estructura de index.html (contenido y piezas de la página).
+// Ejecutar desde la raíz del proyecto con:  node --test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8');
+const js = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
+
+const constante = (nombre) => {
+  const ini = js.indexOf('const ' + nombre + ' = [');
+  assert.ok(ini >= 0, 'No encontré ' + nombre);
+  const fin = js.indexOf('\n];', ini) + 3;
+  return new Function(js.slice(ini, fin) + '\nreturn ' + nombre + ';')();
+};
+
+test('el script de la página compila sin errores de sintaxis', () => {
+  assert.doesNotThrow(() => new Function(js));
+});
+
+test('cada una de las 7 zonas tiene al menos un video', () => {
+  const VIDEOS = constante('VIDEOS');
+  assert.equal(VIDEOS.length, 7);
+  VIDEOS.forEach((v, i) => assert.match(v, /<a href="https:\/\//, 'Zona ' + (i + 1) + ' sin video'));
+});
+
+test('los enlaces de video abren en otra pestaña', () => {
+  const VIDEOS = constante('VIDEOS');
+  const enlaces = VIDEOS.join('').match(/<a [^>]*>/g);
+  enlaces.forEach((a) => assert.match(a, /target="_blank"/, a));
+});
+
+test('el tutor con IA y la voz ya no están en la página', () => {
+  for (const s of ["use('sample')", "use('tts')", "use('dictation')", 'htmlTutor', 'enviarTutor', 'PROMPT_TUTOR']) {
+    assert.ok(!js.includes(s), 'Todavía aparece: ' + s);
+  }
+  assert.ok(!/\.chat\{/.test(html), 'Quedan estilos del chat');
+});
+
+test('Tuli da una pista en cada zona y saluda en el tablero', () => {
+  assert.equal(constante('TULI_PISTA').length, 7);
+  assert.ok(js.includes('tuliHTML(TULI_PISTA[i])'), 'La zona no muestra la pista de Tuli');
+  assert.match(js, /\? TULI_HOLA\s*:/, 'El tablero no usa TULI_HOLA');
+});

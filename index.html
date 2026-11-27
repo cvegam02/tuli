@@ -49,13 +49,6 @@ details{margin:10px 0} summary{cursor:pointer;color:var(--cobre2);font-weight:80
 .barra div{height:100%;background:var(--menta)}
 .tabla{width:100%;border-collapse:collapse}
 .tabla td,.tabla th{padding:8px;border-bottom:2px solid var(--linea);text-align:left}
-.chat{background:#fff;border:2px solid var(--tinta);border-radius:12px;height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px}
-.msg{max-width:85%;padding:10px 13px;border-radius:12px;white-space:pre-wrap;border:2px solid var(--tinta)}
-.msg.user{align-self:flex-end;background:var(--cobre);color:#fff}
-.msg.assistant{align-self:flex-start;background:#F6E7B8}
-.chat-in{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.chat-in input,.nombre-in{font-family:'Nunito',sans-serif;font-size:17px;padding:9px 11px;border-radius:10px;border:2px solid var(--tinta);background:#fff;min-width:0}
-.chat-in input{flex:1}
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(236,232,255,.85))}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.25),transparent 70%);pointer-events:none}
 .hero h2{font-size:28px;margin-top:2px}
@@ -64,8 +57,6 @@ details{margin:10px 0} summary{cursor:pointer;color:var(--cobre2);font-weight:80
 .bloque.ejemplo{background:linear-gradient(135deg,rgba(22,166,122,.09),rgba(255,255,255,.7));border-color:rgba(22,166,122,.22)}
 .bloque.video{background:linear-gradient(135deg,rgba(255,181,71,.13),rgba(255,255,255,.7));border-color:rgba(255,181,71,.32)}
 .bloque.codigo{background:linear-gradient(135deg,rgba(108,92,231,.11),rgba(255,255,255,.7));border-color:rgba(108,92,231,.25)}
-.tglobo{background:rgba(255,255,255,.88);border:1px solid rgba(23,33,59,.08);border-radius:18px 18px 18px 6px;box-shadow:0 6px 18px rgba(23,33,59,.06)}
-.tcara{background:linear-gradient(160deg,#E3EAFF,#F3E8FF);border:none;border-radius:18px}
 .progreso-ej{display:flex;align-items:center;gap:12px;margin:28px 0 12px}
 .progreso-ej h3{margin:0;flex:0 0 auto}
 .progreso-ej .barra{flex:1;margin:0;height:10px;border:none;background:var(--linea)}
@@ -96,7 +87,6 @@ details{margin:10px 0} summary{cursor:pointer;color:var(--cobre2);font-weight:80
 .placa{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;text-align:center;margin-bottom:6px}
 .escena{background:linear-gradient(160deg,#E3EAFF,#F3E8FF);border:1px solid rgba(23,33,59,.06);border-radius:20px;padding:12px 10px 4px;display:flex;justify-content:center}
 .tuli-svg{width:180px;height:auto;display:block}
-.tuli-svg.mini{width:64px}
 .tuli-img{height:auto;aspect-ratio:7/10;background-repeat:no-repeat;background-position:50% 41%;background-size:315.6% auto}
 .tuli-img.mini{width:52px;height:auto;aspect-ratio:7/10}
 .nivel-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-weight:800}
@@ -155,8 +145,9 @@ details{margin:10px 0} summary{cursor:pointer;color:var(--cobre2);font-weight:80
 .cabecera-unidad{display:flex;gap:14px;align-items:center}
 .cabecera-unidad .tuli-svg{width:88px;flex:0 0 auto}
 .tuli{display:flex;gap:12px;align-items:center;margin:12px 0}
-.tcara{flex:0 0 auto;width:74px;height:74px;border:2px solid var(--tinta);border-radius:12px;background:#E7D9B2;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tglobo{background:#fff;border:2px solid var(--tinta);border-radius:14px 14px 14px 4px;padding:10px 14px;flex:1;font-size:16px}
+.tcara{flex:0 0 auto;width:74px;height:74px;border-radius:18px;background:linear-gradient(160deg,#E3EAFF,#F3E8FF);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tglobo{background:rgba(255,255,255,.88);border:1px solid rgba(23,33,59,.08);border-radius:18px 18px 18px 6px;box-shadow:0 6px 18px rgba(23,33,59,.06);padding:10px 14px;flex:1;font-size:16px}
+.panel-globo{margin-top:12px;border-radius:6px 18px 18px 18px}
 .video{font-size:15px}
 .video a{color:var(--cobre2);font-weight:800}
 .recompensa{text-align:center}
@@ -174,6 +165,31 @@ details{margin:10px 0} summary{cursor:pointer;color:var(--cobre2);font-weight:80
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @keyframes parpadeo{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---------- Ejercicios nuevos ---------- */
+.asig{margin:10px 0}
+.asig-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.asig-fila:last-child{border-bottom:0}
+.asig-txt{flex:1 1 170px;font-weight:800}
+.asig-ops{display:flex;flex-wrap:wrap;gap:6px}
+.op{font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;color:var(--tinta);background:rgba(255,255,255,.85);border:1px solid rgba(23,33,59,.15);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.op.sel{background:rgba(108,92,231,.14);border-color:var(--cobre);color:var(--cobre2)}
+.op.mal{background:rgba(239,91,91,.1);border-color:var(--ladrillo);color:var(--ladrillo)}
+.pasos-lista{margin:10px 0;padding-left:26px}
+.pasos-lista li{margin:6px 0;font-weight:700}
+.hueco{display:inline-block;min-width:110px;padding:0 8px;border-bottom:3px solid var(--cobre);color:var(--cobre2);text-align:center}
+.hueco.mal{border-color:var(--ladrillo);color:var(--ladrillo)}
+.lineas{display:grid;gap:6px;margin:10px 0}
+.linea{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;color:var(--tinta);background:rgba(255,255,255,.85);border:1px solid rgba(23,33,59,.12);border-radius:12px;padding:10px 12px;min-height:46px;cursor:pointer}
+.linea .ln{flex:0 0 auto;min-width:1.4em;text-align:right;color:var(--gris);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.lineas.codigo .linea{background:#FFFCF2;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:400}
+.lineas.codigo .lc{white-space:pre}
+.linea.revisada{opacity:.5}
+.linea.revisada .lc{text-decoration:line-through}
+.opts.vf{grid-template-columns:1fr 1fr}
+.opts.predecir{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.opts.predecir button{padding:8px;display:flex}
+.opts.predecir .mini-term{flex:1}
+.mini-term{margin:0;background:var(--tinta2);color:#E9E1CC;border-radius:10px;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.45;white-space:pre}
 /* ---------- Editor de código (modal) ---------- */
 .cm-overlay{position:fixed;inset:0;background:rgba(31,42,68,.6);display:flex;align-items:center;justify-content:center;padding:12px;z-index:100}
 .cm-win{background:var(--papel);border:none;border-radius:22px;box-shadow:0 30px 80px rgba(11,18,36,.35);width:min(1200px,100%);height:min(780px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);overflow:hidden}
@@ -257,7 +273,8 @@ const UNIDADES = [
     {t:"quiz", q:"Regla: si el animal tiene alas, va en la caja A. Si no tiene alas, va en la caja B. Un pingüino no vuela, pero sí tiene alas. ¿En qué caja va?", o:["Caja A","Caja B","No va a ninguna"], a:0},
     {t:"quiz", q:"Una lavadora recibe ropa sucia, la lava con agua y jabón, y la seca. ¿Cuál es el proceso?", o:["La ropa sucia","Lavar y secar la ropa","La ropa limpia"], a:1},
     {t:"quiz", q:"Un amigo dice: 'programar es lo mismo que jugar videojuegos'. ¿Qué le responderías?", o:["No es lo mismo: programar es escribir instrucciones que la computadora sigue","Sí, es lo mismo","Programar es apagar la computadora"], a:0},
-    {t:"quiz", q:"Quieres que un robot dibuje un cuadrado. ¿Qué le tienes que dar?", o:["Una lista de instrucciones exactas, como avanzar y girar","Solo la palabra cuadrado","Un dibujo terminado del cuadrado"], a:0}
+    {t:"quiz", q:"Quieres que un robot dibuje un cuadrado. ¿Qué le tienes que dar?", o:["Una lista de instrucciones exactas, como avanzar y girar","Solo la palabra cuadrado","Un dibujo terminado del cuadrado"], a:0},
+    {t:"clasificar", q:"Una máquina hace pan. Clasifica cada cosa: ¿es entrada, proceso o salida?", grupos:["Entrada","Proceso","Salida"], items:[{x:"🌾 Harina",g:0},{x:"💧 Agua",g:0},{x:"🌀 Mezclar y hornear",g:1},{x:"🍞 Pan recién hecho",g:2}], e:"Lo que entra es la harina y el agua. La máquina mezcla y hornea. Lo que sale es el pan."}
   ],
   evaluacion: [
     {q:"Escribes 'avanzar' en tu programa, pero la computadora no hace nada. ¿Cuál es la causa más probable?", o:["La instrucción está mal escrita o no existe","La computadora está cansada","Avanzar no sirve para nada"], a:0, e:"Si la instrucción está mal escrita, la computadora no la entiende."},
@@ -280,7 +297,8 @@ const UNIDADES = [
     {t:"orden", q:"Ordena los pasos para vestirte.", pasos:["Ponte la playera","Ponte el pantalón","Amarra tus zapatos"]},
     {t:"quiz", q:"Tu amiga escribe: 'tomar cereal, comer'. ¿Por qué eso no es un algoritmo completo?", o:["Le faltan pasos, como tomar un tazón y servir el cereal","Tiene muy pocas letras","El cereal no es comida"], a:0},
     {t:"orden", q:"Ordena los pasos para preparar cereal.", pasos:["Toma un tazón","Sirve el cereal","Agrega leche","Come con tu cuchara"]},
-    {t:"quiz", q:"Esta receta de cereal con leche tiene los pasos en desorden: 1) Agregar leche al tazón, 2) Tomar un tazón, 3) Servir el cereal, 4) Comer. ¿Cuál paso está fuera de lugar?", o:["Agregar leche al tazón","Servir el cereal","Comer"], a:0}
+    {t:"quiz", q:"Esta receta de cereal con leche tiene los pasos en desorden: 1) Agregar leche al tazón, 2) Tomar un tazón, 3) Servir el cereal, 4) Comer. ¿Cuál paso está fuera de lugar?", o:["Agregar leche al tazón","Servir el cereal","Comer"], a:0},
+    {t:"completar", q:"Falta un paso para plantar una semilla. ¿Cuál va en el hueco?", lineas:["Hacer un hoyo en la tierra","___","Tapar con tierra","Regar"], o:["Cortar la flor","Poner la semilla en el hoyo","Comer la semilla"], a:1, e:"Sin poner la semilla, el algoritmo no sirve: no crecería nada."}
   ],
   evaluacion: [
     {q:"Un algoritmo dice: 1) Abrir la puerta, 2) Entrar, 3) Tocar el timbre. ¿Qué problema tiene?", o:["El paso 3 debería ir antes de entrar","No tiene ningún problema","Le falta el color de la puerta"], a:0, e:"Tocar el timbre tiene que ir antes de entrar, así que el orden está mal."},
@@ -303,7 +321,8 @@ const UNIDADES = [
     {t:"robot", q:"Nivel 2: ahora hay obstáculos (muros oscuros).", inicio:{r:4,c:0,d:0}, meta:{r:1,c:3}, muros:[[3,1],[2,2]], pista:"Sube 3 veces, gira a la derecha y avanza 3 veces."},
     {t:"quiz", q:"El robot mira hacia arriba. ¿Qué pasa con: Girar a la derecha, Girar a la derecha, Avanzar?", o:["Avanza hacia arriba","Avanza hacia abajo","Se queda en el mismo lugar"], a:1},
     {t:"robot", q:"Nivel 3: ahora la estrella está abajo a la derecha.", inicio:{r:4,c:0,d:0}, meta:{r:4,c:4}, muros:[], pista:"Gira a la derecha y avanza 4 veces."},
-    {t:"quiz", q:"Un robot mira hacia arriba. Quieres que llegue una casilla arriba y una a la derecha. ¿Cuál programa lo logra?", o:["Avanzar, Girar a la derecha, Avanzar","Girar a la derecha, Avanzar, Avanzar","Avanzar, Avanzar"], a:0}
+    {t:"quiz", q:"Un robot mira hacia arriba. Quieres que llegue una casilla arriba y una a la derecha. ¿Cuál programa lo logra?", o:["Avanzar, Girar a la derecha, Avanzar","Girar a la derecha, Avanzar, Avanzar","Avanzar, Avanzar"], a:0},
+    {t:"error", robot:true, q:"Este programa debía llevar al robot a la estrella, pero tiene un error. Toca el comando equivocado.", inicio:{r:4,c:0,d:0}, meta:{r:2,c:2}, muros:[], prog:["avanzar","avanzar","izquierda","avanzar","avanzar"], a:2, fix:"derecha", e:"Había que girar a la derecha. Con girar a la izquierda, el robot se sale de la cuadrícula."}
   ],
   evaluacion: [
     {q:"En una secuencia, si una instrucción da error, ¿qué pasa con las siguientes?", o:["Siguen ejecutándose","No se ejecutan, porque el camino se corta","Se ejecutan al azar"], a:1, e:"Como van una después de otra, un error corta la secuencia."},
@@ -326,7 +345,8 @@ const UNIDADES = [
     {t:"quiz", q:"Regla: si el semáforo está en rojo, me detengo; si no, sigo. El semáforo está en amarillo. ¿Qué hago?", o:["Me detengo","Sigo caminando","Me escondo"], a:1},
     {t:"quiz", q:"Regla del robot: Si hay una pared delante, entonces gira a la derecha. Delante NO hay pared. ¿Qué hace el robot?", o:["Gira a la derecha","Avanza sin girar","Se apaga"], a:1},
     {t:"quiz", q:"Si el semáforo está en rojo, me detengo. Estoy en una esquina, el semáforo está en rojo y no pasa ningún coche. ¿Qué hago?", o:["Me detengo","Sigo caminando","Corro"], a:0},
-    {t:"quiz", q:"Si llueve, llevo paraguas. Si hace sol, uso gorra. Hoy llueve y hace sol. ¿Qué llevo?", o:["Paraguas y gorra","Solo gorra","Nada"], a:0}
+    {t:"quiz", q:"Si llueve, llevo paraguas. Si hace sol, uso gorra. Hoy llueve y hace sol. ¿Qué llevo?", o:["Paraguas y gorra","Solo gorra","Nada"], a:0},
+    {t:"emparejar", q:"Une cada condición con lo que hay que hacer.", pares:[["Si llueve","llevo paraguas ☂️"],["Si hace frío","me pongo un suéter 🧥"],["Si tengo sed","tomo agua 💧"],["Si el semáforo está en rojo","me detengo 🛑"]], e:"Cada condición tiene su acción: si pasa algo, entonces hago esto."}
   ],
   evaluacion: [
     {q:"Si tengo hambre, entonces como. Si tengo sueño, entonces duermo. Tengo hambre y sueño. ¿Qué pasa?", o:["Como y duermo","Solo como","Ninguna de las dos"], a:0, e:"Las dos condiciones se cumplen, así que se hacen las dos cosas."},
@@ -349,7 +369,8 @@ const UNIDADES = [
     {t:"quiz", q:"¿Cuántos aplausos da: repetir 3 veces: aplaudir, aplaudir?", o:["3","5","6"], a:2},
     {t:"quiz", q:"¿Cuántos avanzar da el robot con: repetir 3 veces: (avanzar, girar a la derecha)?", o:["3","6","12"], a:0},
     {t:"quiz", q:"Repetir 2 veces: girar a la derecha. Si el robot empezó mirando arriba, ¿hacia dónde mira al final?", o:["Arriba","Abajo","Izquierda"], a:1},
-    {t:"quiz", q:"Un programa dice: repetir 4 veces: decir hola. Un amigo dice que la computadora dirá 'hola' 4 veces. ¿Tiene razón?", o:["Sí","No, dirá 'hola' una sola vez","No, dirá 'hola' 16 veces"], a:0}
+    {t:"quiz", q:"Un programa dice: repetir 4 veces: decir hola. Un amigo dice que la computadora dirá 'hola' 4 veces. ¿Tiene razón?", o:["Sí","No, dirá 'hola' una sola vez","No, dirá 'hola' 16 veces"], a:0},
+    {t:"predecir", q:"¿Qué muestra la terminal con este programa?", codigo:'for i in range(3):\n    print("¡Salto!")\nprint("¡Listo!")', o:["¡Salto!\n¡Listo!\n¡Salto!\n¡Listo!\n¡Salto!\n¡Listo!","¡Salto!\n¡Salto!\n¡Salto!\n¡Listo!","¡Salto!\n¡Listo!"], e:"Solo la línea con sangría se repite. ¡Listo! no tiene sangría, así que sale una sola vez, al final."}
   ],
   evaluacion: [
     {q:"Quieres dibujar 10 cuadrados iguales. ¿Qué te conviene más?", o:["Escribir 40 instrucciones una por una","Repetir 10 veces: dibujar un cuadrado","Pedir a alguien que los dibuje"], a:1, e:"Repetir evita escribir lo mismo muchas veces."},
@@ -372,7 +393,8 @@ const UNIDADES = [
     {t:"quiz", q:"Llueve (falso) O hace sol (verdadero). ¿El resultado es…?", o:["Verdadero","Falso"], a:0},
     {t:"quiz", q:"Tengo 3 galletas y me como 2. ¿Es verdad que tengo 2 galletas Y que tengo más de 0 galletas?", o:["Verdadero","Falso"], a:1},
     {t:"quiz", q:"Tengo chocolate (verdadero) Y tengo galleta (falso). ¿El resultado es…?", o:["Verdadero","Falso"], a:1},
-    {t:"quiz", q:"Tengo chocolate (verdadero) O tengo galleta (falso). ¿El resultado es…?", o:["Verdadero","Falso"], a:0}
+    {t:"quiz", q:"Tengo chocolate (verdadero) O tengo galleta (falso). ¿El resultado es…?", o:["Verdadero","Falso"], a:0},
+    {t:"vfrazon", q:"¿Verdadero o falso? «Tengo lápiz (verdadero) Y tengo goma (falso)» da como resultado verdadero.", v:false, razones:["Con Y, las dos partes deben ser verdaderas, y una es falsa","Con Y, basta con que una parte sea verdadera","Los lápices nunca son verdaderos"], a:0, e:"Con Y necesitas las dos partes verdaderas. Como no hay goma, el resultado es falso."}
   ],
   evaluacion: [
     {q:"Hace sol (verdadero) Y es de noche (falso). ¿Resultado?", o:["Verdadero","Falso"], a:1, e:"Con 'Y' las dos partes deben ser verdaderas."},
@@ -395,7 +417,8 @@ const UNIDADES = [
     {t:"quiz", q:"Tu programa imprime 'Hola' 3 veces, pero debía imprimirlo 5. ¿Qué parte revisas?", o:["El número que indica cuántas veces se repite","El color del texto","La cuadrícula del robot"], a:0},
     {t:"quiz", q:"Tu programa debía decir 'Hola' una vez, pero la terminal dice 'Hola' dos veces. ¿Qué parte del código revisas?", o:["La línea que se repite","El nombre del archivo","El color del fondo"], a:0},
     {t:"quiz", q:"Tu robot debía llegar a una casilla y terminó en la de al lado. La terminal muestra tres 'avanzar'. ¿Qué compruebas primero?", o:["Cuántos avanzar hay y dónde están los giros","Si el robot tiene nombre","Si la pantalla tiene brillo suficiente"], a:0},
-    {t:"quiz", q:"Cambiaste una línea y solo probaste esa parte. ¿Qué te conviene hacer la próxima vez?", o:["Probar el programa completo después de cada cambio","No probar nada","Cambiar todas las líneas a la vez"], a:0}
+    {t:"quiz", q:"Cambiaste una línea y solo probaste esa parte. ¿Qué te conviene hacer la próxima vez?", o:["Probar el programa completo después de cada cambio","No probar nada","Cambiar todas las líneas a la vez"], a:0},
+    {t:"error", q:"Este programa debía imprimir «Hola» 3 veces y después «Adiós». Toca la línea con el error.", lineas:["for i in range(2):",'    print("Hola")','print("Adiós")'], a:0, fix:"for i in range(3):", esperado:"Hola\nHola\nHola\nAdiós", e:"range(2) repite solo 2 veces. Para repetir 3 veces se escribe range(3)."}
   ],
   evaluacion: [
     {q:"Un programa imprime lo correcto, pero en el orden equivocado. ¿Qué tipo de problema es?", o:["Un error de orden","Un bucle","Una condición"], a:0, e:"Lo que se imprime bien pero en otro orden es un error de orden."},
@@ -418,15 +441,15 @@ const EJEMPLOS = [
   "<p><b>Problema:</b> el programa debía girar a la derecha, pero gira a la izquierda y el robot se equivoca.</p><ol><li>Leo los comandos uno por uno.</li><li>Comparo: debía decir derecha, pero dice izquierda.</li><li>Corrijo ese comando y pruebo otra vez.</li></ol>"
 ];
 
-/* ---- Videos recomendados por unidad (vacío = aún no hay uno verificado) ---- */
+/* ---- Videos recomendados por zona. Revisados el 2026-11-27: públicos, en español y marcados por YouTube como aptos para familias ---- */
 const VIDEOS = [
   '<a href="https://www.ted.com/talks/antonio_garcia_vicente_porque_le_enseno_a_ninos_como_yo_a_programar" target="_blank">Porque le enseño a niños como yo a programar</a> (charla TEDx en español de un niño que programa)',
   '<a href="https://www.youtube.com/shorts/9ImFVrOy-U4" target="_blank">¿Qué es un ALGORITMO? (Smile and Learn)</a><br><a href="https://www.youtube.com/shorts/1XcwYqPXE0U" target="_blank">¿Qué es un Algoritmo? Explicación fácil para niños</a>',
-  '',
+  '<a href="https://www.youtube.com/watch?v=LtCQhxqGeZY" target="_blank">Programación por bloques: hacia delante (Smile and Learn)</a><br><a href="https://www.youtube.com/watch?v=HWTKgsJUOm0" target="_blank">Programación por bloques: girar a la derecha y a la izquierda (Smile and Learn)</a>',
   '<a href="https://www.youtube.com/watch?v=UEjxA42czR4" target="_blank">¿Qué son los condicionales? Explicación para niños</a>',
-  '<a href="https://www.youtube.com/watch?v=L8HGNuKrvJo" target="_blank">Repeticiones (bucles): qué son y para qué sirven</a> (explicación general)',
-  '',
-  ''
+  '<a href="https://www.youtube.com/watch?v=fwOgu-FVP3w" target="_blank">¿Qué es un bucle FOR? (Smile and Learn)</a>',
+  '<a href="https://www.youtube.com/watch?v=aJ-tdYeJTxU" target="_blank">Operadores lógicos: and, or y not (LearnFree)</a> (explicación general y corta)',
+  '<a href="https://www.youtube.com/watch?v=nk_day-6DM0" target="_blank">¿Qué es un BUG? Aprende programación sin miedo (Educa en Digital)</a>'
 ];
 
 /* ===== El tablero: zonas, piezas de Tuli y textos ===== */
@@ -475,30 +498,6 @@ function eqActual(){
   return {sombrero: unitDone(0), placa: unitDone(1), baston: unitDone(2), ojos: unitDone(3),
           brazos: unitDone(4), capa: unitDone(5), antena: unitDone(6)};
 }
-function tuliSVGViejo(estado = 'idle', eq = {}, clase = ''){
-  const cls = estado === 'feliz' ? 't-cheer' : (estado === 'pensar' ? 't-shake' : 't-bob');
-  const boca = estado === 'feliz' ? 'M90 118 Q100 130 110 118' : (estado === 'pensar' ? 'M92 120 L108 120' : 'M90 117 Q100 123 110 117');
-  const ojo = eq.ojos ? '#7FC8D8' : '#4A5878';
-  return `<svg class="tuli-svg ${cls} ${clase}" viewBox="0 -12 200 256" role="img" aria-label="Tuli, robot de taller">
-    ${eq.antena ? '<line x1="66" y1="60" x2="66" y2="30" stroke="#1F2A44" stroke-width="4"/><circle cx="66" cy="26" r="6" fill="#B8733A" stroke="#1F2A44" stroke-width="3"/>' : ''}
-    ${eq.capa ? '<path d="M52 146 Q34 210 26 232 L174 232 Q166 210 148 146 Z" fill="#5B3A7A" stroke="#1F2A44" stroke-width="3"/>' : ''}
-    <rect x="56" y="140" width="88" height="86" rx="20" fill="#B8733A" stroke="#1F2A44" stroke-width="3"/>
-    <rect x="74" y="160" width="52" height="30" rx="8" fill="#8A4F24" opacity=".35"/>
-    ${eq.placa ? '<circle cx="100" cy="175" r="14" fill="#D1A54A" stroke="#1F2A44" stroke-width="3"/><circle cx="100" cy="175" r="5" fill="#1F2A44"/>' : '<circle cx="100" cy="175" r="5" fill="#8A4F24"/>'}
-    <rect x="34" y="150" width="18" height="56" rx="9" fill="#9AA7B8" stroke="#1F2A44" stroke-width="3"/>
-    <rect x="148" y="150" width="18" height="56" rx="9" fill="#9AA7B8" stroke="#1F2A44" stroke-width="3"/>
-    ${eq.brazos ? '<circle cx="43" cy="178" r="5" fill="#D1A54A" stroke="#1F2A44" stroke-width="2"/><circle cx="157" cy="178" r="5" fill="#D1A54A" stroke="#1F2A44" stroke-width="2"/>' : ''}
-    ${eq.baston ? '<line x1="168" y1="206" x2="176" y2="60" stroke="#8A4F24" stroke-width="6" stroke-linecap="round"/><circle cx="177" cy="54" r="9" fill="#7FC8D8" stroke="#1F2A44" stroke-width="2"/>' : ''}
-    <rect x="50" y="60" width="100" height="80" rx="22" fill="#B8733A" stroke="#1F2A44" stroke-width="3"/>
-    <rect x="62" y="74" width="76" height="52" rx="14" fill="#1F2A44"/>
-    <circle class="ojo" cx="84" cy="100" r="9" fill="${ojo}"/>
-    <circle class="ojo" cx="116" cy="100" r="9" fill="${ojo}"/>
-    <path d="${boca}" fill="none" stroke="#7FC8D8" stroke-width="3" stroke-linecap="round"/>
-    <rect x="68" y="224" width="22" height="16" rx="5" fill="#9AA7B8" stroke="#1F2A44" stroke-width="3"/>
-    <rect x="110" y="224" width="22" height="16" rx="5" fill="#9AA7B8" stroke="#1F2A44" stroke-width="3"/>
-    ${eq.sombrero ? '<polygon points="60,62 100,-4 140,62" fill="#2B2F5E" stroke="#1F2A44" stroke-width="3"/><ellipse cx="100" cy="62" rx="74" ry="13" fill="#2B2F5E" stroke="#1F2A44" stroke-width="3"/><circle cx="92" cy="30" r="2.5" fill="#D1A54A"/><circle cx="110" cy="20" r="2" fill="#D1A54A"/>' : ''}
-  </svg>`;
-}
 function tuliSVG(estado = 'idle', eq = {}, clase = ''){
   const cls = estado === 'feliz' ? 't-cheer' : (estado === 'pensar' ? 't-shake' : 't-bob');
   const k = Math.min(6, Object.values(eq).filter(Boolean).length);
@@ -525,7 +524,6 @@ let S = {ej:{}, ev:{}, cod:{}, v:2, nombre:'Ania'};
 let DBREF = null;
 const robState = {}, ordState = {};
 let vista = {tipo:'mapa', u:0};
-let ctxU = null;
 
 function guardar(){
   try { localStorage.setItem('escuelita-v2', JSON.stringify(S)); } catch(e){}
@@ -544,11 +542,9 @@ function render(){
   $('nombreTop').textContent = S.nombre ? 'Aprendiz: ' + S.nombre : '';
   if (vista.tipo === 'mapa') app.innerHTML = htmlMapa();
   else if (vista.tipo === 'unidad') app.innerHTML = htmlUnidad(vista.u);
-  else if (vista.tipo === 'tutor'){ app.innerHTML = htmlTutor(); pintarChat(); }
   else app.innerHTML = htmlPadres();
 }
 function ir(tipo, u){
-  if (tipo === 'unidad') ctxU = u;
   vista = {tipo, u: u || 0};
   render();
   window.scrollTo(0,0);
@@ -581,6 +577,7 @@ function htmlMapa(){
     break;
   }
 
+  const saludoTuli = pasadas === 0 ? TULI_HOLA : (sig ? TULI_PISTA[sig.i] : '¡Gracias! Ya tengo todas mis piezas.');
   const piezasHTML = PIEZAS.map((p,i) => `<div class="pieza ${unitDone(i)?'ok':''}"><span class="pico">${unitDone(i) ? ['🧙','⚙️','🪄','👁️','🦾','🧥','📡'][i] : '?'}</span><span class="ptxt"><b>${unitDone(i) ? escapar(p.n) : 'Pieza ' + (i+1)}</b><small>${unitDone(i) ? '¡Instalada!' : 'Por desbloquear'}</small></span></div>`).join('');
   const misiones = UNIDADES.map((U,i) => {
     const hecha = unitDone(i);
@@ -606,6 +603,7 @@ function htmlMapa(){
       <aside class="tuli-panel">
         <div class="placa">Tuli</div>
         <div class="escena">${tuliSVG('idle', eqActual())}</div>
+        <div class="tglobo panel-globo">${escapar(saludoTuli)}</div>
         <div class="nivel-row"><span class="nivel">Nivel ${nivel}</span><span>${xp} XP</span></div>
         <div class="xpbar"><div style="width:${xpNivel}%"></div></div>
         <div class="xptxt">${xpNivel}/100 para el siguiente nivel · ${pasadas}/${total} piezas</div>
@@ -630,6 +628,7 @@ function htmlUnidad(i){
     </div>
     ${EJEMPLOS[i] ? '<div class="card sub bloque ejemplo"><div class="num">Ejemplo resuelto</div>' + EJEMPLOS[i] + '</div>' : ''}
     ${VIDEOS[i] ? '<div class="card sub bloque video"><b>Video recomendado:</b><br>' + VIDEOS[i] + '</div>' : ''}
+    ${tuliHTML(TULI_PISTA[i])}
     <div class="progreso-ej"><h3>Ejercicios</h3><div class="barra"><div style="width:${Math.round(hechos(i)/U.ejercicios.length*100)}%"></div></div><small>${hechos(i)}/${U.ejercicios.length}</small></div>`;
   h += U.ejercicios.map((ex,j) => htmlEj(i,j,ex)).join('');
   h += htmlCodigo(i);
@@ -640,10 +639,11 @@ function htmlUnidad(i){
 function htmlEj(i,j,ex){
   const key = K(i,j);
   let body;
-  if (S.ej[key]) body = '<p class="good-text">✔ Completado</p>';
+  if (S.ej[key]) body = '<p class="good-text">✔ Completado</p>' + (ex.e ? '<p class="relato">' + ex.e + '</p>' : '');
   else if (ex.t === 'quiz') body = `<div class="opts">${ex.o.map((t,k) => `<button onclick="quizEx(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div><div class="fb" id="fb-${key}"></div>`;
   else if (ex.t === 'orden') body = htmlOrden(i,j,ex);
-  else body = htmlRobot(i,j,ex);
+  else if (ex.t === 'robot') body = htmlRobot(i,j,ex);
+  else body = HTML_NUEVOS[ex.t](i,j,ex);
   return `<div class="card sub"><p><b>${ex.q}</b></p>${body}</div>`;
 }
 
@@ -747,8 +747,104 @@ async function robRun(i,j){
     : '<span class="bad-text">El robot no llegó a la estrella. Revisa el orden de tus comandos.</span>';
 }
 
+/* ---- Ejercicios nuevos: clasificar, emparejar, completar, encontrar el error, predecir y verdadero/falso con razón ---- */
+const nvState = {};
+function nvSt(i,j,crear){ const key = K(i,j); if (!nvState[key]) nvState[key] = crear(); return nvState[key]; }
+function nvHecho(i,j){ S.ej[K(i,j)] = true; guardar(); render(); }
+function nvMal(i,j,txt){ render(); const fb = $('fb-'+K(i,j)); if (fb) fb.innerHTML = '<span class="bad-text">' + txt + '</span>'; }
+const indices = n => Array.from({length: n}, (_, k) => k);
+const mezclar = arr => arr.map(v => [Math.random(), v]).sort((a,b) => a[0] - b[0]).map(p => p[1]);
+const fbDiv = (i,j) => `<div class="fb" id="fb-${K(i,j)}"></div>`;
+
+/* Clasificar y emparejar: cada fila elige una opción con botones (sin arrastrar, para tableta) */
+function asigDatos(ex){
+  return ex.t === 'clasificar'
+    ? {filas: ex.items.map(it => it.x), buenas: ex.items.map(it => it.g), ops: ex.grupos}
+    : {filas: ex.pares.map(p => p[0]), buenas: ex.pares.map((_, k) => k), ops: ex.pares.map(p => p[1])};
+}
+function asigSt(i,j,ex){
+  const d = asigDatos(ex);
+  return nvSt(i,j, () => ({sel: {}, mal: {},
+    ordenFilas: ex.t === 'clasificar' ? mezclar(indices(d.filas.length)) : indices(d.filas.length),
+    ordenOps: ex.t === 'emparejar' ? mezclar(indices(d.ops.length)) : indices(d.ops.length)}));
+}
+function htmlAsignar(i,j,ex){
+  const d = asigDatos(ex), st = asigSt(i,j,ex);
+  const boton = (f,o) => `<button class="op${st.sel[f] === o ? ' sel' : ''}${st.sel[f] === o && st.mal[f] ? ' mal' : ''}" onclick="asigElegir(${i},${j},${f},${o})">${escapar(d.ops[o])}</button>`;
+  const filas = st.ordenFilas.map(f => `<div class="asig-fila"><span class="asig-txt">${escapar(d.filas[f])}${ex.t === 'emparejar' ? ' →' : ''}</span><span class="asig-ops">${st.ordenOps.map(o => boton(f,o)).join('')}</span></div>`).join('');
+  return `<div class="asig">${filas}</div><div><button class="btn" onclick="asigRevisar(${i},${j})">Revisar</button></div>${fbDiv(i,j)}`;
+}
+function asigElegir(i,j,f,o){ const st = asigSt(i,j,UNIDADES[i].ejercicios[j]); st.sel[f] = o; delete st.mal[f]; render(); }
+function asigRevisar(i,j){
+  const ex = UNIDADES[i].ejercicios[j], d = asigDatos(ex), st = asigSt(i,j,ex);
+  if (d.filas.some((_, f) => st.sel[f] === undefined)) return nvMal(i,j,'Todavía faltan por elegir.');
+  const malas = indices(d.filas.length).filter(f => st.sel[f] !== d.buenas[f]);
+  if (!malas.length) return nvHecho(i,j);
+  malas.forEach(f => { st.mal[f] = true; });
+  nvMal(i,j, malas.length === 1 ? 'Hay una que no va ahí. Está marcada en rojo.' : 'Hay ' + malas.length + ' que no van ahí. Están marcadas en rojo.');
+}
+
+/* Completar: tocar la opción que va en el hueco */
+function htmlCompletar(i,j,ex){
+  const st = nvSt(i,j, () => ({sel: null}));
+  const hueco = `<span class="hueco${st.sel !== null ? ' mal' : ''}">${st.sel !== null ? escapar(ex.o[st.sel]) : '?'}</span>`;
+  const lineas = ex.lineas.map(l => escapar(l).replace('___', hueco));
+  return `<ol class="pasos-lista">${lineas.map(l => '<li>' + l + '</li>').join('')}</ol>
+    <div class="opts">${ex.o.map((t,k) => `<button onclick="compElegir(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div>${fbDiv(i,j)}`;
+}
+function compElegir(i,j,k){
+  if (k === UNIDADES[i].ejercicios[j].a) return nvHecho(i,j);
+  nvSt(i,j, () => ({sel: null})).sel = k;
+  nvMal(i,j, 'Con ese paso no funciona. Prueba otro.');
+}
+
+/* Encontrar el error: tocar la línea (o el comando del robot) equivocada */
+function htmlError(i,j,ex){
+  const st = nvSt(i,j, () => ({revisadas: {}}));
+  const lineas = ex.robot ? ex.prog.map(c => NOM[c]) : ex.lineas;
+  const botones = lineas.map((l,k) => `<button class="linea${st.revisadas[k] ? ' revisada' : ''}" onclick="errElegir(${i},${j},${k})"><span class="ln">${k+1}</span><span class="lc">${escapar(l)}</span></button>`).join('');
+  return `${ex.robot ? '<div class="grid">' + gridHTML(ex, null) + '</div>' : ''}<div class="lineas${ex.robot ? '' : ' codigo'}">${botones}</div>${fbDiv(i,j)}`;
+}
+function errElegir(i,j,k){
+  if (k === UNIDADES[i].ejercicios[j].a) return nvHecho(i,j);
+  nvSt(i,j, () => ({revisadas: {}})).revisadas[k] = true;
+  nvMal(i,j, 'Esa línea está bien. Sigue buscando.');
+}
+
+/* Predecir la salida: la respuesta correcta la calcula pyRun, así nunca queda mal escrita */
+function htmlPredecir(i,j,ex){
+  return `<pre class="cm-ejemplo">${escapar(ex.codigo)}</pre>
+    <p class="relato">Toca lo que crees que mostrará la terminal:</p>
+    <div class="opts predecir">${ex.o.map((t,k) => `<button onclick="predElegir(${i},${j},${k})"><pre class="mini-term">${escapar(t)}</pre></button>`).join('')}</div>${fbDiv(i,j)}`;
+}
+function predElegir(i,j,k){
+  const ex = UNIDADES[i].ejercicios[j];
+  if (ex.o[k] === pyRun(ex.codigo).out.join('\n')) return nvHecho(i,j);
+  nvMal(i,j, 'Casi. Lee el programa línea por línea, como lo hace la computadora.');
+}
+
+/* Verdadero o falso con razón: primero el valor, después el porqué */
+function htmlVF(i,j,ex){
+  const st = nvSt(i,j, () => ({ok: false}));
+  const cuerpo = st.ok
+    ? `<p class="good-text">✔ Sí, es ${ex.v ? 'verdadero' : 'falso'}. ¿Por qué?</p>
+       <div class="opts">${ex.razones.map((t,k) => `<button onclick="vfRazon(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div>`
+    : `<div class="opts vf">${[true, false].map(v => `<button onclick="vfElegir(${i},${j},${v})">${v ? 'Verdadero' : 'Falso'}</button>`).join('')}</div>`;
+  return cuerpo + fbDiv(i,j);
+}
+function vfElegir(i,j,v){
+  if (v !== UNIDADES[i].ejercicios[j].v) return nvMal(i,j, 'Casi. Revisa cada parte de la frase.');
+  nvSt(i,j, () => ({ok: false})).ok = true;
+  render();
+}
+function vfRazon(i,j,k){
+  if (k === UNIDADES[i].ejercicios[j].a) return nvHecho(i,j);
+  nvMal(i,j, 'Esa razón no explica por qué. Prueba otra.');
+}
+
+const HTML_NUEVOS = {clasificar: htmlAsignar, emparejar: htmlAsignar, completar: htmlCompletar, error: htmlError, predecir: htmlPredecir, vfrazon: htmlVF};
+
 /* ---- Reto de código: tarjeta y modal ---- */
-let pyPromise = null;
 const codEdit = {};
 const CODIGOS = [
   {tipo:'texto', pista:'Copia una línea print() y cambia el texto entre comillas.', inicial:'# Tu primera instrucción\n\nprint("Hola, soy Tuli")\n\n# Agrega una línea que diga: ¡Vamos a construir!\n', esperado:'Hola, soy Tuli\n¡Vamos a construir!'},
@@ -773,8 +869,20 @@ const CODIGO_AYUDA = [
 function pyRun(src){
   const out = [];
   const fail = (n, m) => { throw {py: true, msg: 'Línea ' + n + ': ' + m}; };
+  // Límites para que un programa sin fin no congele la tableta
+  const MAX_PASOS = 100000, MAX_LINEAS = 2000;
+  let pasos = 0;
+  const escribir = (linea, n) => {
+    if (out.length >= MAX_LINEAS) fail(n, 'Tu programa escribe demasiadas líneas (más de ' + MAX_LINEAS + '). Revisa los números de range().');
+    out.push(linea);
+  };
+  // Los teclados de tableta ponen comillas tipográficas y espacios duros
+  const fuente = String(src)
+    .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+    .replace(/\u00A0/g, ' ');
   const L = [];
-  String(src).split('\n').forEach((raw, k) => {
+  fuente.split('\n').forEach((raw, k) => {
     let q = null, s = '';
     for (const ch of raw){
       if (q){ s += ch; if (ch === q) q = null; continue; }
@@ -846,23 +954,30 @@ function pyRun(src){
   const truthy = v => Array.isArray(v) ? v.length > 0 : !!v;
   const show = v => typeof v === 'boolean' ? (v ? 'True' : 'False') : Array.isArray(v) ? '[' + v.join(', ') + ']' : String(v);
   const ROBOT = ['avanzar', 'girar_derecha', 'girar_izquierda'];
+  const FUNCIONES = ['print', 'range', ...ROBOT];
   const ev = (e, env, n) => {
     if (e.k === 'lit') return e.v;
     if (e.k === 'name'){
-      if (!(e.name in env)) fail(n, 'No conozco "' + e.name + '". Revisa que la hayas escrito igual que antes.');
+      if (!(e.name in env)){
+        const low = e.name.toLowerCase();
+        if (low === 'true' || low === 'false') fail(n, 'Escribe ' + (low === 'true' ? 'True' : 'False') + ' con la primera letra en mayúscula.');
+        fail(n, 'No conozco "' + e.name + '". Revisa que la hayas escrito igual que antes.');
+      }
       return env[e.name];
     }
     if (e.k === 'neg'){ const v = ev(e.e, env, n); if (typeof v !== 'number') fail(n, 'El signo menos solo sirve con números.'); return -v; }
     if (e.k === 'not') return !truthy(ev(e.e, env, n));
     if (e.k === 'call'){
       const args = e.args.map(a => ev(a, env, n));
-      if (e.name === 'print'){ out.push(args.map(show).join(' ')); return null; }
+      if (e.name === 'print'){ escribir(args.map(show).join(' '), n); return null; }
       if (e.name === 'range'){
         if (args.length !== 1 || typeof args[0] !== 'number') fail(n, 'range() necesita un número, por ejemplo range(5).');
         if (args[0] > 1000) fail(n, 'range() es demasiado grande para este reto.');
         return Array.from({length: Math.max(0, args[0])}, (_, k) => k);
       }
-      if (ROBOT.includes(e.name)){ out.push(e.name); return null; }
+      if (ROBOT.includes(e.name)){ escribir(e.name, n); return null; }
+      const parecida = FUNCIONES.find(f => f.toLowerCase() === e.name.toLowerCase());
+      if (parecida) fail(n, '¿Quisiste decir ' + parecida + '()? En Python las mayúsculas y minúsculas importan.');
       fail(n, 'No conozco la función "' + e.name + '()". Las que sí conozco son print, range, avanzar, girar_derecha y girar_izquierda.');
     }
     if (e.op === 'and'){ const l = ev(e.l, env, n); return truthy(l) ? ev(e.r, env, n) : l; }
@@ -896,6 +1011,8 @@ function pyRun(src){
       if (ln.ind < ind) break;
       if (ln.ind > ind) fail(ln.n, 'Sangría de más. Esta línea debe empezar más a la izquierda.');
       let m;
+      const kw = /^(if|for|else|while|def)\b/i.exec(t);
+      if (kw && kw[1] !== kw[1].toLowerCase()) fail(ln.n, 'Escribe "' + kw[1].toLowerCase() + '" con minúsculas. En Python las mayúsculas importan.');
       if (t.startsWith('if ') && t.endsWith(':')){
         const cond = parseExpr(tokens(t.slice(3, -1), ln.n), ln.n);
         const r = sub(i + 1, ind, ln);
@@ -928,6 +1045,7 @@ function pyRun(src){
   };
   const exec = (body, env) => {
     for (const s of body){
+      if (++pasos > MAX_PASOS) fail(s.n, 'Tu programa da demasiadas vueltas. Revisa los números de range().');
       if (s.k === 'expr') ev(s.e, env, s.n);
       else if (s.k === 'set') env[s.name] = ev(s.e, env, s.n);
       else if (s.k === 'if'){
@@ -979,7 +1097,7 @@ function abrirCodigo(i){
     <section class="cm-right">
       <div class="cm-pane">
         <div class="cm-tabs"><span class="cm-tab">reto.py</span><span class="cm-spacer"></span><button class="cm-btn" onclick="codRun(${i})">▶ Ejecutar</button><button class="cm-btn cm-sec" onclick="codReset(${i})">↺ Reiniciar</button></div>
-        <div class="cm-code"><div class="cm-gutter" id="gut${i}"></div><textarea class="cm-area" id="ed${i}" spellcheck="false" wrap="off" onkeydown="codTab(event,${i})" oninput="codEdit[${i}]=this.value;codNums(${i})" onscroll="$('gut${i}').scrollTop=this.scrollTop"></textarea></div>
+        <div class="cm-code"><div class="cm-gutter" id="gut${i}"></div><textarea class="cm-area" id="ed${i}" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" onkeydown="codTab(event,${i})" oninput="codEdit[${i}]=this.value;codNums(${i})" onscroll="$('gut${i}').scrollTop=this.scrollTop"></textarea></div>
       </div>
       <div class="cm-pane cm-term">
         <div class="cm-termbar">Terminal</div>
@@ -991,7 +1109,8 @@ function abrirCodigo(i){
   $('ed'+i).value = codEdit[i];
   codNums(i);
   document.addEventListener('keydown', escCod);
-  $('ed'+i).focus();
+  // En tableta no abrimos el teclado de golpe: taparía la misión
+  if (window.matchMedia && matchMedia('(pointer: fine)').matches) $('ed'+i).focus();
 }
 function escCod(e){ if (e.key === 'Escape') cerrarCodigo(); }
 function cerrarCodigo(){
@@ -1126,128 +1245,6 @@ function evEntregar(i){
   guardar(); render();
 }
 function evReintentar(i){ evState[i] = {sel:[], res:null}; render(); }
-
-/* ---- Tuli, asistente (IA) ---- */
-let chatHist = [];
-let chatBusy = false;
-const PROMPT_TUTOR = `Eres Tuli, un robot de taller que acompaña a Ania, una niña de 10 años. Ella está armando tu cuerpo pieza por pieza mientras aprende a programar. Tú la ayudas a completar sus retos y ejercicios.
-Reglas:
-- Responde siempre en español, con frases cortas y palabras sencillas, con tono alegre y paciente.
-- No des la respuesta directa de los ejercicios. Guía con preguntas y pistas pequeñas.
-- Si pregunta un concepto, explícalo con un ejemplo de la vida diaria.
-- Usa como máximo 5 oraciones, salvo que pida más detalle.
-- Si pregunta algo que no es de programación o lógica, dile con cariño que eso no lo puedes ayudar aquí y vuelve al taller.
-- Nunca pidas datos personales ni de contacto.`;
-
-function setErr(msg){ const e = $('cerr'); if (e) e.textContent = msg; }
-function contextoTutor(){
-  return ctxU !== null
-    ? 'La alumna está en la zona ' + (ctxU+1) + ': "' + UNIDADES[ctxU].titulo + '".'
-    : 'La alumna está en el taller.';
-}
-function htmlTutor(){
-  return `<div class="volver"><button class="btn sec" onclick="ir('mapa')">← Volver al taller</button></div>
-    <div class="card"><h2>Pregúntale a Tuli</h2><p>Pregúntame lo que no entiendas. Te doy pistas, no las respuestas.</p>
-    <div id="chat" class="chat"></div>
-    <div class="chat-in"><input id="cin" type="text" placeholder="Escribe tu pregunta…" maxlength="300" onkeydown="if(event.key==='Enter')enviarTutor()"><button class="btn sec" id="mic" onclick="toggleMic()">🎤</button><button class="btn" onclick="enviarTutor()">Enviar</button></div>
-    <div><button class="btn sec" id="spk" onclick="toggleVoz()">🔈 Leer respuestas: apagado</button></div>
-    <div class="fb" id="cerr"></div></div>`;
-}
-function pintarChat(){
-  const el = $('chat'); if (!el) return;
-  el.innerHTML = '';
-  const items = chatHist.length ? chatHist : [{role:'assistant', content:'¡Hola! Soy Tuli. ¿Qué quieres preguntar?'}];
-  items.forEach(m => {
-    const d = document.createElement('div');
-    d.className = 'msg ' + m.role;
-    d.textContent = m.content;
-    el.appendChild(d);
-  });
-  el.scrollTop = el.scrollHeight;
-}
-async function enviarTutor(){
-  const inp = $('cin'); if (!inp) return;
-  const txt = (inp.value || '').trim();
-  if (!txt || chatBusy) return;
-  let sampleFn = null;
-  try { sampleFn = await tiempo(window.claude && window.claude.use ? window.claude.use('sample') : Promise.resolve(null), 4000); } catch(e){}
-  if (!sampleFn){ setErr('Tuli no está disponible en este momento.'); return; }
-  inp.value = '';
-  chatBusy = true;
-  chatHist.push({role:'user', content: txt});
-  chatHist.push({role:'assistant', content: '…'});
-  pintarChat();
-  const previos = chatHist.slice(0,-2).slice(-10)
-    .map(m => (m.role === 'user' ? 'Alumna: ' : 'Tuli: ') + m.content).join('\n');
-  const prompt = PROMPT_TUTOR + '\n' + contextoTutor() +
-    (previos ? '\n\nConversación previa:\n' + previos : '') +
-    '\n\nLa alumna pregunta ahora: ' + txt + '\nResponde solo como Tuli, en español.';
-  const last = chatHist[chatHist.length-1];
-  try {
-    const r = await sampleFn(prompt, {
-      cache: false,
-      modelTier: 'quick',
-      onText: ({text}) => { last.content = text; pintarChat(); }
-    });
-    last.content = (r && r.text) || 'No supe qué responder. ¿Me lo preguntas de otra forma?';
-    setErr('');
-  } catch(e){
-    last.content = 'Ups, no pude responder ahora. Intenta de nuevo en un momento.';
-    if (e && e.code === 'rate_limited') setErr('Hiciste muchas preguntas seguidas. Espera un poquito.');
-    if (e && e.code === 'not_granted') setErr('Tuli no está habilitada en esta página.');
-  }
-  chatBusy = false;
-  pintarChat();
-  if (vozOn) hablar(last.content);
-}
-
-/* ---- Voz: dictado (micrófono) y lectura en voz alta ---- */
-let vozOn = false, ttsObj = null, dictObj = null, dictReady = false, dictando = false, dictBase = '';
-async function getTTS(){
-  if (ttsObj === null){
-    try { ttsObj = (await tiempo(window.claude && window.claude.use ? window.claude.use('tts') : Promise.resolve(null), 4000)) || false; }
-    catch(e){ ttsObj = false; }
-  }
-  return ttsObj || null;
-}
-async function toggleVoz(){
-  vozOn = !vozOn;
-  const b = $('spk'); if (b) b.textContent = '🔈 Leer respuestas: ' + (vozOn ? 'encendido' : 'apagado');
-  if (!vozOn){ const t = await getTTS(); if (t) t.stop(); }
-}
-async function hablar(texto){
-  const t = await getTTS();
-  if (!t || !texto || texto === '…') return;
-  try { await t.speak(texto); } catch(e){ /* ocupado o no permitido: el texto ya está en pantalla */ }
-}
-async function toggleMic(){
-  if (dictando){ try { await dictObj.stop(); } catch(e){} return; }
-  if (dictObj === null){
-    try { dictObj = (await tiempo(window.claude && window.claude.use ? window.claude.use('dictation') : Promise.resolve(null), 4000)) || false; }
-    catch(e){ dictObj = false; }
-  }
-  if (!dictObj){ setErr('El micrófono no está disponible aquí. Escribe tu pregunta.'); return; }
-  if (!dictReady){
-    dictReady = true;
-    dictObj.onPartial(({text}) => { const i = $('cin'); if (i) i.value = dictBase + text; });
-    dictObj.onFinal(({text}) => { dictBase = (dictBase + text + ' ').replace(/\s+/g, ' ').replace(/^ /, ''); const i = $('cin'); if (i) i.value = dictBase; });
-    dictObj.onState(({state, reason}) => {
-      dictando = state === 'listening';
-      const m = $('mic'); if (m) m.textContent = dictando ? '⏹' : '🎤';
-      if (state === 'idle' && reason === 'stopped'){
-        const i = $('cin');
-        if (i && i.value.trim()) enviarTutor();
-      }
-    });
-  }
-  const inp = $('cin');
-  dictBase = inp ? inp.value : '';
-  try { await dictObj.start(); }
-  catch(e){
-    dictando = false;
-    setErr(e && e.code === 'not_granted' ? 'Sin permiso para el micrófono. Puedes escribir tu pregunta.' : 'No pude escuchar. Intenta de nuevo.');
-  }
-}
 
 /* ---- Panel para padres ---- */
 function htmlPadres(){
