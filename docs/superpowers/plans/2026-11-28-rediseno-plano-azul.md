@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Orden de ejecución:** 1, 2, 3, 4, 5, 6, 6b, 7, 8, 9, 10, 11.
+
 **Goal:** Rediseñar todo el frontend del Taller de Tuli con el estilo «Plano azul», cambiar la historia de mago por 7 mejoras de robot y agregar días de taller y estrellas por zona.
 
 **Architecture:** Página única sin framework. El CSS sale a `estilos.css` y el `<script>` sigue en línea dentro de `index.html`, porque las pruebas lo leen de ahí (`tests/helpers/pagina.mjs`). Las vistas son funciones que devuelven texto HTML (`htmlMapa`, `htmlUnidad`, …) y `render()` las pinta en `#app`. El estado `S` se guarda en `localStorage` con la clave `escuelita-v2` y `v: 2`; los campos nuevos son opcionales.
@@ -51,7 +53,7 @@
 | `tests/tablero.test.mjs` (nuevo) | Pantalla principal |
 | `tests/mision.test.mjs` (nuevo) | Misión, ejercicios, mejora instalada |
 | `tests/charla.test.mjs` | La personalidad ya no habla de XP ni de piezas de mago |
-| `img/tuli-0.webp` … `img/tuli-7.webp` (nuevos, Tarea 12) | Imágenes finales de Tuli |
+| `img/tuli-0.webp` … `img/tuli-6.webp`, `img/tuli-cara.webp`, `img/tuli-habla.webp`, `video/tuli-completo.mp4` (nuevos, Tarea 6b) | Imágenes de Tuli, cara del chat, Tuli que habla y video final |
 
 ---
 
@@ -930,7 +932,7 @@ function icono(nombre, clase = ''){
   return `<svg class="icono ${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[nombre] || ''}</svg>`;
 }
 
-/* Imagen de Tuli: provisional (hoja de tres vistas, 0 a 6) hasta que lleguen las 8 finales (Tarea 12) */
+/* Imagen de Tuli: provisional (hoja de tres vistas, 0 a 6); la Tarea 6b la cambia por las imágenes nuevas */
 const TULI_ARTE = {ruta: n => 'img/tuli-' + Math.min(n, 6) + '.png', tresVistas: true};
 ```
 
@@ -979,6 +981,167 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ---
 
+### Task 6b: Imágenes de Tuli, cara del chat y video final
+
+El usuario entregó los recursos en `/home/cvega/Descargas/tuli/convertidos/`, fuera del repositorio. Son datos descargados: se abren como imágenes y video, y no se ejecuta nada de esa carpeta.
+
+| Archivo de origen | Uso | Destino |
+|---|---|---|
+| `tuli stage 0.webp` … `tuli stage 6.webp` (1024×1536) | Tuli con 0 a 6 mejoras | `img/tuli-0.webp` … `img/tuli-6.webp` (512×768) |
+| `chatbot icon.webp` | Cara de Tuli: botón y mensajes de la charla, pistas del editor | `img/tuli-cara.webp` (256×256) |
+| `tuli 1.webp` | Tuli que habla dentro de las misiones (`tuliHTML`) | `img/tuli-habla.webp` (384×576) |
+| `tuli full.mp4` (5 s, 768×1152, con sonido, 5.8 MB) | Mejora 7: se ve al aprobar el reto final de la zona 7 y en «Tuli está completo» | `video/tuli-completo.mp4` |
+
+Decisiones del usuario: no hay imagen de la etapa 7; **el video es la mejora 7**. Con las 7 zonas pasadas, Tuli se muestra con la imagen de la etapa 6.
+
+**Files:**
+- Create: `img/tuli-0.webp` … `img/tuli-6.webp`, `img/tuli-cara.webp`, `img/tuli-habla.webp`, `video/tuli-completo.mp4`
+- Delete: `img/tuli-0.png` … `img/tuli-6.png`
+- Modify: `index.html` (`TULI_ARTE`, `tuliSVG`; nuevas `tuliCara`, `tuliHabla`, `VIDEO_TULI`, `htmlVideoTuli`; `tuliHTML`, `montarCharla`, `pintarCharla`, `globoPista`)
+- Modify: `estilos.css`
+- Test: `tests/pagina.test.mjs`
+
+**Interfaces:**
+- Consumes: `tuliSVG` y `TULI_ARTE` de la Tarea 6
+- Produces:
+  - `TULI_ARTE = {ruta: n => 'img/tuli-' + Math.min(n, 6) + '.webp', tresVistas: false}`
+  - `tuliCara(clase?: string) → string` (`<img>` de la cara con `alt=""`, porque siempre va junto al nombre «Tuli»)
+  - `tuliHabla() → string` (`<img>` de `img/tuli-habla.webp`)
+  - `VIDEO_TULI = 'video/tuli-completo.mp4'` y `htmlVideoTuli(id: string) → string` (`<video>` con controles, `playsinline`, `preload="metadata"` y `poster` de la etapa 6)
+- Las Tareas 7 y 10 usan `htmlVideoTuli` en el tablero completo y en la mejora instalada de la zona 7.
+
+- [ ] **Step 1: Escribir las pruebas que fallan**
+
+Agregar a `tests/pagina.test.mjs`. Juntar `existsSync` y `statSync` con el `import` de `node:fs` que ya existe, e importar `cargarPagina` de `./helpers/pagina.mjs`:
+
+```js
+const raiz = (r) => fileURLToPath(new URL('../' + r, import.meta.url));
+
+test('las imágenes de Tuli son WebP livianas y ya no quedan las de mago', () => {
+  for (const r of ['img/tuli-0.webp', 'img/tuli-1.webp', 'img/tuli-2.webp', 'img/tuli-3.webp', 'img/tuli-4.webp', 'img/tuli-5.webp', 'img/tuli-6.webp', 'img/tuli-cara.webp', 'img/tuli-habla.webp']) {
+    assert.ok(existsSync(raiz(r)), 'Falta ' + r);
+    assert.ok(statSync(raiz(r)).size < 150 * 1024, r + ' pesa demasiado');
+  }
+  for (let n = 0; n <= 6; n++) assert.ok(!existsSync(raiz(`img/tuli-${n}.png`)), 'Queda img/tuli-' + n + '.png');
+  assert.match(js, /tresVistas: false/);
+  assert.doesNotMatch(js, /tuli-7/);
+});
+
+test('el video final existe y se descarga solo al verlo', () => {
+  assert.ok(existsSync(raiz('video/tuli-completo.mp4')));
+  assert.match(js, /preload="metadata"/);
+  assert.match(js, /playsinline/);
+});
+
+test('la charla usa la cara de Tuli', () => {
+  const p = cargarPagina();
+  const cara = p.evaluar('tuliCara()');
+  assert.match(cara, /src="img\/tuli-cara\.webp"/);
+  assert.match(cara, /alt=""/);
+});
+```
+
+- [ ] **Step 2: Correr las pruebas para ver que fallan**
+
+Run: `node --test`
+Expected: FAIL con `Falta img/tuli-0.webp`.
+
+- [ ] **Step 3: Convertir y copiar los recursos**
+
+Guardar este script en la carpeta temporal de la sesión (`$SCRATCH`, no dentro de la carpeta descargada) como `conv_tuli.py`:
+
+```python
+import sys, os
+from PIL import Image
+src, dst = sys.argv[1], sys.argv[2]
+os.makedirs(os.path.join(dst, 'img'), exist_ok=True)
+def guardar(im, ruta, calidad=80):
+    im.save(ruta, 'WEBP', quality=calidad, method=6)
+    print(ruta, im.size, os.path.getsize(ruta) // 1024, 'KB')
+for n in range(7):
+    im = Image.open(os.path.join(src, f'tuli stage {n}.webp')).convert('RGBA').resize((512, 768), Image.LANCZOS)
+    guardar(im, os.path.join(dst, 'img', f'tuli-{n}.webp'))
+cara = Image.open(os.path.join(src, 'chatbot icon.webp')).convert('RGBA')
+x0, y0, x1, y1 = cara.getbbox()
+lado = max(x1 - x0, y1 - y0)
+cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+cuadro = cara.crop((cx - lado // 2, cy - lado // 2, cx + lado // 2, cy + lado // 2))
+guardar(cuadro.resize((256, 256), Image.LANCZOS), os.path.join(dst, 'img', 'tuli-cara.webp'), 85)
+habla = Image.open(os.path.join(src, 'tuli 1.webp')).convert('RGBA').resize((384, 576), Image.LANCZOS)
+guardar(habla, os.path.join(dst, 'img', 'tuli-habla.webp'))
+```
+
+`crop` con coordenadas fuera de la imagen rellena con transparente, así que la cara queda centrada en un cuadrado.
+
+```bash
+python3 -I "$SCRATCH/conv_tuli.py" /home/cvega/Descargas/tuli/convertidos .
+mkdir -p video && cp "/home/cvega/Descargas/tuli/convertidos/tuli full.mp4" video/tuli-completo.mp4
+git rm -q img/tuli-0.png img/tuli-1.png img/tuli-2.png img/tuli-3.png img/tuli-4.png img/tuli-5.png img/tuli-6.png
+ls -l img video
+```
+
+Expected: 9 archivos `.webp` de menos de 150 KB y `video/tuli-completo.mp4` (5.8 MB). No hay `ffmpeg` en esta máquina, así que el video se deja como está: con `preload="metadata"` solo se descarga cuando se va a ver. Si después se instala `ffmpeg`, se puede bajar a unos 2 MB con `ffmpeg -i video/tuli-completo.mp4 -vf scale=480:-2 -c:v libx264 -crf 28 -c:a aac -b:a 96k -movflags +faststart salida.mp4`.
+
+- [ ] **Step 4: Usar las imágenes nuevas en `index.html`**
+
+Reemplazar `TULI_ARTE`:
+
+```js
+const TULI_ARTE = {ruta: n => 'img/tuli-' + Math.min(n, 6) + '.webp', tresVistas: false};
+```
+
+En `tuliSVG`, la rama `<img>` queda en formato 2:3. El texto alternativo cuenta las 7 mejoras aunque la imagen sea la 6:
+
+```js
+  return `<img class="tuli-svg tuli-foto ${cls} ${clase}" src="${TULI_ARTE.ruta(n)}" alt="${alt}" width="512" height="768" decoding="async">`;
+```
+
+Debajo de `tuliSVG`, agregar:
+
+```js
+function tuliCara(clase = ''){ return `<img class="tuli-cara ${clase}" src="img/tuli-cara.webp" alt="" width="256" height="256" decoding="async">`; }
+function tuliHabla(){ return '<img class="tuli-habla" src="img/tuli-habla.webp" alt="" width="384" height="576" decoding="async">'; }
+const VIDEO_TULI = 'video/tuli-completo.mp4';
+function htmlVideoTuli(id){
+  return `<video class="video-tuli" id="${id}" src="${VIDEO_TULI}" poster="img/tuli-6.webp" controls playsinline preload="metadata" width="768" height="1152" aria-label="Tuli completo con sus siete mejoras"></video>`;
+}
+```
+
+Cambios de uso:
+- En `tuliHTML`, `tuliSVG(estado, eqActual(), 'mini')` → `tuliHabla()`.
+- En `montarCharla`, `fab.innerHTML = tuliSVG('idle', eqActual(), 'mini');` → `fab.innerHTML = tuliCara();`, y en el encabezado del panel `${tuliSVG('idle', eqActual(), 'mini')}` → `${tuliCara()}`.
+- En `pintarCharla` y `globoPista`, `tuliSVG('idle', eqActual(), 'mini')` → `tuliCara()`.
+
+Comprobar que no queda ninguna imagen chica de la etapa:
+
+Run: `grep -c "'mini')" index.html`
+Expected: `0`
+
+En `estilos.css`, quitar la regla `.tuli-img{…}` del recorte de tres vistas y la de `.tuli-img.mini`, y agregar:
+
+```css
+.tuli-foto{display:block;width:100%;height:auto;aspect-ratio:2/3}
+.tuli-cara{display:block;width:100%;height:auto;aspect-ratio:1}
+.tuli-habla{display:block;width:100%;height:auto;aspect-ratio:2/3}
+.video-tuli{display:block;width:min(100%,360px);height:auto;aspect-ratio:2/3;margin:12px auto;border:3px solid var(--tinta);background:var(--plano-sombra)}
+```
+
+- [ ] **Step 5: Correr las pruebas**
+
+Run: `node --test`
+Expected: todas pasan.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add img/ video/ index.html estilos.css tests/
+git commit -m "feat: imágenes nuevas de Tuli, cara para la charla y video final
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
+---
+
 ### Task 7: Pantalla principal (Tuli protagonista)
 
 **Files:**
@@ -987,7 +1150,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Test: `tests/tablero.test.mjs` (nuevo)
 
 **Interfaces:**
-- Consumes: `semanaActual`, `hoyLocal`, `estrellasZona`, `mejorasInstaladas`, `MEJORAS`, `icono`, `tuliSVG`, `eqActual`
+- Consumes: `semanaActual`, `hoyLocal`, `estrellasZona`, `mejorasInstaladas`, `MEJORAS`, `icono`, `tuliSVG`, `eqActual`, `htmlVideoTuli` (Tarea 6b)
 - Produces: `siguienteMision() → {i, j, txt} | null` (`j` = índice del reto pendiente o `-1` si toca el reto final); `NOTAS_TULI: {[k]: {x, y, lado}}`
 
 - [ ] **Step 1: Escribir las pruebas que fallan**
@@ -1042,6 +1205,7 @@ test('con las 7 zonas pasadas, Tuli está completo y no hay botón de seguir', (
   for (let i = 0; i < 7; i++) ev['u' + i] = pasada;
   const p = conProgreso({ ev });
   assert.match(app(p), /Tuli está completo/);
+  assert.match(app(p), /<video class="video-tuli" id="videoTablero"/);
   assert.doesNotMatch(app(p), /Seguir armando/);
   assert.match(app(p), /versión 7 de 7/);
 });
@@ -1105,15 +1269,15 @@ function htmlBienvenida(){
 }
 
 /* ---- Tablero: Tuli protagonista ---- */
-// Dónde señala cada nota del plano, en % de la imagen de Tuli. Se ajustan con las imágenes finales (Tarea 12).
+// Dónde señala cada nota del plano, en % de las imágenes img/tuli-N.webp (2:3). Se afinan en la Tarea 11.
 const NOTAS_TULI = {
-  chip:    {x: 50, y: 22, lado: 'izq'},
-  panel:   {x: 52, y: 48, lado: 'der'},
-  base:    {x: 50, y: 92, lado: 'izq'},
-  ojos:    {x: 56, y: 24, lado: 'der'},
-  brazos:  {x: 28, y: 52, lado: 'izq'},
-  antenas: {x: 50, y: 6,  lado: 'der'},
-  escaner: {x: 72, y: 38, lado: 'der'}
+  chip:    {x: 46, y: 9,  lado: 'izq'},
+  panel:   {x: 56, y: 47, lado: 'der'},
+  base:    {x: 30, y: 90, lado: 'izq'},
+  ojos:    {x: 60, y: 23, lado: 'der'},
+  brazos:  {x: 14, y: 70, lado: 'izq'},
+  antenas: {x: 70, y: 4,  lado: 'der'},
+  escaner: {x: 76, y: 36, lado: 'der'}
 };
 function htmlPlanoTuli(){
   const sig = MEJORAS.findIndex((_, i) => !unitDone(i));
@@ -1130,7 +1294,8 @@ function htmlPlanoTuli(){
 }
 function htmlSiguiente(sig){
   if (!sig) return `<div class="hoja cinta siguiente"><p class="nota-mano">taller completo</p>
-    <h2>Tuli está completo</h2><p>Terminaste las siete zonas y Tuli tiene todas sus mejoras.</p></div>`;
+    <h2>Tuli está completo</h2><p>Terminaste las siete zonas y Tuli tiene todas sus mejoras.</p>
+    ${htmlVideoTuli('videoTablero')}</div>`;
   return `<div class="hoja cinta siguiente"><p class="nota-mano">siguiente misión</p>
     <h2>${escapar(ZONAS[sig.i])}</h2><p>${escapar(sig.txt)}</p>
     <p class="gana">Al terminar la zona, Tuli gana ${icono(MEJORAS[sig.i].k)} <b>${escapar(MEJORAS[sig.i].n.toLowerCase())}</b>.</p>
@@ -1199,10 +1364,7 @@ En `estilos.css`, borrar las reglas de los selectores viejos del tablero: `.salu
 .plano-tuli{position:relative}
 .tuli-lienzo{position:relative;width:min(100%,340px);margin:0 auto}
 .tuli-svg.grande{width:100%}
-.tuli-img{aspect-ratio:7/10;background-repeat:no-repeat;background-position:50% 41%;background-size:315.6% auto}
-.tuli-foto{display:block;width:100%;height:auto}
 .tuli-svg{width:180px;height:auto;display:block}
-.tuli-img.mini,.tuli-foto.mini{width:48px}
 .nota-plano{position:absolute;display:inline-flex;align-items:center;gap:4px;font-family:var(--f-nota);font-size:15px;white-space:nowrap;color:var(--papel)}
 .nota-plano::after{content:"";width:40px;border-top:2px solid currentColor}
 .nota-plano.izq{transform:translate(-100%,-50%)}
@@ -1754,6 +1916,15 @@ test('al pasar la zona se ve la mejora instalada con su concepto', () => {
   assert.match(app(p), /Sacaste 5 de 5 en el reto final\./);
 });
 
+test('al pasar la zona 7 se ve el video de Tuli completo', () => {
+  const ev = {};
+  for (let i = 0; i < 7; i++) ev['u' + i] = { score: 5, total: 5, pasada: true };
+  const p = conProgreso({ ev });
+  p.evaluar(`ir('unidad', 6)`);
+  assert.match(app(p), /<video class="video-tuli" id="videoPremio"/);
+  assert.doesNotThrow(() => p.evaluar(`reproducirVideo('videoPremio')`));
+});
+
 test('el resultado del reto final no dice «incorrecta» a secas', () => {
   const p = conProgreso({});
   p.evaluar(`evState[0] = {sel: UNIDADES[0].evaluacion.map(q => (q.a + 1) % q.o.length), res: {score: 0, total: UNIDADES[0].evaluacion.length}}`);
@@ -1798,9 +1969,10 @@ En `htmlEval`, reemplazar el bloque `if (ev.pasada){ … }`:
 
 ```js
   if (ev.pasada){
-    const M = MEJORAS[i];
+    const M = MEJORAS[i], ultima = i === UNIDADES.length - 1;
+    const imagen = ultima ? htmlVideoTuli('videoPremio') : `<div class="premio-tuli">${tuliSVG('feliz', eqActual(), 'grande')}</div>`;
     return `<div class="hoja premio">
-      <div class="premio-tuli">${tuliSVG('feliz', eqActual(), 'grande')}</div>
+      ${imagen}
       <span class="sello-premio">mejora instalada</span>
       <h2>${escapar(M.logro)}</h2>
       <p>${escapar(M.d)} ${escapar(M.concepto)}</p>
@@ -1808,6 +1980,25 @@ En `htmlEval`, reemplazar el bloque `if (ev.pasada){ … }`:
       <button class="btn big" onclick="ir('mapa')">Volver al taller</button></div>`;
   }
 ```
+
+En `evEntregar`, para que el video de la zona 7 empiece solo al aprobar (el toque en «Entregar» permite reproducir con sonido), justo después de `guardar(); render();` agregar:
+
+```js
+  if (pasa && i === UNIDADES.length - 1 && !(prev && prev.pasada)) reproducirVideo('videoPremio');
+```
+
+y debajo de `evEntregar`:
+
+```js
+function reproducirVideo(id){
+  const v = $(id);
+  const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!v || quieto || typeof v.play !== 'function') return;
+  try { const r = v.play(); if (r && r.catch) r.catch(() => {}); } catch(e){}
+}
+```
+
+Con movimiento reducido no se reproduce solo; queda con sus controles para que ella lo inicie.
 
 La línea del candado: `` `<div class="card sub"><p>🔒 Completa…` `` → `` `<div class="hoja bloqueado"><p>${icono('candado')} Completa todos los ejercicios para desbloquear el reto final.</p></div>` ``.
 
@@ -1926,7 +2117,7 @@ Con Claude in Chrome (o el navegador del usuario), en 1280×800, 1024×768, 768�
 3. Misión de la zona 1, con el índice al desplazarse.
 4. Un ejercicio de cada tipo, fallando y acertando.
 5. El editor de código con un error.
-6. La mejora instalada.
+6. La mejora instalada de una zona y la de la zona 7 con el video (se reproduce al aprobar, con sonido).
 7. La charla abierta.
 8. Papás.
 
@@ -1962,97 +2153,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ---
 
-### Task 12: Imágenes finales de Tuli (cuando el usuario las entregue)
-
-Esta tarea queda en espera hasta que lleguen las 8 imágenes (`tuli-0` … `tuli-7`). Todo lo anterior funciona con las provisionales.
-
-**Files:**
-- Create: `img/tuli-0.webp` … `img/tuli-7.webp`
-- Delete: `img/tuli-0.png` … `img/tuli-6.png`
-- Modify: `index.html` (`TULI_ARTE`, `NOTAS_TULI`)
-- Test: `tests/pagina.test.mjs`
-
-- [ ] **Step 1: Escribir la prueba que falla**
-
-Agregar a `tests/pagina.test.mjs`:
-
-```js
-import { existsSync, statSync } from 'node:fs';
-
-test('existen las 8 imágenes de Tuli en WebP y pesan menos de 150 KB', () => {
-  for (let n = 0; n <= 7; n++) {
-    const ruta = fileURLToPath(new URL(`../img/tuli-${n}.webp`, import.meta.url));
-    assert.ok(existsSync(ruta), 'Falta tuli-' + n + '.webp');
-    assert.ok(statSync(ruta).size < 150 * 1024, 'tuli-' + n + '.webp pesa demasiado');
-  }
-  assert.match(js, /tresVistas: false/);
-});
-```
-
-(Juntar este `import` con el `import { readFileSync } from 'node:fs';` existente.)
-
-- [ ] **Step 2: Convertir las imágenes**
-
-Con las imágenes del usuario en una carpeta nueva y vacía (por ejemplo `~/tuli-nuevas/`):
-
-```bash
-python3 -c "import PIL" 2>/dev/null || python3 -m pip install --user pillow
-python3 -I -c '
-import sys
-from PIL import Image
-origen, destino = sys.argv[1], sys.argv[2]
-for n in range(8):
-    im = Image.open(f"{origen}/tuli-{n}.png").convert("RGBA")
-    im.thumbnail((512, 512))
-    im.save(f"{destino}/tuli-{n}.webp", "WEBP", quality=82, method=6)
-    print(n, im.size)
-' ~/tuli-nuevas img
-ls -l img/*.webp
-```
-
-Expected: 8 archivos `.webp` de menos de 150 KB cada uno.
-
-- [ ] **Step 3: Cambiar a las imágenes finales**
-
-En `index.html`:
-
-```js
-const TULI_ARTE = {ruta: n => 'img/tuli-' + n + '.webp', tresVistas: false};
-```
-
-Borrar las imágenes viejas:
-
-```bash
-git rm img/tuli-0.png img/tuli-1.png img/tuli-2.png img/tuli-3.png img/tuli-4.png img/tuli-5.png img/tuli-6.png
-```
-
-- [ ] **Step 4: Ajustar las notas del plano**
-
-En el navegador, con `tuli-7.webp` (todas las mejoras), mover cada `{x, y}` de `NOTAS_TULI` hasta que la línea toque su mejora. Después revisar con 1, 3 y 5 mejoras.
-
-- [ ] **Step 5: Correr las pruebas**
-
-Run: `node --test`
-Expected: todas pasan.
-
-- [ ] **Step 6: Commit**
-
-```bash
-git add img/ index.html tests/pagina.test.mjs
-git commit -m "feat: imágenes finales de Tuli con sus 7 mejoras
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-```
-
----
-
 ## Cobertura de la spec
 
 | Sección de la spec | Tarea |
 |---|---|
 | Colores, tipografía, elementos, movimiento, foco | 6 (base), 7–10 (cada pantalla), 11 (revisión) |
 | Historia de las 7 mejoras, `api/_tuli.js` | 5 |
-| Imágenes de Tuli, `imagenTuli`/`TULI_ARTE`, `NOTAS_TULI` | 6, 7, 12 |
+| Imágenes de Tuli, cara del chat, video final, `TULI_ARTE`, `NOTAS_TULI` | 6, 6b, 7, 10, 11 |
 | Bienvenida y pantalla principal | 7 |
 | Misión con índice | 8 |
 | Ejercicios (acierto y fallo) | 3 (fallos), 8 (vista) |

@@ -98,11 +98,14 @@ Cambios de contenido:
 
 ### Imágenes de Tuli
 
-- El usuario entrega 8 imágenes, `tuli-0` a `tuli-7`: un solo Tuli por imagen, misma pose y encuadre, fondo transparente o liso, cuadradas (~1024 px), y cada una igual a la anterior más una mejora.
-- Se convierten a WebP en `img/tuli-0.webp` … `img/tuli-7.webp`, de unos 60 a 100 KB cada una, y se muestran con `<img>` con `alt`, `width` y `height` para no mover el diseño al cargar.
-- Con 8 imágenes se corrige el error actual: hoy solo existen `tuli-0` a `tuli-6`, así que la séptima pieza nunca se ve.
-- Hasta que lleguen, se usan las imágenes actuales como provisionales mediante una sola función `imagenTuli(n)`, para que el cambio sea de un solo lugar.
-- Las notas del plano que señalan cada mejora usan coordenadas en porcentaje, guardadas en una constante `NOTAS_TULI`, que se ajustan una vez cuando lleguen las imágenes finales.
+Recursos entregados por el usuario (2026-11-28):
+
+- **Etapas 0 a 6** (1024×1536, fondo transparente, misma pose): base, chip, panel, base flotante, ojos, brazos con pinza y antenas. Se convierten a `img/tuli-0.webp` … `img/tuli-6.webp` (512×768, menos de 150 KB) y se muestran con `<img>` con `alt`, `width` y `height` para no mover el diseño al cargar.
+- **No hay imagen de la etapa 7.** El escáner de errores (mejora 7) se celebra con un **video de 5 segundos con sonido** (`video/tuli-completo.mp4`). Se muestra una vez al aprobar el reto final de la zona 7 (empieza solo, salvo con movimiento reducido) y queda en la hoja «Tuli está completo» de la pantalla principal para volver a verlo. Con las 7 zonas pasadas, la imagen de Tuli es la de la etapa 6.
+- **Cara de Tuli** (`img/tuli-cara.webp`): botón flotante y mensajes de la charla, y las pistas del editor.
+- **Tuli que habla** (`img/tuli-habla.webp`, un Tuli más chico sin pedestal): acompaña sus consejos dentro de las misiones.
+- La función `tuliSVG` y la constante `TULI_ARTE` son el único lugar que decide qué imagen se usa.
+- Las notas del plano que señalan cada mejora usan coordenadas en porcentaje, en la constante `NOTAS_TULI`, ajustadas a estas imágenes.
 
 ## Pantallas
 
@@ -222,9 +225,8 @@ S.fallos // {u3e1: 2, ...}  intentos fallidos antes de resolver cada ejercicio
 1. Subir el cambio pendiente «Tuli conoce la pantalla» por separado.
 2. Datos nuevos (días, fallos, estrellas, progreso v3) con sus pruebas.
 3. Historia de las 7 mejoras (`MEJORAS`, textos y `api/_tuli.js`).
-4. `estilos.css` con los tokens y los elementos base; quitar el estilo viejo.
+4. `estilos.css` con los tokens y los elementos base; quitar el estilo viejo. Después, integrar las imágenes nuevas, la cara del chat y el video.
 5. Pantalla principal.
 6. Misión con índice y ejercicios.
 7. Editor, reto final, «mejora instalada», charla y papás.
-8. Revisión visual en el navegador y ajustes.
-9. Integrar las imágenes finales de Tuli cuando lleguen (WebP y `NOTAS_TULI`).
+8. Revisión visual en el navegador y ajustes, incluidas las notas del plano (`NOTAS_TULI`).
