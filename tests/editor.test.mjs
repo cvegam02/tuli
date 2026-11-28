@@ -2,7 +2,7 @@
 // Ejecutar desde la raíz del proyecto con:  node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cargarPagina, copia } from './helpers/pagina.mjs';
+import { cargarPagina, copia, js } from './helpers/pagina.mjs';
 
 const p = cargarPagina();
 const llamar = (fn, ...args) => copia(p.evaluar(fn + '(' + args.map((a) => JSON.stringify(a)).join(',') + ')'));
@@ -125,4 +125,11 @@ test('sin CodeMirror, el error se marca en el número de línea y en el aviso', 
   assert.match(q.elementos.gut0.innerHTML, /<div class="err">2<\/div>/);
   q.evaluar('codReset(0)');
   assert.equal(q.elementos.aviso0.innerHTML, '', 'Reiniciar quita el error');
+});
+
+test('el editor usa el resaltado del Plano azul y botones con íconos SVG', () => {
+  assert.match(js, /function estiloCodigo\(cm\)/);
+  assert.match(js, /HighlightStyle\.define/);
+  assert.match(js, /import\('@lezer\/highlight'\)/);
+  assert.doesNotMatch(js, />▶ Ejecutar<|>↺ Reiniciar<|>⚠ /);
 });

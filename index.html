@@ -642,8 +642,8 @@ function gridHTML(ex, rb){
   for (let r=0; r<5; r++) for (let c=0; c<5; c++){
     const muro = ex.muros.some(m => m[0]===r && m[1]===c);
     let d = '';
-    if (p.r===r && p.c===c) d = `<span class="rob" style="transform:rotate(${p.d*90}deg)">▲</span>`;
-    else if (ex.meta.r===r && ex.meta.c===c) d = '★';
+    if (p.r===r && p.c===c) d = `<span class="rob" style="transform:rotate(${p.d*90}deg)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 17-8-4-8 4z" fill="currentColor"/></svg></span>`;
+    else if (ex.meta.r===r && ex.meta.c===c) d = icono('estrella', 'meta');
     h += `<div class="cell${muro?' muro':''}">${d}</div>`;
   }
   return h;
@@ -654,9 +654,9 @@ function htmlRobot(i,j,ex){
   const key = K(i,j), rs = robSt(i,j);
   return `<div class="grid" id="g-${key}">${gridHTML(ex,null)}</div>
     <details><summary>Ver pista</summary><p>${ex.pista}</p></details>
-    <div class="box">${rs.prog.length ? rs.prog.map((c,n) => `<span class="chip">${n+1}. ${NOM[c]}</span>`).join(' ') : '<em>Tu programa está vacío.</em>'}</div>
+    <div class="box">${rs.prog.length ? rs.prog.map((c,n) => `<span class="chip">${n+1}. ${NOM[c]}</span>`).join(' ') : '<em>Tu programa está vacío. Toca los comandos de abajo.</em>'}</div>
     <div>${['avanzar','derecha','izquierda'].map(c => `<button class="btn sec" data-rob="${key}" onclick="robAdd(${i},${j},'${c}')">${NOM[c]}</button>`).join('')}</div>
-    <div><button class="btn" data-rob="${key}" onclick="robRun(${i},${j})">▶ ¡Ejecutar!</button><button class="btn sec" data-rob="${key}" onclick="robBorrar(${i},${j})">Borrar</button></div>
+    <div><button class="btn" data-rob="${key}" onclick="robRun(${i},${j})">${icono('ejecutar')}Ejecutar</button><button class="btn sec" data-rob="${key}" onclick="robBorrar(${i},${j})">Borrar</button></div>
     <div class="fb" id="m-${key}"></div>`;
 }
 function robAdd(i,j,c){ const rs = robSt(i,j); if (rs.corriendo) return; rs.prog.push(c); render(); }
@@ -1021,9 +1021,9 @@ function pyRun(src){
 
 function htmlCodigo(i){
   const hecho = S.cod && S.cod['u'+i];
-  return `<div class="card sub bloque codigo"><div class="num">Reto de código</div>
+  return `<div class="hoja codigo"><p class="nota-mano">reto de código</p>
     <p>Abre el taller del código, lee la misión y agrega o cambia el código. Después ejecútalo para ver el resultado en la terminal.</p>
-    <div class="fb" id="codst${i}">${hecho ? '<span class="good-text">✔ Completado</span>' : ''}</div>
+    <div class="fb" id="codst${i}">${hecho ? '<span class="good-text">' + icono('check') + ' Completado</span>' : ''}</div>
     <button class="btn" onclick="abrirCodigo(${i})">Abrir el reto de código</button></div>`;
 }
 function abrirCodigo(i){
@@ -1035,7 +1035,7 @@ function abrirCodigo(i){
   m.onclick = e => { if (e.target === m) cerrarCodigo(); };
   m.innerHTML = `<div class="cm-win" role="dialog" aria-modal="true" aria-label="Reto de código">
     <section class="cm-left">
-      <div class="cm-lefthead"><span class="num">${ZONAS[i]}</span><button class="btn sec" onclick="cerrarCodigo()">✕ Cerrar</button></div>
+      <div class="cm-lefthead"><span class="nota-mano">${escapar(ZONAS[i])}</span><button class="btn sec" onclick="cerrarCodigo()">${icono('cruz')}Cerrar</button></div>
       <h2>Reto de código</h2>
       <div class="ej"><b>Tu misión:</b> ${C.pista}</div>
       <p class="nota-com"><b>Nota:</b> las líneas que empiezan con # son <b>comentarios</b>. La computadora las ignora: son solo notas para ti.</p>
@@ -1047,7 +1047,7 @@ function abrirCodigo(i){
     </section>
     <section class="cm-right">
       <div class="cm-pane">
-        <div class="cm-tabs"><span class="cm-tab">reto.py</span><span class="cm-spacer"></span><button class="cm-btn" onclick="codRun(${i})" title="Ejecutar (Ctrl + Enter)">▶ Ejecutar</button><button class="cm-btn cm-sec" onclick="codReset(${i})">↺ Reiniciar</button></div>
+        <div class="cm-tabs"><span class="cm-tab">reto.py</span><span class="cm-spacer"></span><button class="cm-btn" onclick="codRun(${i})" title="Ejecutar (Ctrl + Enter)">${icono('ejecutar')}Ejecutar</button><button class="cm-btn cm-sec" onclick="codReset(${i})">${icono('reiniciar')}Reiniciar</button></div>
         <div class="cm-code" id="edcaja${i}"><div class="ed-numeros" id="gut${i}"></div><textarea class="cm-area" id="ed${i}" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Código del reto" onkeydown="codTab(event,${i})" oninput="codEdit[${i}]=this.value;codNums(${i});codRevisarLuego(${i})" onscroll="$('gut${i}').scrollTop=this.scrollTop"></textarea></div>
         <div class="cm-teclas" id="teclas${i}" hidden aria-label="Teclas rápidas">${TECLAS.map((t,k) => `<button type="button" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="codTecla(${i},${k})" aria-label="${t.n}">${t.v}</button>`).join('')}</div>
         <div class="cm-aviso" id="aviso${i}" aria-live="polite"></div>
@@ -1099,7 +1099,7 @@ function errorEnVivo(src){
 }
 function pintarAviso(i, err){
   const av = $('aviso'+i); if (!av) return;
-  av.innerHTML = err ? `<button type="button" class="cm-aviso-btn" onclick="irALinea(${i},${err.linea})">⚠ ${err.linea ? 'Línea ' + err.linea + ': ' : ''}${escapar(err.mensaje)}</button>` : '';
+  av.innerHTML = err ? `<button type="button" class="cm-aviso-btn" onclick="irALinea(${i},${err.linea})">${icono('aviso')} ${err.linea ? 'Línea ' + err.linea + ': ' : ''}${escapar(err.mensaje)}</button>` : '';
 }
 const revisarReloj = {};
 function codRevisar(i){
@@ -1220,10 +1220,10 @@ function cargarCM(){
         m.type = 'importmap'; m.id = 'mapa-cm'; m.textContent = JSON.stringify(mapaCM());
         document.head.appendChild(m);
       }
-      cmPromesa = Promise.all(piezas.map(x => import('@codemirror/' + x)));
+      cmPromesa = Promise.all([...piezas.map(x => import('@codemirror/' + x)), import('@lezer/highlight')]);
     } catch(e){ cmPromesa = Promise.reject(e); }
     cmPromesa = cmPromesa
-      .then(([state, view, commands, language, autocomplete, lint, py]) => ({state, view, commands, language, autocomplete, lint, py}))
+      .then(([state, view, commands, language, autocomplete, lint, py, hl]) => ({state, view, commands, language, autocomplete, lint, py, hl}))
       .catch(e => { cmPromesa = null; throw e; });
   }
   return cmPromesa;
@@ -1262,18 +1262,30 @@ function diagnosticosTuli(doc, i){
   const from = l.from + (l.text.length - l.text.trimStart().length);
   return [{from, to: Math.max(l.to, from), severity: 'error', message: (err.linea ? 'Línea ' + err.linea + ': ' : '') + err.mensaje}];
 }
+function estiloCodigo(cm){
+  const t = cm.hl.tags;
+  return cm.language.syntaxHighlighting(cm.language.HighlightStyle.define([
+    {tag: [t.keyword, t.controlKeyword, t.operatorKeyword, t.definitionKeyword], color: '#FFD27A', fontWeight: '600'},
+    {tag: [t.string, t.special(t.string)], color: '#8FEAC9'},
+    {tag: [t.number, t.bool, t.null], color: '#FFB38A'},
+    {tag: [t.comment, t.lineComment], color: '#A3ACE6', fontStyle: 'italic'},
+    {tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#7FE3F0'},
+    {tag: [t.variableName, t.propertyName], color: '#F7F4EC'},
+    {tag: [t.operator, t.punctuation, t.paren, t.bracket], color: '#D6DAF5'}
+  ]));
+}
 function extensionesTuli(cm, i){
   const {EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection} = cm.view;
   const {EditorState} = cm.state;
   const {history, defaultKeymap, historyKeymap, indentWithTab} = cm.commands;
-  const {indentOnInput, indentUnit, bracketMatching, syntaxHighlighting, defaultHighlightStyle} = cm.language;
+  const {indentOnInput, indentUnit, bracketMatching} = cm.language;
   const {autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap, insertBracket} = cm.autocomplete;
   const {linter, lintGutter} = cm.lint;
   return [
     lineNumbers(), highlightActiveLineGutter(), highlightActiveLine(), drawSelection(), history(),
     EditorState.tabSize.of(4), indentUnit.of('    '),
     cm.py.python(), indentOnInput(), bracketMatching(), closeBrackets(),
-    syntaxHighlighting(defaultHighlightStyle, {fallback: true}),
+    estiloCodigo(cm),
     autocompletion({override: [ctx => fuenteTuli(ctx, i)], icons: false}),
     lintGutter(), linter(v => diagnosticosTuli(v.state.doc, i), {delay: 700}),
     keymap.of([{key: 'Mod-Enter', run: () => { codRun(i); return true; }}, ...closeBracketsKeymap, ...completionKeymap, ...historyKeymap, indentWithTab, ...defaultKeymap]),
@@ -1287,18 +1299,23 @@ function extensionesTuli(cm, i){
     EditorView.updateListener.of(u => { if (u.docChanged) codEdit[i] = u.state.doc.toString(); }),
     EditorView.contentAttributes.of({autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Código del reto'}),
     EditorView.theme({
-      '&': {flex: '1', minWidth: '0', height: '100%', fontSize: '16px', backgroundColor: '#FFFCF2'},
-      '.cm-scroller': {fontFamily: 'ui-monospace,Menlo,Consolas,monospace', lineHeight: '24px'},
-      '.cm-content': {padding: '12px 0'},
-      '.cm-gutters': {backgroundColor: '#EFE6CC', color: '#8C7F63', borderRight: '1px solid rgba(23,33,59,.12)'},
-      '.cm-activeLine': {backgroundColor: 'rgba(181,83,42,.06)'},
-      '.cm-activeLineGutter': {backgroundColor: 'rgba(181,83,42,.14)'},
+      '&': {flex: '1', minWidth: '0', height: '100%', fontSize: '16px', backgroundColor: '#1B2257', color: '#F7F4EC'},
+      '.cm-scroller': {fontFamily: 'ui-monospace,Menlo,Consolas,monospace', lineHeight: '26px'},
+      '.cm-content': {padding: '12px 0', caretColor: '#3FE0EE'},
+      '.cm-cursor, .cm-dropCursor': {borderLeftColor: '#3FE0EE', borderLeftWidth: '2px'},
+      '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': {backgroundColor: 'rgba(63,224,238,.28)'},
+      '.cm-gutters': {backgroundColor: '#161C49', color: '#A3ACE6', borderRight: '2px solid #3A4590'},
+      '.cm-activeLine': {backgroundColor: 'rgba(255,210,122,.08)'},
+      '.cm-activeLineGutter': {backgroundColor: 'rgba(255,210,122,.16)', color: '#FFD27A'},
+      '.cm-lintRange-error': {backgroundImage: 'none', borderBottom: '2px wavy #E0663A'},
+      '.cm-tooltip': {backgroundColor: '#F7F4EC', color: '#1F2A44', border: '2px solid #1F2A44', borderRadius: '8px'},
       '.cm-tooltip.cm-tooltip-autocomplete > ul': {fontFamily: 'ui-monospace,Menlo,Consolas,monospace', maxHeight: '14em'},
       '.cm-tooltip.cm-tooltip-autocomplete > ul > li': {padding: '6px 10px', lineHeight: '24px'},
-      '.cm-completionDetail': {fontFamily: "'Nunito',sans-serif", fontStyle: 'normal', marginLeft: '10px', color: '#6B7280'},
-      '.cm-tooltip-autocomplete ul li[aria-selected] .cm-completionDetail': {color: '#E8ECFF'},
-      '.cm-tooltip-lint': {fontFamily: "'Nunito',sans-serif", fontSize: '15px'}
-    })
+      '.cm-tooltip-autocomplete ul li[aria-selected]': {backgroundColor: '#26306E', color: '#FFFFFF'},
+      '.cm-completionDetail': {fontFamily: "'Lexend',sans-serif", fontStyle: 'normal', marginLeft: '10px', color: '#5A6380'},
+      '.cm-tooltip-autocomplete ul li[aria-selected] .cm-completionDetail': {color: '#D6DAF5'},
+      '.cm-tooltip-lint': {fontFamily: "'Lexend',sans-serif", fontSize: '15px'}
+    }, {dark: true})
   ];
 }
 
@@ -1336,8 +1353,8 @@ function codOk(i){
   registrarDia();
   guardar();
   const f = $('cfb'+i);
-  if (f) f.innerHTML = '<span class="good-text">✔ ¡Código completado! Tuli está feliz.</span>';
-  const st = $('codst'+i); if (st) st.innerHTML = '<span class="good-text">✔ Completado</span>';
+  if (f) f.innerHTML = '<span class="good-text">' + icono('check') + ' ¡Código completado! Tuli está feliz.</span>';
+  const st = $('codst'+i); if (st) st.innerHTML = '<span class="good-text">' + icono('check') + ' Completado</span>';
 }
 function codSim(i, cmds){
   const ex = UNIDADES[i].ejercicios[0];
@@ -1487,7 +1504,7 @@ async function pedirAlServidor(codigo, datos, url = URL_PISTAS){
 
 function pintarPista(i, contenido){ const caja = $('pista'+i); if (caja) caja.innerHTML = contenido; }
 function limpiarPista(i){ pintarPista(i, ''); }
-function mostrarBotonPista(i){ pintarPista(i, `<button class="cm-btn" onclick="pedirPista(${i})">💡 Pídele una pista a Tuli</button>`); }
+function mostrarBotonPista(i){ pintarPista(i, `<button class="cm-btn" onclick="pedirPista(${i})">${icono('foco')}Pídele una pista a Tuli</button>`); }
 function globoPista(texto){ return `<div class="tcara">${tuliCara()}</div><div class="cm-pista-txt">${escapar(texto)}</div>`; }
 async function pedirPista(i){
   const it = ultimoIntento[i];
