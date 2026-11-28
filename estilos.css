@@ -414,3 +414,9 @@ a.btn{text-decoration:none}
 .tiles b{display:block;font-family:var(--f-titulo);font-size:21px;margin-bottom:4px}
 .tiles span{display:block;font-size:16px;line-height:1.4}
 .t-a{background:#BDF3F8} .t-b{background:#FFE3A6} .t-c{background:#F6C9AE} .t-d{background:#D9DCFA}
+
+/* Reto de código: resultado esperado y pista aparte */
+.esperado-t{margin:12px 0 4px}
+.cm-esperado{margin:0 0 12px;white-space:pre-wrap}
+.cm-pista{margin:8px 0 12px}
+.cm-pista summary{cursor:pointer;font-weight:700;color:var(--plano-sombra)}
