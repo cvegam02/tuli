@@ -1259,7 +1259,7 @@ function abrirCodigo(i){
       <div class="ej"><b>Tu misión:</b> ${escapar(C.mision)}</div>
       ${C.esperado ? '<p class="esperado-t"><b>Al ejecutar, la terminal debe mostrar:</b></p><pre class="cm-ejemplo cm-esperado">' + escapar(C.esperado) + '</pre>' : ''}
       <details class="cm-pista"><summary>Ver pista</summary><p>${escapar(C.pista)}</p></details>
-      <p class="nota-com"><b>Nota:</b> las líneas que empiezan con # son <b>comentarios</b>. La computadora las ignora: son solo notas para ti.</p>
+      ${/^\s*#/m.test(C.inicial) ? '<p class="nota-com"><b>Nota:</b> las líneas que empiezan con # son <b>comentarios</b>. La computadora las ignora: son solo notas para ti.</p>' : ''}
       ${C.tipo === 'robot' ? '<div class="grid cm-grid" id="gc' + i + '">' + gridHTML(ex, null) + '</div>' : ''}
       <h3>Consejos</h3>
       <ul class="cm-tips">${A.consejos.map(t => '<li>' + escapar(t) + '</li>').join('')}</ul>
