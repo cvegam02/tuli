@@ -287,31 +287,44 @@ avanzar()</pre>
        ${cajaCard('ejemplo', 'Ejemplo: la regla del robot', '<p><b>Si</b> hay una pared delante, <b>entonces</b> gira a la derecha.<br><b>Si no</b> hay pared, avanza.</p><p>En cada casilla el robot revisa la condición otra vez y elige.</p>')}
        ${figM(4, 'robot', 'Un robot con ojos sensores frente a una pared, con una flecha que indica que gira a la derecha.', 'El robot revisa si hay pared antes de moverse.')}`, '', true),
 
-    pasoCard(5, 'cian', 'De la decisión al código',
-      `<p>En Python escribimos la misma decisión con <b>if</b> (si) y <b>else</b> (si no). Un dato verdadero se escribe <b>True</b> y uno falso, <b>False</b>.</p>
+    pasoCard(5, 'oro', 'Una variable es una caja con nombre',
+      `<p>Para decidir, el programa necesita <b>recordar</b> cómo están las cosas hoy. Lo guarda en una <b>variable</b>: una caja con una etiqueta. La etiqueta es el <b>nombre</b> y lo que hay adentro es el <b>dato</b>.</p>
+       <pre class="cm-ejemplo">llueve = True</pre>
+       <p>Se lee: «guarda <b>True</b> en la caja llamada <b>llueve</b>». El signo <b>=</b> aquí significa <b>guarda</b>.</p>
+       <p>Para las condiciones se guardan dos datos especiales, siempre con mayúscula inicial:</p>
+       <div class="tiles">
+         <div class="t-a"><b>True</b><span>verdadero: sí pasa</span></div>
+         <div class="t-b"><b>False</b><span>falso: no pasa</span></div>
+       </div>
+       ${cajaCard('ejemplo', 'Ejemplo: cambiar lo que guarda la caja', '<p><b>llueve = True</b> → hoy sí llueve.<br><b>llueve = False</b> → hoy no llueve.</p><p>Es la misma caja con otro dato adentro. Puedes ponerle el nombre que quieras, pero conviene que diga qué guarda.</p>')}
+       ${figM(4, 'variable', 'Una caja con una etiqueta que dice llueve y un cartel verdadero adentro, junto a un robot que la mira.', 'Una variable es una caja con nombre que guarda un dato.')}`, '', true),
+
+    pasoCard(6, 'cian', 'De la decisión al código',
+      `<p>Ahora sí: en Python escribimos la decisión con <b>if</b> (si) y <b>else</b> (si no), usando la variable que acabamos de guardar.</p>
        <pre class="cm-ejemplo">llueve = True
 if llueve:
     print("Llevo paraguas")
 else:
     print("No llevo paraguas")</pre>
        <ul>
-         <li><b>llueve = True</b> guarda la respuesta: hoy sí llueve.</li>
-         <li><b>if llueve:</b> revisa la condición. Los dos puntos <b>:</b> son obligatorios.</li>
+         <li><b>llueve = True</b> guarda el dato: hoy sí llueve.</li>
+         <li><b>if llueve:</b> revisa lo que hay en la caja. Los dos puntos <b>:</b> son obligatorios.</li>
          <li>Lo que va <b>con sangría</b> (4 espacios hacia la derecha) es lo que se hace si es verdadera.</li>
          <li><b>else:</b> abre el camino para cuando es falsa.</li>
        </ul>
-       <p>Como <b>llueve</b> es <b>True</b>, la terminal muestra: <b>Llevo paraguas</b>. Si cambias a <b>False</b>, muestra: <b>No llevo paraguas</b>.</p>
+       <p>Como <b>llueve</b> guarda <b>True</b>, la terminal muestra: <b>Llevo paraguas</b>. Si cambias a <b>False</b>, muestra: <b>No llevo paraguas</b>.</p>
        ${figM(4, 'codigo', 'Un camino que se divide en dos, junto a las líneas de código if y else que lo describen.', 'if y else son los dos caminos escritos en código.')}`, '', true),
 
     cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Inventa tres reglas del tipo «si… entonces…» para tu cuarto, como «si la luz está apagada, entonces la enciendo». Pide a alguien que te diga cómo está el cuarto hoy y tú dices qué haces en cada regla.</p>'),
 
-    `<div class="recuerda"><b>Recuerda</b><ul><li>Una condición es una pregunta de sí o no.</li><li>Si es verdadera, se hace lo del «entonces». Si es falsa, lo del «si no».</li><li>En Python se escribe con if y else, y con sangría.</li></ul></div>`
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Una condición es una pregunta de sí o no.</li><li>Si es verdadera, se hace lo del «entonces». Si es falsa, lo del «si no».</li><li>Una variable es una caja con nombre que guarda un dato, como llueve = True.</li><li>En Python se escribe con if y else, y con sangría.</li></ul></div>`
   ],
   resumen: [
     "Una condición es una pregunta que solo se contesta con sí o no.",
     "Si la condición es verdadera, se hace lo del «entonces»; si es falsa, lo del «si no».",
     "Solo se toma un camino, según la respuesta de hoy.",
     "Los robots revisan condiciones, como «¿hay una pared delante?», para decidir qué hacer.",
+    "Una variable es una caja con nombre que guarda un dato; para las condiciones se usa True o False.",
     "En Python: if revisa la condición, else es el otro camino, y lo de adentro va con sangría."
   ],
   ejercicios: [
@@ -321,16 +334,16 @@ else:
     {t:"quiz", q:"Regla del robot: si hay pared delante, gira a la derecha; si no, avanza. El robot pasa por 3 casillas: en las dos primeras no hay pared delante y en la tercera sí. ¿Qué hace, en orden?", o:["Avanza, avanza, gira a la derecha","Gira a la derecha, avanza, avanza","Avanza, gira a la derecha, avanza"], a:0, e:"En cada casilla revisa la condición: sin pared avanza, con pared gira."},
     {t:"quiz", q:"Si llueve, llevo paraguas. Si hace sol, uso gorra. Hoy llueve y hace sol. ¿Qué llevo?", o:["Paraguas y gorra","Solo gorra","Nada"], a:0, e:"Son dos reglas distintas y las dos condiciones se cumplen, así que se hacen las dos cosas."},
     {t:"clasificar", q:"Cada situación tiene una regla. ¿Se hace la acción o no?", grupos:["Se hace la acción","No se hace"], items:[{x:"Si tengo sed, tomo agua. Tengo sed.",g:0},{x:"Si es de noche, enciendo la luz. Es de día.",g:1},{x:"Si el número es par, lo cuento. El número es 7.",g:1},{x:"Si hay pared, giro. Hay una pared.",g:0},{x:"Si la puerta está abierta, entro. Está cerrada.",g:1},{x:"Si me caí, me levanto. Me caí.",g:0}], e:"Si la condición se cumple, se hace la acción. Si no se cumple, no."},
-    {t:"emparejar", q:"Une cada palabra con lo que significa.", pares:[["Condición","Una pregunta que se contesta con sí o no"],["Entonces","Lo que hago si la respuesta es sí"],["Si no","Lo que hago si la respuesta es no"],["Verdadera","Cuando la condición sí se cumple"]], e:"Una condición se revisa: si es verdadera, entonces; si es falsa, si no."},
+    {t:"emparejar", q:"Une cada palabra con lo que significa.", pares:[["Condición","Una pregunta que se contesta con sí o no"],["Variable","Una caja con nombre que guarda un dato"],["Si no","Lo que hago si la respuesta es no"],["Verdadera","Cuando la condición sí se cumple"]], e:"Una variable guarda el dato; la condición lo revisa; verdadera hace lo del entonces y falsa lo del si no."},
     {t:"completar", q:"Completa la regla del robot. ¿Qué va en el hueco?", lineas:["Mirar si hay una pared delante","Si hay pared, girar a la derecha","___, avanzar"], o:["Si no hay pared","Si hay pared","Si quiero"], a:0, e:"El otro camino es para cuando la condición es falsa: si no hay pared, avanza."},
     {t:"vfrazon", q:"¿Verdadero o falso? Con «si… entonces… si no», el programa siempre hace las dos acciones.", v:false, razones:["Solo hace la acción del camino que corresponde a la respuesta","Siempre hace primero la acción del entonces","No hace ninguna de las dos"], a:0, e:"Es como una bifurcación: eliges un solo camino, según si la condición es verdadera o falsa."}
   ],
   evaluacion: [
-    {q:"En la regla «si llueve, entonces llevo paraguas», ¿qué parte es la condición?", o:["Llueve","Llevo paraguas","Entonces"], a:0, e:"La condición es lo que se revisa después del «si»: ¿llueve?", pista:"La condición es la pregunta de sí o no. ¿Cuál de las tres partes se puede contestar con sí o no?", ref:{id:"paso-1", t:"Paso 1 · Una condición es una pregunta"}},
+    {q:"En el código llueve = True, ¿qué es llueve?", o:["El nombre de la variable, la caja que guarda el dato","El dato que se guarda","Una orden para mostrar un mensaje"], a:0, e:"llueve es el nombre de la caja; True es el dato que guarda adentro.", pista:"Piensa en la caja con etiqueta: ¿la etiqueta es el nombre o el dato que va adentro?", ref:{id:"paso-5", t:"Paso 5 · Una variable es una caja con nombre"}},
     {q:"Regla: si llueve, llevo paraguas. Llueve, pero no llevo paraguas. ¿Qué pasó?", o:["Rompí la regla","Cumplí la regla","La regla no aplica"], a:0, e:"La condición se cumplió, así que debía llevar paraguas.", pista:"Primero revisa: ¿la condición es verdadera hoy? Si lo es, ¿qué tocaba hacer?", ref:{id:"paso-3", t:"Paso 3 · Verdadera o falsa"}},
     {q:"Regla: si el número es par, escribo «par»; si no, escribo «impar». El número es 9. ¿Qué escribo?", o:["par","impar","Nada"], a:1, e:"El 9 no es par, así que la condición es falsa y se hace lo del «si no».", pista:"Revisa primero la condición: ¿el 9 es par? Después elige el camino.", ref:{id:"paso-2", t:"Paso 2 · Si… entonces… si no"}},
     {q:"Un robot tiene dos reglas: si hay pared delante, gira a la derecha; si no hay pared, avanza. Ve una pared a su izquierda, pero delante no hay nada. ¿Qué hace?", o:["Gira a la derecha","Avanza","Se apaga"], a:1, e:"Solo importa la pared de delante, y ahí no hay nada.", pista:"La regla pregunta solo por la pared de delante. ¿Qué lugar mira la regla?", ref:{id:"paso-4", t:"Paso 4 · Un robot que decide"}},
-    {q:"En Python, ¿qué palabra abre el camino para cuando la condición es falsa?", o:["else","print","True"], a:0, e:"else significa «si no»: lo que va ahí se hace cuando la condición es falsa.", pista:"En el programa del paraguas hay dos palabras que abren caminos: if y otra. ¿Cuál es la otra?", ref:{id:"paso-5", t:"Paso 5 · De la decisión al código"}}
+    {q:"En Python, ¿qué palabra abre el camino para cuando la condición es falsa?", o:["else","print","True"], a:0, e:"else significa «si no»: lo que va ahí se hace cuando la condición es falsa.", pista:"En el programa del paraguas hay dos palabras que abren caminos: if y otra. ¿Cuál es la otra?", ref:{id:"paso-6", t:"Paso 6 · De la decisión al código"}}
   ]
 },
 {
@@ -1013,7 +1026,7 @@ const CODIGO_AYUDA = [
   {consejos:['print() muestra un mensaje en la terminal.','El texto va entre comillas " ".','Cada print() es una línea nueva en la terminal.','Al ejecutarlo, la terminal muestra: Hola','Las líneas que empiezan con # son comentarios: la computadora las ignora. Son solo notas para ti.'], ejemplo:'print("Hola")'},
   {consejos:['Cada print() es un paso de la receta.','El orden de las líneas es el orden de los pasos.','Para agregar un paso, copia una línea y cambia el texto.'], ejemplo:'print("Abrir la caja")\nprint("Sacar el cereal")'},
   {consejos:['Cada avanzar() mueve al robot un paso al frente.','girar_derecha() lo hace girar en su lugar.','Los paréntesis () son obligatorios.'], ejemplo:'avanzar()\ngirar_derecha()\navanzar()'},
-  {consejos:['True significa verdadero y False significa falso.','if revisa una condición. Lo que va con sangría solo se hace si es verdadera.','else hace lo otro cuando la condición es falsa.'], ejemplo:'edad = 10\nif edad >= 10:\n    print("Grande")\nelse:\n    print("Pequeño")'},
+  {consejos:['llueve es una variable: una caja con nombre que guarda True o False.','True significa verdadero y False significa falso.','if revisa una condición. Lo que va con sangría solo se hace si es verdadera.','else hace lo otro cuando la condición es falsa.'], ejemplo:'edad = 10\nif edad >= 10:\n    print("Grande")\nelse:\n    print("Pequeño")'},
   {consejos:['range(5) repite 5 veces: 0, 1, 2, 3, 4.','La línea que se repite va con sangría (4 espacios).','Cambia el número para cambiar cuántas veces se repite.'], ejemplo:'for i in range(2):\n    print("Hola")'},
   {consejos:['and: verdadero solo si las dos partes son verdaderas.','or: verdadero si al menos una parte es verdadera.','Escribe True o False tal cual, con mayúscula.','Al ejecutarlo, la terminal muestra False y después True.'], ejemplo:'print(True and False)\nprint(True or False)'},
   {consejos:['La terminal muestra lo que el programa imprime.','Compara cada línea con lo que debería decir.','Cambia solo el texto entre comillas, no el print().','Al ejecutarlo, la terminal muestra: Hola'], ejemplo:'print("Hola")'}
