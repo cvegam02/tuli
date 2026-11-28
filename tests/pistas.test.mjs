@@ -2,9 +2,9 @@
 // Ejecutar desde la raíz del proyecto con:  node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cargarPagina, html } from './helpers/pagina.mjs';
+import { cargarPagina, html, js, copia } from './helpers/pagina.mjs';
 
-const CLAVE = 'sk-ant-api03-PRUEBA-0000000000000000-abcd';
+const FAMILIA = 'codigo-de-prueba-123';
 
 /* ---------- Comparar la salida con tolerancia ---------- */
 
@@ -91,97 +91,139 @@ test('robot: los print de más se ignoran y solo cuentan los comandos', () => {
   );
 });
 
-/* ---------- Pistas de Claude ---------- */
+/* ---------- Pistas: la página se las pide al servidor de Tuli en Vercel ---------- */
 
-function conFetch(respuesta) {
+function conFetch(respuesta, opciones = {}) {
   const llamadas = [];
-  const fetch = async (url, opciones) => {
-    llamadas.push({ url, opciones, cuerpo: JSON.parse(opciones.body) });
+  const fetch = async (url, op) => {
+    llamadas.push({ url, opciones: op, cuerpo: JSON.parse(op.body) });
     if (respuesta instanceof Error) throw respuesta;
-    return { ok: respuesta.status === 200, status: respuesta.status, json: async () => respuesta.json };
+    return {
+      ok: respuesta.status === 200,
+      status: respuesta.status,
+      json: async () => { if (respuesta.json === undefined) throw new SyntaxError('no es JSON'); return respuesta.json; },
+    };
   };
-  return { p: cargarPagina({ fetch }), llamadas };
+  return { p: cargarPagina({ fetch, ...opciones }), llamadas };
 }
-const OK = { status: 200, json: { content: [{ type: 'text', text: 'Revisa la línea 2: ¿dice lo mismo que la línea 1?' }] } };
+const OK = { status: 200, json: { texto: 'Revisa la línea 2: ¿dice lo mismo que la línea 1?' } };
+const MAL = 'print("Hola, Tuli")\nprint("Adiós, Tuli")';
+const pistaDe = (p) => p.elementos.pista6.innerHTML;
 
-test('sin clave, Tuli pide que un adulto la conecte y no llama a internet', async () => {
+test('sin código familiar, Tuli pide que un adulto la conecte y no llama a internet', async () => {
   const { p, llamadas } = conFetch(OK);
-  await correr(p, 6, 'print("Hola, Tuli")\nprint("Adiós, Tuli")');
+  await correr(p, 6, MAL);
   await p.evaluar('pedirPista(6)');
-  assert.match(p.elementos.pista6.innerHTML, /adulto/);
+  assert.match(pistaDe(p), /adulto/);
   assert.equal(llamadas.length, 0);
 });
 
-test('con clave, pide la pista a Claude y la muestra', async () => {
+test('con código familiar, pide la pista al servidor de Tuli y la muestra', async () => {
   const { p, llamadas } = conFetch(OK);
-  p.evaluar(`guardarClave(${JSON.stringify(CLAVE)})`);
-  await correr(p, 6, 'print("Hola, Tuli")\nprint("Adiós, Tuli")');
+  p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
+  p.evaluar('S.nombre = "Lucía"');
+  await correr(p, 6, MAL);
   await p.evaluar('pedirPista(6)');
   assert.equal(llamadas.length, 1);
   const { url, opciones, cuerpo } = llamadas[0];
-  assert.equal(url, 'https://api.anthropic.com/v1/messages');
-  assert.equal(opciones.headers['x-api-key'], CLAVE);
-  assert.equal(opciones.headers['anthropic-version'], '2023-06-01');
-  assert.equal(opciones.headers['anthropic-dangerous-direct-browser-access'], 'true');
-  assert.equal(cuerpo.model, p.evaluar('MODELO_PISTAS'));
-  assert.ok(cuerpo.max_tokens <= 400);
-  assert.match(cuerpo.system, /No escribas la solución/);
-  const texto = cuerpo.messages[0].content;
-  assert.match(texto, /2 \| print\("Adiós, Tuli"\)/, 'Manda el código con números de línea');
-  assert.match(texto, /Compara las dos líneas/, 'Manda la misión del reto');
-  assert.ok(!opciones.body.includes(CLAVE), 'La clave no va en el mensaje');
-  assert.ok(!/Ania/.test(opciones.body), 'No se manda el nombre de la niña');
-  assert.match(p.elementos.pista6.innerHTML, /Revisa la línea 2/);
+  assert.equal(url, '/api/pista');
+  assert.equal(opciones.method, 'POST');
+  assert.equal(opciones.headers['x-codigo-familia'], FAMILIA);
+  assert.deepEqual(Object.keys(cuerpo).sort(), ['codigo', 'resultado', 'reto']);
+  assert.equal(cuerpo.reto, 6);
+  assert.equal(cuerpo.codigo, MAL);
+  assert.match(cuerpo.resultado, /Adiós, Tuli/);
+  assert.ok(!opciones.body.includes(FAMILIA), 'El código familiar no va en el mensaje');
+  assert.ok(!/Lucía/.test(opciones.body), 'No se manda el nombre de la niña');
+  assert.match(pistaDe(p), /Revisa la línea 2/);
 });
 
-test('si el código no cambió, no vuelve a llamar a Claude', async () => {
+test('si el código no cambió, no vuelve a pedir la pista', async () => {
   const { p, llamadas } = conFetch(OK);
-  p.evaluar(`guardarClave(${JSON.stringify(CLAVE)})`);
-  await correr(p, 6, 'print("Hola, Tuli")\nprint("Adiós, Tuli")');
+  p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
+  await correr(p, 6, MAL);
   await p.evaluar('pedirPista(6)');
-  await correr(p, 6, 'print("Hola, Tuli")\nprint("Adiós, Tuli")');
+  await correr(p, 6, MAL);
   await p.evaluar('pedirPista(6)');
   assert.equal(llamadas.length, 1);
-  assert.match(p.elementos.pista6.innerHTML, /ya te la di/);
+  assert.match(pistaDe(p), /ya te la di/);
 });
 
-test('errores de conexión se explican sin asustar', async () => {
+test('los errores del servidor se explican sin asustar', async () => {
   for (const [respuesta, patron] of [
-    [{ status: 401, json: {} }, /adulto/],
-    [{ status: 429, json: {} }, /espera/i],
+    [{ status: 401, json: { error: 'codigo' } }, /código familiar/],
+    [{ status: 500, json: { error: 'config' } }, /adulto/],
+    [{ status: 502, json: { error: 'clave' } }, /adulto/],
+    [{ status: 402, json: { error: 'creditos' } }, /créditos/],
+    [{ status: 429, json: { error: 'limite' } }, /espera/i],
+    [{ status: 503, json: { error: 'ocupado' } }, /ocupado/],
+    [{ status: 404 }, /adulto/],
     [new Error('offline'), /internet/],
   ]) {
     const { p } = conFetch(respuesta);
-    p.evaluar(`guardarClave(${JSON.stringify(CLAVE)})`);
-    await correr(p, 6, 'print("Hola, Tuli")\nprint("Adiós, Tuli")');
+    p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
+    await correr(p, 6, MAL);
     await p.evaluar('pedirPista(6)');
-    assert.match(p.elementos.pista6.innerHTML, patron);
+    assert.match(pistaDe(p), patron, JSON.stringify(respuesta.json || respuesta.message));
   }
 });
 
-/* ---------- La clave en el Panel para papás ---------- */
+test('abierta como archivo, explica que las pistas viven en internet y no llama', async () => {
+  const { p, llamadas } = conFetch(OK, { location: { protocol: 'file:', hostname: '' } });
+  p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
+  await correr(p, 6, MAL);
+  await p.evaluar('pedirPista(6)');
+  assert.match(pistaDe(p), /internet/);
+  assert.equal(llamadas.length, 0);
+  p.evaluar(`ir('padres')`);
+  assert.match(p.elementos.app.innerHTML, /Vercel/);
+});
+
+test('la página ya no habla directo con Anthropic ni guarda claves', () => {
+  for (const s of ['api.anthropic.com', 'x-api-key', 'anthropic-dangerous-direct-browser-access', 'sk-ant-']) {
+    assert.ok(!js.includes(s), 'Todavía aparece: ' + s);
+  }
+});
+
+/* ---------- El código familiar en el Panel para papás ---------- */
 
 test('el encabezado tiene un botón al Panel para papás', () => {
   assert.match(html, /onclick="ir\('padres'\)"/);
 });
 
-test('la clave se guarda aparte del progreso y nunca se muestra completa', () => {
+test('el código familiar se guarda aparte del progreso y nunca se muestra', () => {
   const p = cargarPagina();
-  p.evaluar(`guardarClave(${JSON.stringify(CLAVE)})`);
+  p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
   p.evaluar('S.ej.u0e0 = true; guardar()');
-  assert.equal(p.evaluar('leerClave()'), CLAVE);
-  assert.ok(!(p.almacen.get('escuelita-v2') || '').includes('sk-ant'), 'La clave no va en el progreso');
+  assert.equal(p.evaluar('leerCodigo()'), FAMILIA);
+  assert.ok(!(p.almacen.get('escuelita-v2') || '').includes(FAMILIA), 'El código no va en el progreso');
   p.evaluar(`ir('padres')`);
-  const panel = p.elementos.app.innerHTML;
-  assert.match(panel, /…abcd/);
-  assert.ok(!panel.includes(CLAVE));
-  p.evaluar('borrarClave()');
-  assert.equal(p.evaluar('leerClave()'), '');
+  assert.ok(!p.elementos.app.innerHTML.includes(FAMILIA));
+  assert.match(p.elementos.app.innerHTML, /Código guardado/);
+  p.evaluar('borrarCodigo()');
+  assert.equal(p.evaluar('leerCodigo()'), '');
 });
 
-test('una clave que no parece de Anthropic no se guarda', () => {
+test('un código familiar muy corto no se guarda', () => {
   const p = cargarPagina();
-  p.evaluar('guardarClave("hola123")');
-  assert.equal(p.evaluar('leerClave()'), '');
-  assert.match(p.elementos.claveFb.innerHTML, /sk-ant-/);
+  p.evaluar('guardarCodigo("abc")');
+  assert.equal(p.evaluar('leerCodigo()'), '');
+  assert.match(p.elementos.codigoFb.innerHTML, /8/);
+});
+
+test('probar la conexión desde el panel', async () => {
+  const bien = conFetch({ status: 200, json: { ok: true } });
+  bien.p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
+  await bien.p.evaluar('probarCodigo()');
+  assert.deepEqual(copia(bien.llamadas[0].cuerpo), { probar: true });
+  assert.match(bien.p.elementos.codigoFb.innerHTML, /Conexión correcta/);
+  const mal = conFetch({ status: 401, json: { error: 'codigo' } });
+  mal.p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
+  await mal.p.evaluar('probarCodigo()');
+  assert.match(mal.p.elementos.codigoFb.innerHTML, /código familiar/);
+});
+
+test('la clave de Anthropic que quedó de la versión anterior se borra del navegador', () => {
+  const p = cargarPagina({ guardado: { 'tuli-clave-claude': 'sk-ant-api03-VIEJA-000000000000000000' } });
+  assert.equal(p.almacen.has('tuli-clave-claude'), false);
 });

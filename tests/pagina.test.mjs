@@ -31,7 +31,7 @@ test('los enlaces de video abren en otra pestaña', () => {
   enlaces.forEach((a) => assert.match(a, /target="_blank"/, a));
 });
 
-test('el tutor con IA y la voz ya no están en la página', () => {
+test('la página no depende de window.claude ni de la voz', () => {
   for (const s of ["use('sample')", "use('tts')", "use('dictation')", 'htmlTutor', 'enviarTutor', 'PROMPT_TUTOR']) {
     assert.ok(!js.includes(s), 'Todavía aparece: ' + s);
   }
