@@ -261,26 +261,76 @@ avanzar()</pre>
 },
 {
   titulo: "Si… entonces",
-  svg: flujoSVG([{e:'🌧️',t:'¿Llueve?'},{e:'☂️',t:'Sí: paraguas'},{e:'☀️',t:'No: sin paraguas'}], false),
+  tarjetas: true,
   secciones: [
-    "<p>Una <b>condición</b> es una pregunta que tiene respuesta de sí o no. Con ella, la computadora decide qué hacer.</p>",
-    "<div class='ej'><b>Se lee así:</b> <b>si</b> algo pasa, <b>entonces</b> hago esto. Si no pasa, hago otra cosa.</div>",
-    "<div class='ej'><b>Ejemplo:</b> Si llueve, entonces llevo paraguas. Si no llueve, entonces no lo llevo.</div>"
+    pasoCard(1, 'cian', 'Una condición es una pregunta de sí o no',
+      `<p>Una <b>condición</b> es una pregunta que solo se puede contestar con <b>sí</b> o <b>no</b>. Con ella, la computadora decide qué hacer.</p>
+       ${cajaCard('ejemplo', 'Ejemplos de condiciones', '<p>¿Está lloviendo?<br>¿Hay una pared delante del robot?<br>¿El número es mayor que 10?</p><p>Todas se contestan con sí o no. «¿Qué color te gusta?» no es una condición, porque tiene muchas respuestas.</p>')}`,
+      figM(4, 'condicion', 'Una ventana con lluvia y un robot que se pregunta si está lloviendo, con un signo de interrogación sobre su cabeza.', 'Una condición es una pregunta de sí o no.')),
+
+    pasoCard(2, 'oro', 'Si… entonces… si no',
+      `<p>Con una condición el programa elige entre dos caminos:</p>
+       <p><b>Si</b> la respuesta es sí, <b>entonces</b> hace una cosa. <b>Si no</b>, hace otra.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: el paraguas', '<p><b>Si</b> llueve, <b>entonces</b> llevo paraguas.<br><b>Si no</b> llueve, salgo sin paraguas.</p><p>Nunca haces las dos cosas: según la respuesta, tomas un solo camino.</p>')}
+       ${figM(4, 'decision', 'Un camino que se divide en dos: uno lleva a un paraguas y el otro a un sol.', 'La condición decide por qué camino seguir.')}`, '', true),
+
+    pasoCard(3, 'cobre', 'Verdadera o falsa',
+      `<p>Cuando el programa revisa una condición, la respuesta es <b>verdadera</b> (sí) o <b>falsa</b> (no).</p>
+       <div class="tiles">
+         <div class="t-a"><b>Verdadera</b><span>La condición se cumple. Se hace lo del «entonces».</span></div>
+         <div class="t-b"><b>Falsa</b><span>No se cumple. Se hace lo del «si no», o nada.</span></div>
+       </div>
+       ${cajaCard('truco', 'Truco', '<p>Primero pregúntate: «¿lo que dice la condición pasó de verdad hoy?». Después elige el camino. No adivines la acción antes de revisar.</p>')}`, '', true),
+
+    pasoCard(4, 'lavanda', 'Un robot que decide',
+      `<p>Los robots usan condiciones todo el tiempo para saber qué hacer.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: la regla del robot', '<p><b>Si</b> hay una pared delante, <b>entonces</b> gira a la derecha.<br><b>Si no</b> hay pared, avanza.</p><p>En cada casilla el robot revisa la condición otra vez y elige.</p>')}
+       ${figM(4, 'robot', 'Un robot con ojos sensores frente a una pared, con una flecha que indica que gira a la derecha.', 'El robot revisa si hay pared antes de moverse.')}`, '', true),
+
+    pasoCard(5, 'cian', 'De la decisión al código',
+      `<p>En Python escribimos la misma decisión con <b>if</b> (si) y <b>else</b> (si no). Un dato verdadero se escribe <b>True</b> y uno falso, <b>False</b>.</p>
+       <pre class="cm-ejemplo">llueve = True
+if llueve:
+    print("Llevo paraguas")
+else:
+    print("No llevo paraguas")</pre>
+       <ul>
+         <li><b>llueve = True</b> guarda la respuesta: hoy sí llueve.</li>
+         <li><b>if llueve:</b> revisa la condición. Los dos puntos <b>:</b> son obligatorios.</li>
+         <li>Lo que va <b>con sangría</b> (4 espacios hacia la derecha) es lo que se hace si es verdadera.</li>
+         <li><b>else:</b> abre el camino para cuando es falsa.</li>
+       </ul>
+       <p>Como <b>llueve</b> es <b>True</b>, la terminal muestra: <b>Llevo paraguas</b>. Si cambias a <b>False</b>, muestra: <b>No llevo paraguas</b>.</p>
+       ${figM(4, 'codigo', 'Un camino que se divide en dos, junto a las líneas de código if y else que lo describen.', 'if y else son los dos caminos escritos en código.')}`, '', true),
+
+    cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Inventa tres reglas del tipo «si… entonces…» para tu cuarto, como «si la luz está apagada, entonces la enciendo». Pide a alguien que te diga cómo está el cuarto hoy y tú dices qué haces en cada regla.</p>'),
+
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Una condición es una pregunta de sí o no.</li><li>Si es verdadera, se hace lo del «entonces». Si es falsa, lo del «si no».</li><li>En Python se escribe con if y else, y con sangría.</li></ul></div>`
+  ],
+  resumen: [
+    "Una condición es una pregunta que solo se contesta con sí o no.",
+    "Si la condición es verdadera, se hace lo del «entonces»; si es falsa, lo del «si no».",
+    "Solo se toma un camino, según la respuesta de hoy.",
+    "Los robots revisan condiciones, como «¿hay una pared delante?», para decidir qué hacer.",
+    "En Python: if revisa la condición, else es el otro camino, y lo de adentro va con sangría."
   ],
   ejercicios: [
-    {t:"quiz", q:"Regla: si hace frío y tengo suéter, me pongo el suéter. Hoy hace frío y no tengo suéter. ¿Me pongo el suéter?", o:["Sí","No"], a:1},
-    {t:"quiz", q:"Regla: si el semáforo está en rojo, me detengo; si no, sigo. El semáforo está en amarillo. ¿Qué hago?", o:["Me detengo","Sigo caminando","Me escondo"], a:1},
-    {t:"quiz", q:"Regla del robot: Si hay una pared delante, entonces gira a la derecha. Delante NO hay pared. ¿Qué hace el robot?", o:["Gira a la derecha","Avanza sin girar","Se apaga"], a:1},
-    {t:"quiz", q:"Si el semáforo está en rojo, me detengo. Estoy en una esquina, el semáforo está en rojo y no pasa ningún coche. ¿Qué hago?", o:["Me detengo","Sigo caminando","Corro"], a:0},
-    {t:"quiz", q:"Si llueve, llevo paraguas. Si hace sol, uso gorra. Hoy llueve y hace sol. ¿Qué llevo?", o:["Paraguas y gorra","Solo gorra","Nada"], a:0},
-    {t:"emparejar", q:"Une cada condición con lo que hay que hacer.", pares:[["Si llueve","llevo paraguas ☂️"],["Si hace frío","me pongo un suéter 🧥"],["Si tengo sed","tomo agua 💧"],["Si el semáforo está en rojo","me detengo 🛑"]], e:"Cada condición tiene su acción: si pasa algo, entonces hago esto."}
+    {t:"quiz", q:"Regla: si llueve, llevo paraguas. Hoy hace sol y no llueve. ¿Llevo paraguas?", o:["Sí","No"], a:1, e:"La condición «llueve» es falsa hoy, así que no se hace lo del entonces."},
+    {t:"quiz", q:"Regla de un juego: si el dado cae en número par, avanzas 2 casillas; si no, te quedas. Sacas un 5. ¿Qué haces?", o:["Avanzo 2 casillas","Me quedo","Avanzo 5 casillas"], a:1, e:"El 5 no es par, así que la condición es falsa y se hace lo del «si no»: quedarse."},
+    {t:"orden", q:"Ordena los pasos para decidir si llevas paraguas.", pasos:["Mirar por la ventana","Preguntarte: ¿está lloviendo?","Decidir qué hacer según la respuesta","Salir de la casa"]},
+    {t:"quiz", q:"Regla del robot: si hay pared delante, gira a la derecha; si no, avanza. El robot pasa por 3 casillas: en las dos primeras no hay pared delante y en la tercera sí. ¿Qué hace, en orden?", o:["Avanza, avanza, gira a la derecha","Gira a la derecha, avanza, avanza","Avanza, gira a la derecha, avanza"], a:0, e:"En cada casilla revisa la condición: sin pared avanza, con pared gira."},
+    {t:"quiz", q:"Si llueve, llevo paraguas. Si hace sol, uso gorra. Hoy llueve y hace sol. ¿Qué llevo?", o:["Paraguas y gorra","Solo gorra","Nada"], a:0, e:"Son dos reglas distintas y las dos condiciones se cumplen, así que se hacen las dos cosas."},
+    {t:"clasificar", q:"Cada situación tiene una regla. ¿Se hace la acción o no?", grupos:["Se hace la acción","No se hace"], items:[{x:"Si tengo sed, tomo agua. Tengo sed.",g:0},{x:"Si es de noche, enciendo la luz. Es de día.",g:1},{x:"Si el número es par, lo cuento. El número es 7.",g:1},{x:"Si hay pared, giro. Hay una pared.",g:0},{x:"Si la puerta está abierta, entro. Está cerrada.",g:1},{x:"Si me caí, me levanto. Me caí.",g:0}], e:"Si la condición se cumple, se hace la acción. Si no se cumple, no."},
+    {t:"emparejar", q:"Une cada palabra con lo que significa.", pares:[["Condición","Una pregunta que se contesta con sí o no"],["Entonces","Lo que hago si la respuesta es sí"],["Si no","Lo que hago si la respuesta es no"],["Verdadera","Cuando la condición sí se cumple"]], e:"Una condición se revisa: si es verdadera, entonces; si es falsa, si no."},
+    {t:"completar", q:"Completa la regla del robot. ¿Qué va en el hueco?", lineas:["Mirar si hay una pared delante","Si hay pared, girar a la derecha","___, avanzar"], o:["Si no hay pared","Si hay pared","Si quiero"], a:0, e:"El otro camino es para cuando la condición es falsa: si no hay pared, avanza."},
+    {t:"vfrazon", q:"¿Verdadero o falso? Con «si… entonces… si no», el programa siempre hace las dos acciones.", v:false, razones:["Solo hace la acción del camino que corresponde a la respuesta","Siempre hace primero la acción del entonces","No hace ninguna de las dos"], a:0, e:"Es como una bifurcación: eliges un solo camino, según si la condición es verdadera o falsa."}
   ],
   evaluacion: [
-    {q:"Si tengo hambre, entonces como. Si tengo sueño, entonces duermo. Tengo hambre y sueño. ¿Qué pasa?", o:["Como y duermo","Solo como","Ninguna de las dos"], a:0, e:"Las dos condiciones se cumplen, así que se hacen las dos cosas."},
-    {q:"En la regla 'si llueve, entonces llevo paraguas', ¿qué parte es la condición?", o:["Llueve","Llevo paraguas","Entonces"], a:0, e:"La condición es lo que se revisa después del 'si'."},
-    {q:"Regla: si llueve, llevo paraguas. Llueve, pero no llevo paraguas. ¿Qué pasó?", o:["Rompí la regla","Cumplí la regla","La regla no aplica"], a:0, e:"La condición se cumplió, así que debía llevar paraguas."},
-    {q:"Si hay sol Y hace calor, uso gorra. Hay sol, pero no hace calor. ¿Uso gorra?", o:["Sí","No"], a:1, e:"Con 'Y' las dos condiciones deben cumplirse."},
-    {q:"Un robot tiene dos reglas: si hay pared delante, gira a la derecha; si no hay pared, avanza. Ve una pared a su izquierda, pero delante no hay nada. ¿Qué hace?", o:["Gira a la derecha","Avanza","Se apaga"], a:1, e:"Solo importa la pared de delante."}
+    {q:"En la regla «si llueve, entonces llevo paraguas», ¿qué parte es la condición?", o:["Llueve","Llevo paraguas","Entonces"], a:0, e:"La condición es lo que se revisa después del «si»: ¿llueve?", pista:"La condición es la pregunta de sí o no. ¿Cuál de las tres partes se puede contestar con sí o no?", ref:{id:"paso-1", t:"Paso 1 · Una condición es una pregunta"}},
+    {q:"Regla: si llueve, llevo paraguas. Llueve, pero no llevo paraguas. ¿Qué pasó?", o:["Rompí la regla","Cumplí la regla","La regla no aplica"], a:0, e:"La condición se cumplió, así que debía llevar paraguas.", pista:"Primero revisa: ¿la condición es verdadera hoy? Si lo es, ¿qué tocaba hacer?", ref:{id:"paso-3", t:"Paso 3 · Verdadera o falsa"}},
+    {q:"Regla: si el número es par, escribo «par»; si no, escribo «impar». El número es 9. ¿Qué escribo?", o:["par","impar","Nada"], a:1, e:"El 9 no es par, así que la condición es falsa y se hace lo del «si no».", pista:"Revisa primero la condición: ¿el 9 es par? Después elige el camino.", ref:{id:"paso-2", t:"Paso 2 · Si… entonces… si no"}},
+    {q:"Un robot tiene dos reglas: si hay pared delante, gira a la derecha; si no hay pared, avanza. Ve una pared a su izquierda, pero delante no hay nada. ¿Qué hace?", o:["Gira a la derecha","Avanza","Se apaga"], a:1, e:"Solo importa la pared de delante, y ahí no hay nada.", pista:"La regla pregunta solo por la pared de delante. ¿Qué lugar mira la regla?", ref:{id:"paso-4", t:"Paso 4 · Un robot que decide"}},
+    {q:"En Python, ¿qué palabra abre el camino para cuando la condición es falsa?", o:["else","print","True"], a:0, e:"else significa «si no»: lo que va ahí se hace cuando la condición es falsa.", pista:"En el programa del paraguas hay dos palabras que abren caminos: if y otra. ¿Cuál es la otra?", ref:{id:"paso-5", t:"Paso 5 · De la decisión al código"}}
   ]
 },
 {
@@ -362,7 +412,7 @@ const EJEMPLOS = [
   "<p><b>Problema:</b> una máquina de jugo recibe 2 naranjas y saca jugo. Vamos a separar sus tres partes.</p><ol><li><b>¿Qué metemos?</b> Las naranjas. Eso es la <b>entrada</b>.</li><li><b>¿Qué hace la máquina?</b> Las exprime. Eso es el <b>proceso</b>.</li><li><b>¿Qué sale?</b> El jugo. Eso es la <b>salida</b>.</li></ol><p><b>Ahora cambia algo:</b> si metes 5 naranjas, cambia la entrada y sale más jugo. El proceso sigue siendo exprimir.</p><p><b>Segundo ejemplo, ahora con instrucciones.</b> Quieres que el robot te traiga agua.</p><ol><li>Instrucción poco clara: «tráeme agua». ¿Dónde está el agua? ¿En qué la trae? ¿Me la da a mí?</li><li>Instrucción clara: «Ve a la cocina. Toma el vaso azul. Llénalo de agua. Camina hasta mí. Dame el vaso.»</li></ol><p>La segunda dice <b>qué, dónde y en qué orden</b>. Así la computadora no tiene que adivinar.</p>",
   "<p><b>Problema:</b> escribir el algoritmo para dejar lista la mochila. Vamos a construirlo con calma.</p><ol><li><b>¿Qué quiero lograr?</b> Que la mochila esté lista para salir.</li><li><b>Escribo las acciones sueltas:</b> abrir la mochila, meter el cuaderno, cerrar la mochila, ponérmela.</li><li><b>Las ordeno</b> preguntando qué necesita ir antes. No puedo meter el cuaderno con la mochila cerrada, así que abrir va primero.</li><li><b>Reviso:</b> ¿está completo? ¿se entiende? ¿termina? Sí a las tres.</li></ol><p><b>Algoritmo final:</b> 1) Abrir la mochila. 2) Meter el cuaderno. 3) Cerrar la mochila. 4) Ponérmela.</p><p>Si cambio el paso 1 al final, intento meter el cuaderno en una mochila cerrada y el algoritmo falla.</p>",
   "<p><b>Problema:</b> el robot empieza abajo a la izquierda y la estrella está 2 casillas arriba y 1 a la derecha.</p><ol><li>Primero, avanzar 2 veces: sube dos casillas.</li><li>Segundo, girar a la derecha: ahora mira a la derecha.</li><li>Tercero, avanzar 1 vez: llega a la estrella.</li></ol><p><b>Programa:</b> Avanzar, Avanzar, Girar a la derecha, Avanzar.</p>",
-  "<p><b>Regla:</b> si llueve, entonces llevo paraguas. Hoy llueve.</p><ol><li>Miro la condición: ¿llueve? Sí.</li><li>Como la condición se cumple, hago lo del entonces: llevo paraguas.</li></ol><p>Si hoy no lloviera, la condición sería falsa y no llevaría paraguas.</p>",
+  "<p><b>Regla:</b> si el número es mayor que 10, digo «grande»; si no, digo «pequeño». El número de hoy es 7.</p><ol><li>Miro la condición: ¿7 es mayor que 10? No.</li><li>Como la condición es falsa, me voy por el camino del «si no».</li><li>Digo: «pequeño».</li></ol><p>Si el número fuera 12, la condición sería verdadera y diría «grande».</p>",
   "<p><b>Problema:</b> dar 3 saltos.</p><ol><li>¿Qué se repite? Saltar.</li><li>¿Cuántas veces? 3.</li></ol><p>Con <b>repetir</b> escribimos: <i>repetir 3 veces: saltar</i>. El resultado es: salto, salto, salto.</p>",
   "<p><b>Problema:</b> ¿tengo chocolate (verdadero) <b>Y</b> tengo galleta (falso)?</p><ol><li>Escribo lo que dice cada parte: verdadero y falso.</li><li>Con <b>Y</b>, las dos partes deben ser verdaderas.</li><li>Una parte es falsa, así que el resultado es <b>falso</b>.</li></ol>",
   "<p><b>Problema:</b> el programa debía girar a la derecha, pero gira a la izquierda y el robot se equivoca.</p><ol><li>Leo los comandos uno por uno.</li><li>Comparo: debía decir derecha, pero dice izquierda.</li><li>Corrijo ese comando y pruebo otra vez.</li></ol>"
