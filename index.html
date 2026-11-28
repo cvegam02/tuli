@@ -428,26 +428,90 @@ print("Giro")</pre><span>Salto, Salto, Giro</span></div>
 },
 {
   titulo: "Verdadero, falso, Y y O",
-  svg: flujoSVG([{e:'🍫',t:'¿Tienes chocolate?'},{e:'🍪',t:'¿Tienes galleta?'},{e:'😋',t:'¿Puedes comer dulce?'}], false),
+  tarjetas: true,
   secciones: [
-    "<p>La computadora trabaja con <b>verdadero</b> o <b>falso</b>. Una frase es verdadera si pasa lo que dice, y falsa si no pasa.</p>",
-    "<div class='ej'><b>Y:</b> es verdadero solo si <i>las dos</i> partes son verdaderas. Ejemplo: 'tengo chocolate Y tengo galleta'. Si solo tienes chocolate, el resultado es falso.</div>",
-    "<div class='ej'><b>O:</b> es verdadero si <i>al menos una</i> parte es verdadera. Ejemplo: 'tengo chocolate O tengo galleta'. Con solo chocolate, ya es verdadero.</div>"
+    pasoCard(1, 'cian', 'Verdadero o falso',
+      `<p>Una frase es <b>verdadera</b> si pasa lo que dice, y <b>falsa</b> si no pasa. La computadora siempre se pregunta eso para decidir.</p>
+       ${cajaCard('ejemplo', 'Ejemplos', '<p>«Un perro tiene 4 patas» es <b>verdadero</b>.<br>«Un gato tiene 2 alas» es <b>falso</b>.</p>')}
+       <p>Hay momentos en que hay que revisar <b>dos frases a la vez</b>. Para eso sirven las palabras <b>Y</b> y <b>O</b>.</p>`,
+      figM(6, 'verdadero', 'Un robot con una palomita verde en una mano y una cruz roja en la otra.', 'Verdadero y falso.')),
+
+    pasoCard(2, 'oro', 'Y: las dos tienen que ser verdaderas',
+      `<p>Con <b>Y</b>, el resultado es verdadero <b>solo si las dos partes son verdaderas</b>.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: el postre doble', '<p>«Tengo chocolate <b>Y</b> tengo galleta». Para hacer el postre necesito las dos cosas.</p>')}
+       <div class="tiles">
+         <div class="t-a"><b>Verdadero Y verdadero</b><span>= verdadero</span></div>
+         <div class="t-b"><b>Verdadero Y falso</b><span>= falso</span></div>
+         <div class="t-c"><b>Falso Y verdadero</b><span>= falso</span></div>
+         <div class="t-d"><b>Falso Y falso</b><span>= falso</span></div>
+       </div>
+       <p>Si <b>una sola</b> parte falla, todo falla.</p>
+       ${figM(6, 'y', 'Una puerta con dos cerraduras: el robot necesita las dos llaves para abrirla.', 'Con Y necesitas las dos llaves.')}`, '', true),
+
+    pasoCard(3, 'cobre', 'O: basta con una',
+      `<p>Con <b>O</b>, el resultado es verdadero <b>si al menos una parte es verdadera</b>.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: algo dulce', '<p>«Tengo chocolate <b>O</b> tengo galleta». Con una de las dos ya puedo comer algo dulce.</p>')}
+       <div class="tiles">
+         <div class="t-a"><b>Verdadero O verdadero</b><span>= verdadero</span></div>
+         <div class="t-b"><b>Verdadero O falso</b><span>= verdadero</span></div>
+         <div class="t-c"><b>Falso O verdadero</b><span>= verdadero</span></div>
+         <div class="t-d"><b>Falso O falso</b><span>= falso</span></div>
+       </div>
+       <p>Solo da falso cuando <b>las dos</b> fallan.</p>
+       ${figM(6, 'o', 'Una puerta con dos cerraduras: el robot abre con cualquiera de las dos llaves.', 'Con O basta con una llave.')}`, '', true),
+
+    pasoCard(4, 'lavanda', 'Cómo resolverlo paso a paso',
+      `<p>No lo adivines. Sigue siempre estos pasos:</p>
+       <ol>
+         <li>Lee la frase completa.</li>
+         <li>Decide si <b>cada parte</b> es verdadera o falsa.</li>
+         <li>Mira si las une una <b>Y</b> o una <b>O</b>, y aplica su regla.</li>
+         <li>Escribe el resultado.</li>
+       </ol>
+       ${cajaCard('ejemplo', 'Ejemplo resuelto', '<p>«Hace sol <b>Y</b> es de noche». Hoy es de día.</p><p>1. Hace sol: <b>verdadero</b>.<br>2. Es de noche: <b>falso</b>.<br>3. Con Y necesito las dos, y una falla.<br>4. Resultado: <b>falso</b>.</p>')}
+       ${cajaCard('truco', 'Truco', '<p>Con <b>Y</b> busca una parte falsa: si la hay, todo es falso. Con <b>O</b> busca una parte verdadera: si la hay, todo es verdadero.</p>')}`, '', true),
+
+    pasoCard(5, 'cian', 'Y y O en Python: and y or',
+      `<p>En Python, <b>Y</b> se escribe <b>and</b> y <b>O</b> se escribe <b>or</b>. Se usan con las variables <b>True</b> y <b>False</b> que ya conoces.</p>
+       <pre class="cm-ejemplo">tengo_chocolate = True
+tengo_galleta = False
+print(tengo_chocolate and tengo_galleta)
+print(tengo_chocolate or tengo_galleta)</pre>
+       <ul>
+         <li>Las dos primeras líneas guardan los datos: sí hay chocolate y no hay galleta.</li>
+         <li><b>print(...)</b> muestra en la terminal el resultado de la cuenta.</li>
+       </ul>
+       <p>La terminal muestra <b>False</b> (con and, una parte falla) y después <b>True</b> (con or, basta con una).</p>
+       ${figM(6, 'codigo', 'Dos llaves a la izquierda, una flecha y un monitor que muestra líneas de código a la derecha.', 'and y or son la Y y la O escritas en código.')}`, '', true),
+
+    cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Inventa reglas con Y y con O para tu casa. Por ejemplo: «Puedo jugar si terminé la tarea Y ordené mi cuarto» y «Puedo comer fruta si hay manzana O hay plátano». Pide a alguien que invente cómo están las cosas hoy y tú dices si la regla se cumple.</p>'),
+
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Con Y las dos partes deben ser verdaderas.</li><li>Con O basta con que una sea verdadera.</li><li>En Python: and es Y, or es O.</li></ul></div>`
+  ],
+  resumen: [
+    "Una frase es verdadera si pasa lo que dice, y falsa si no pasa.",
+    "Con Y (and), el resultado es verdadero solo si las dos partes son verdaderas.",
+    "Con O (or), el resultado es verdadero si al menos una parte es verdadera.",
+    "Para resolver: decide si cada parte es verdadera o falsa y aplica la regla de Y o de O.",
+    "En Python, print(a and b) muestra True o False."
   ],
   ejercicios: [
-    {t:"quiz", q:"Un perro tiene 4 patas (verdadero) Y un gato tiene 2 alas (falso). ¿El resultado es…?", o:["Verdadero","Falso"], a:1},
-    {t:"quiz", q:"Llueve (falso) O hace sol (verdadero). ¿El resultado es…?", o:["Verdadero","Falso"], a:0},
-    {t:"quiz", q:"Tengo 3 galletas y me como 2. ¿Es verdad que tengo 2 galletas Y que tengo más de 0 galletas?", o:["Verdadero","Falso"], a:1},
-    {t:"quiz", q:"Tengo chocolate (verdadero) Y tengo galleta (falso). ¿El resultado es…?", o:["Verdadero","Falso"], a:1},
-    {t:"quiz", q:"Tengo chocolate (verdadero) O tengo galleta (falso). ¿El resultado es…?", o:["Verdadero","Falso"], a:0},
-    {t:"vfrazon", q:"¿Verdadero o falso? «Tengo lápiz (verdadero) Y tengo goma (falso)» da como resultado verdadero.", v:false, razones:["Con Y, las dos partes deben ser verdaderas, y una es falsa","Con Y, basta con que una parte sea verdadera","Los lápices nunca son verdaderos"], a:0, e:"Con Y necesitas las dos partes verdaderas. Como no hay goma, el resultado es falso."}
+    {t:"quiz", q:"Un perro tiene 4 patas (verdadero) Y un gato tiene 2 alas (falso). ¿El resultado es…?", o:["Verdadero","Falso"], a:1, e:"Con Y las dos partes deben ser verdaderas, y la de las alas es falsa."},
+    {t:"quiz", q:"Llueve (falso) O hace sol (verdadero). ¿El resultado es…?", o:["Verdadero","Falso"], a:0, e:"Con O basta una parte verdadera, y hace sol."},
+    {t:"orden", q:"Ordena los pasos para resolver una frase con Y o con O.", pasos:["Leer la frase completa","Decidir si cada parte es verdadera o falsa","Aplicar la regla de Y o de O","Escribir el resultado"]},
+    {t:"quiz", q:"Para entrar a la fiesta necesitas boleto Y pulsera. Tienes el boleto, pero no la pulsera. ¿Entras?", o:["Sí","No"], a:1, e:"Con Y necesitas las dos cosas. Te falta la pulsera."},
+    {t:"quiz", q:"Para abrir la caja sirve la llave roja O la llave azul. Tienes solo la azul. ¿Puedes abrirla?", o:["Sí","No"], a:0, e:"Con O basta con una: la llave azul sirve."},
+    {t:"clasificar", q:"Resuelve cada frase. ¿Es verdadera o falsa?", grupos:["Verdadera","Falsa"], items:[{x:"Un perro ladra Y un pez vuela",g:1},{x:"Un perro ladra O un pez vuela",g:0},{x:"El sol es frío O el hielo es caliente",g:1},{x:"Los pájaros vuelan Y los peces nadan",g:0},{x:"Los gatos tienen alas Y los perros tienen alas",g:1},{x:"Los gatos tienen alas O los perros tienen cola",g:0}], e:"Con Y, las dos partes deben ser verdaderas. Con O, basta con una."},
+    {t:"emparejar", q:"Une cada palabra con lo que significa.", pares:[["Y","Verdadero solo si las dos partes son verdaderas"],["O","Verdadero si al menos una parte es verdadera"],["and","Así se escribe Y en Python"],["or","Así se escribe O en Python"]], e:"and es Y y or es O. Una pide las dos partes verdaderas; la otra, al menos una."},
+    {t:"completar", q:"Completa la regla. ¿Qué palabra va en el hueco?", lineas:["Para entrar al cine necesito el boleto ___ el permiso de mamá.","(Necesito las dos cosas.)"], o:["Y","O"], a:0, e:"Si necesitas las dos cosas, se usa Y. O sería si bastara con una."},
+    {t:"predecir", q:"¿Qué muestra la terminal, en orden?", codigo:'a = True\nb = False\nprint(a or b)\nprint(a and b)', o:["True\nFalse","False\nTrue","True\nTrue"], e:"a or b es True, porque basta con una verdadera. a and b es False, porque b es falsa."}
   ],
   evaluacion: [
-    {q:"Hace sol (verdadero) Y es de noche (falso). ¿Resultado?", o:["Verdadero","Falso"], a:1, e:"Con 'Y' las dos partes deben ser verdaderas."},
-    {q:"Tengo hambre (falso) O tengo sed (verdadero). ¿Resultado?", o:["Verdadero","Falso"], a:0, e:"Con 'O' basta con una parte verdadera."},
-    {q:"Tu amigo dice: 'Mañana es sábado O mañana es domingo'. Hoy es viernes. ¿Lo que dice es verdad?", o:["Sí, porque con O basta una parte verdadera","No, porque con O deben ser verdaderas las dos"], a:0, e:"Mañana es sábado, así que una parte es verdadera."},
-    {q:"Está lloviendo (verdadero) O hace frío (falso). ¿Resultado?", o:["Verdadero","Falso"], a:0, e:"Basta con que una parte sea verdadera en 'O'."},
-    {q:"Está lloviendo (falso) Y hace sol (falso). ¿Resultado?", o:["Verdadero","Falso"], a:1, e:"Con 'Y' ambas deben ser verdaderas."}
+    {q:"Hace sol (verdadero) Y es de noche (falso). ¿Resultado?", o:["Verdadero","Falso"], a:1, e:"Con Y las dos partes deben ser verdaderas, y una es falsa.", pista:"Con Y busca una parte falsa: si la hay, todo es falso.", ref:{id:"paso-2", t:"Paso 2 · Y: las dos tienen que ser verdaderas"}},
+    {q:"Tengo hambre (falso) O tengo sed (verdadero). ¿Resultado?", o:["Verdadero","Falso"], a:0, e:"Con O basta con una parte verdadera.", pista:"Con O busca una parte verdadera: si la hay, todo es verdadero.", ref:{id:"paso-3", t:"Paso 3 · O: basta con una"}},
+    {q:"Tu amigo dice: «Mañana es sábado O mañana es domingo». Hoy es viernes. ¿Lo que dice es verdad?", o:["Sí, porque con O basta una parte verdadera","No, porque con O deben ser verdaderas las dos"], a:0, e:"Mañana es sábado, así que una parte es verdadera.", pista:"Decide primero si cada parte es verdadera. ¿Qué día es mañana?", ref:{id:"paso-4", t:"Paso 4 · Cómo resolverlo paso a paso"}},
+    {q:"En Python: print(True and False). ¿Qué muestra la terminal?", o:["True","False","Nada"], a:1, e:"and necesita las dos partes verdaderas, y False falla.", pista:"and es la Y de Python. ¿Las dos partes son True?", ref:{id:"paso-5", t:"Paso 5 · Y y O en Python: and y or"}},
+    {q:"Está lloviendo (falso) Y hace sol (falso). ¿Resultado?", o:["Verdadero","Falso"], a:1, e:"Con Y ambas deben ser verdaderas, y las dos son falsas.", pista:"¿Alguna de las dos partes es verdadera? Con Y necesitas las dos.", ref:{id:"paso-2", t:"Paso 2 · Y: las dos tienen que ser verdaderas"}}
   ]
 },
 {
@@ -483,7 +547,7 @@ const EJEMPLOS = [
   "<p><b>Problema:</b> el robot empieza abajo a la izquierda y la estrella está 2 casillas arriba y 1 a la derecha.</p><ol><li>Primero, avanzar 2 veces: sube dos casillas.</li><li>Segundo, girar a la derecha: ahora mira a la derecha.</li><li>Tercero, avanzar 1 vez: llega a la estrella.</li></ol><p><b>Programa:</b> Avanzar, Avanzar, Girar a la derecha, Avanzar.</p>",
   "<p><b>Regla:</b> si el número es mayor que 10, digo «grande»; si no, digo «pequeño». El número de hoy es 7.</p><ol><li>Miro la condición: ¿7 es mayor que 10? No.</li><li>Como la condición es falsa, me voy por el camino del «si no».</li><li>Digo: «pequeño».</li></ol><p>Si el número fuera 12, la condición sería verdadera y diría «grande».</p>",
   "<p><b>Problema:</b> aplaudir 4 veces y después decir «¡Gracias!» una sola vez.</p><ol><li>¿Qué se repite? Aplaudir.</li><li>¿Cuántas veces? 4.</li><li>¿Qué se hace una sola vez, al final? Decir «¡Gracias!».</li></ol><p><b>Programa:</b> repetir 4 veces: aplaudir. Después, fuera del bucle, decir «¡Gracias!».</p><p>En Python, el aplauso lleva sangría y «¡Gracias!» no.</p>",
-  "<p><b>Problema:</b> ¿tengo chocolate (verdadero) <b>Y</b> tengo galleta (falso)?</p><ol><li>Escribo lo que dice cada parte: verdadero y falso.</li><li>Con <b>Y</b>, las dos partes deben ser verdaderas.</li><li>Una parte es falsa, así que el resultado es <b>falso</b>.</li></ol>",
+  "<p><b>Problema:</b> puedo salir a jugar si hay sol <b>Y</b> terminé la tarea. Hoy hay sol, pero no terminé la tarea. ¿Puedo salir?</p><ol><li>¿Hay sol? Verdadero.</li><li>¿Terminé la tarea? Falso.</li><li>Con <b>Y</b>, las dos partes deben ser verdaderas, y una falla.</li><li>Resultado: <b>falso</b>. No puedo salir todavía.</li></ol><p>Si la regla fuera con <b>O</b>, sí podría salir, porque basta con una parte verdadera.</p>",
   "<p><b>Problema:</b> el programa debía girar a la derecha, pero gira a la izquierda y el robot se equivoca.</p><ol><li>Leo los comandos uno por uno.</li><li>Comparo: debía decir derecha, pero dice izquierda.</li><li>Corrijo ese comando y pruebo otra vez.</li></ol>"
 ];
 
