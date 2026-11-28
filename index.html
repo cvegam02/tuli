@@ -572,6 +572,35 @@ function guardar(){
   try { localStorage.setItem('escuelita-v2', JSON.stringify(S)); } catch(e){}
   try { if (DBREF) DBREF.set(S).catch(()=>{}); } catch(e){}
 }
+/* ---- Días de taller: una fecha local por cada día en que completó algo ---- */
+const MAX_DIAS = 90;
+const LETRAS_SEMANA = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+const dos = n => String(n).padStart(2, '0');
+function fechaLocal(d){ return d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()); }
+function hoyLocal(d = new Date()){ return fechaLocal(d); }
+function marcarDia(dias, fecha){
+  const lista = Array.isArray(dias) ? dias : [];
+  if (lista.includes(fecha)) return lista;
+  return [...lista, fecha].sort().slice(-MAX_DIAS);
+}
+function semanaActual(hoy, dias){
+  const [a, m, d] = hoy.split('-').map(Number);
+  const base = new Date(a, m - 1, d);
+  const desdeLunes = (base.getDay() + 6) % 7;
+  const hechos = new Set(Array.isArray(dias) ? dias : []);
+  return LETRAS_SEMANA.map((letra, k) => {
+    const fecha = fechaLocal(new Date(a, m - 1, d - desdeLunes + k));
+    return {fecha, letra, hecho: hechos.has(fecha), esHoy: fecha === hoy};
+  });
+}
+function registrarDia(){ S.dias = marcarDia(S.dias, hoyLocal()); }
+function completarEj(i, j){
+  S.ej[K(i,j)] = true;
+  registrarDia();
+  guardar();
+  render();
+}
+
 function unitDone(i){ return !!(S.ev['u'+i] || {}).pasada; }
 function unlocked(i){ return i === 0 || unitDone(i-1); }
 function exDone(i){ return UNIDADES[i].ejercicios.every((_,j) => S.ej[K(i,j)]); }
@@ -703,7 +732,7 @@ function htmlEj(i,j,ex){
 function quizEx(i,j,k){
   const key = K(i,j), ex = UNIDADES[i].ejercicios[j];
   if (k === ex.a){
-    S.ej[key] = true; guardar(); render();
+    completarEj(i, j);
   } else {
     const fb = $('fb-'+key);
     if (fb) fb.innerHTML = '<span class="bad-text">Casi. Piénsalo otra vez.</span>';
@@ -731,7 +760,7 @@ function ordRevisar(i,j){
   const fb = $('fb-'+key);
   if (os.sel.length < ex.pasos.length){ if (fb) fb.innerHTML = '<span class="bad-text">Todavía faltan pasos.</span>'; return; }
   if (os.sel.every((p,n) => p === ex.pasos[n])){
-    S.ej[key] = true; guardar(); render();
+    completarEj(i, j);
   } else if (fb) {
     fb.innerHTML = '<span class="bad-text">Algo quedó fuera de orden. Pulsa Borrar y vuelve a intentarlo.</span>';
   }
@@ -790,7 +819,7 @@ async function robRun(i,j){
   rs.corriendo = false;
   if (!$('g-'+key)) return;
   if (!choco && rb.r===ex.meta.r && rb.c===ex.meta.c){
-    S.ej[key] = true; guardar(); render(); return;
+    completarEj(i, j); return;
   }
   botonesRob(key, false);
   const m = $('m-'+key);
@@ -802,7 +831,7 @@ async function robRun(i,j){
 /* ---- Ejercicios nuevos: clasificar, emparejar, completar, encontrar el error, predecir y verdadero/falso con razón ---- */
 const nvState = {};
 function nvSt(i,j,crear){ const key = K(i,j); if (!nvState[key]) nvState[key] = crear(); return nvState[key]; }
-function nvHecho(i,j){ S.ej[K(i,j)] = true; guardar(); render(); }
+function nvHecho(i,j){ completarEj(i, j); }
 function nvMal(i,j,txt){ render(); const fb = $('fb-'+K(i,j)); if (fb) fb.innerHTML = '<span class="bad-text">' + txt + '</span>'; }
 const indices = n => Array.from({length: n}, (_, k) => k);
 const mezclar = arr => arr.map(v => [Math.random(), v]).sort((a,b) => a[0] - b[0]).map(p => p[1]);
@@ -1436,6 +1465,7 @@ function codReset(i){
 function codOk(i){
   S.cod = S.cod || {};
   S.cod['u'+i] = true;
+  registrarDia();
   guardar();
   const f = $('cfb'+i);
   if (f) f.innerHTML = '<span class="good-text">✔ ¡Código completado! Tuli está feliz.</span>';
@@ -1756,6 +1786,7 @@ function evEntregar(i){
   if (!prev || score > prev.score || (pasa && !prev.pasada)){
     S.ev['u'+i] = {score, total, pasada: pasa};
   }
+  if (pasa) registrarDia();
   guardar(); render();
 }
 function evReintentar(i){ evState[i] = {sel:[], res:null}; render(); }
