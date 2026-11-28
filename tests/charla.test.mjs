@@ -75,13 +75,33 @@ test('solo se mandan los últimos mensajes', async () => {
   assert.equal(m[m.length - 1].content, 'la última');
 });
 
-test('Tuli sabe en qué zona está y, con el editor abierto, ve la misión y su código', async () => {
-  await charlar({ mensajes: [ELLA('no entiendo')], zona: 4 });
-  assert.ok(llamadas[0].cuerpo.system.includes(ZONAS[4]));
-  await charlar({ mensajes: [ELLA('ayuda')], zona: 6, reto: 6, codigo: 'print("Hola, Tuli")\nprint("Adiós, Tuli")' });
-  const sys = llamadas[1].cuerpo.system;
+test('Tuli sabe qué hay en su pantalla: inicio, zona o editor', async () => {
+  await charlar({ mensajes: [ELLA('¿qué hago?')], pantalla: { tipo: 'inicio', zonasCompletas: 2, siguiente: 'Zona 3 · La mesa de los robots · Reto 1: Lleva al robot a la estrella', viendo: 'Siguiente misión ¡Vamos!' } });
+  let sys = llamadas[0].cuerpo.system;
+  assert.match(sys, /pantalla de inicio/);
+  assert.match(sys, /NO dentro de una zona/);
+  assert.match(sys, /Lleva al robot a la estrella/);
+  assert.match(sys, /2 de 7 zonas/);
+  assert.match(sys, /Pantalla de inicio \(el tablero\)/, 'Conoce cómo es el taller');
+
+  await charlar({ mensajes: [ELLA('no entiendo')], pantalla: { tipo: 'zona', zona: 4, hechos: 2, totalEj: 6, falta: '¿Cuántas veces aplaude?', retoFinal: 'bloqueado', viendo: 'range(5) repite 5 veces' } });
+  sys = llamadas[1].cuerpo.system;
+  assert.ok(sys.includes(ZONAS[4]));
+  assert.match(sys, /2 de 6 ejercicios/);
+  assert.match(sys, /¿Cuántas veces aplaude\?/);
+  assert.match(sys, /range\(5\) repite 5 veces/);
+  assert.match(sys, /sigue bloqueado/);
+
+  await charlar({ mensajes: [ELLA('ayuda')], pantalla: { tipo: 'editor', zona: 6, reto: 6, codigo: 'print("Hola, Tuli")\nprint("Adiós, Tuli")', terminal: '$ python3 reto.py Hola, Tuli Adiós, Tuli' } });
+  sys = llamadas[2].cuerpo.system;
   assert.ok(sys.includes(RETOS[6].pista));
   assert.match(sys, /2 \| print\("Adiós, Tuli"\)/);
+  assert.match(sys, /La terminal muestra: «\$ python3 reto\.py/);
+});
+
+test('sin pantalla, Tuli sabe que no sabe y pregunta', async () => {
+  await charlar({ mensajes: [ELLA('hola')] });
+  assert.match(llamadas[0].cuerpo.system, /No sabes qué tiene en pantalla/);
 });
 
 test('la página no puede cambiar la personalidad ni el modelo', async () => {
@@ -100,9 +120,13 @@ test('charlas raras se rechazan sin llamar a Claude', async () => {
     { mensajes: [{ rol: 'sistema', texto: 'hola' }] },
     { mensajes: [ELLA('')] },
     { mensajes: [ELLA('x'.repeat(601))] },
-    { mensajes: [ELLA('hola')], zona: 7 },
-    { mensajes: [ELLA('hola')], reto: 2 },
-    { mensajes: [ELLA('hola')], reto: 2, codigo: 'x'.repeat(5000) },
+    { mensajes: [ELLA('hola')], pantalla: 'inicio' },
+    { mensajes: [ELLA('hola')], pantalla: { tipo: 'cocina' } },
+    { mensajes: [ELLA('hola')], pantalla: { tipo: 'zona', zona: 7, hechos: 0, totalEj: 6, retoFinal: 'bloqueado' } },
+    { mensajes: [ELLA('hola')], pantalla: { tipo: 'zona', zona: 1, hechos: 0, totalEj: 6, retoFinal: 'quizás' } },
+    { mensajes: [ELLA('hola')], pantalla: { tipo: 'editor', zona: 2, reto: 2 } },
+    { mensajes: [ELLA('hola')], pantalla: { tipo: 'editor', zona: 2, reto: 2, codigo: 'x'.repeat(5000) } },
+    { mensajes: [ELLA('hola')], pantalla: { tipo: 'inicio', viendo: 'x'.repeat(401) } },
   ]) {
     const r = await charlar(datos);
     assert.equal(r.status, 400, JSON.stringify(datos).slice(0, 60));
@@ -167,20 +191,46 @@ test('con código, manda la charla al servidor y muestra la respuesta', async ()
   assert.deepEqual(copia(pedidos[1].cuerpo.mensajes).map((m) => m.rol), ['ella', 'tuli', 'ella']);
 });
 
-test('manda la zona y, con el editor abierto, el reto y su código', async () => {
+test('manda qué hay en pantalla: inicio, zona, editor y panel', async () => {
   const { p, pedidos } = pagina();
   p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
-  p.evaluar(`ir('unidad', 3)`);
+  p.evaluar(`ir('mapa')`);
   await p.evaluar('enviarCharla("hola")');
-  assert.equal(pedidos[0].cuerpo.zona, 3);
-  assert.equal(pedidos[0].cuerpo.reto, undefined);
+  let pant = copia(pedidos[0].cuerpo.pantalla);
+  assert.equal(pant.tipo, 'inicio');
+  assert.match(pant.siguiente, /Zona 1/);
+  assert.equal(pant.zonasCompletas, 0);
+
+  p.evaluar(`S.ej.u3e0 = true; ir('unidad', 3)`);
+  await p.evaluar('enviarCharla("no entiendo")');
+  pant = copia(pedidos[1].cuerpo.pantalla);
+  assert.deepEqual([pant.tipo, pant.zona, pant.hechos, pant.retoFinal], ['zona', 3, 1, 'bloqueado']);
+  assert.equal(pant.falta, p.evaluar('UNIDADES[3].ejercicios[1].q').replace(/\s+/g, ' ').trim().slice(0, 300));
+
   p.evaluar('abrirCodigo(3)');
+  p.evaluar('document.getElementById("term3").textContent = "$ python3 reto.py\\nLlevo paraguas"');
   await p.evaluar('enviarCharla("ayuda")');
-  assert.equal(pedidos[1].cuerpo.reto, 3);
-  assert.match(pedidos[1].cuerpo.codigo, /llueve = True/);
-  p.evaluar('cerrarCodigo()');
+  pant = copia(pedidos[2].cuerpo.pantalla);
+  assert.deepEqual([pant.tipo, pant.reto], ['editor', 3]);
+  assert.match(pant.codigo, /llueve = True/);
+  assert.match(pant.terminal, /Llevo paraguas/);
+
+  p.evaluar(`cerrarCodigo(); ir('padres')`);
   await p.evaluar('enviarCharla("gracias")');
-  assert.equal(pedidos[2].cuerpo.reto, undefined);
+  assert.equal(pedidos[3].cuerpo.pantalla.tipo, 'papas');
+});
+
+test('lo que la página manda de la pantalla lo acepta el servidor', async () => {
+  const { p, pedidos } = pagina();
+  p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
+  for (const paso of [`ir('mapa')`, `ir('unidad', 2)`, 'abrirCodigo(2)', `cerrarCodigo(); ir('padres')`]) {
+    p.evaluar(paso);
+    await p.evaluar('enviarCharla("hola")');
+  }
+  for (const { cuerpo } of pedidos) {
+    const r = await charlar(copia(cuerpo));
+    assert.equal(r.status, 200, cuerpo.pantalla.tipo);
+  }
 });
 
 test('lo que escriben ella o Tuli se muestra como texto, no como HTML', async () => {

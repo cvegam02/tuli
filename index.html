@@ -599,6 +599,17 @@ function guardarNombre(v){
 }
 
 /* ---- Tablero principal ---- */
+function siguienteMision(){
+  for (let i = 0; i < UNIDADES.length; i++){
+    if (unitDone(i)) continue;
+    if (!unlocked(i)) return null;
+    const j = UNIDADES[i].ejercicios.findIndex((_,j) => !S.ej[K(i,j)]);
+    return j >= 0
+      ? {i, txt: 'Reto ' + (j+1) + ': ' + UNIDADES[i].ejercicios[j].q}
+      : {i, txt: 'Reto final de la zona: demuestra lo que aprendiste.'};
+  }
+  return null;
+}
 function htmlBienvenida(){
   return `<div class="card bienvenida">${tuliHTML('¡Hola! Soy Tuli, un robot al que le faltan piezas. ¿Me ayudas a armarme?')}
     <h2>¿Cómo te llamas?</h2>
@@ -616,16 +627,7 @@ function htmlMapa(){
   const nivel = Math.floor(xp / 100) + 1;
   const xpNivel = xp % 100;
 
-  let sig = null;
-  for (let i = 0; i < total; i++){
-    if (unitDone(i)) continue;
-    if (!unlocked(i)) break;
-    const j = UNIDADES[i].ejercicios.findIndex((_,j) => !S.ej[K(i,j)]);
-    sig = j >= 0
-      ? {i, txt: 'Reto ' + (j+1) + ': ' + UNIDADES[i].ejercicios[j].q}
-      : {i, txt: 'Reto final de la zona: demuestra lo que aprendiste.'};
-    break;
-  }
+  const sig = siguienteMision();
 
   const saludoTuli = pasadas === 0 ? TULI_HOLA : (sig ? TULI_PISTA[sig.i] : '¡Gracias! Ya tengo todas mis piezas.');
   const piezasHTML = PIEZAS.map((p,i) => `<div class="pieza ${unitDone(i)?'ok':''}"><span class="pico">${unitDone(i) ? ['🧙','⚙️','🪄','👁️','🦾','🧥','📡'][i] : '?'}</span><span class="ptxt"><b>${unitDone(i) ? escapar(p.n) : 'Pieza ' + (i+1)}</b><small>${unitDone(i) ? '¡Instalada!' : 'Por desbloquear'}</small></span></div>`).join('');
@@ -1661,11 +1663,38 @@ function pintarCharla(){
     (charlaOcupada ? '<div class="msg tuli pensando"><p>Tuli está pensando… ⚙️</p></div>' : '');
   caja.scrollTop = caja.scrollHeight;
 }
-// Lo que Tuli necesita saber de dónde está ella: la zona y, si tiene el editor abierto, su código
+// Lo que Tuli necesita saber de lo que ella tiene en pantalla
+const recorte = (t, n) => String(t || '').replace(/\s+/g, ' ').trim().slice(0, n);
+// El texto de la parte del taller que está en medio de su pantalla (la página es una sola tira larga)
+function queVe(){
+  const app = $('app');
+  if (!app || !app.getBoundingClientRect || !document.elementFromPoint) return '';
+  const r = app.getBoundingClientRect();
+  const el = document.elementFromPoint(r.left + r.width / 2, Math.min(window.innerHeight / 2, r.bottom - 1));
+  if (!el || !app.contains(el)) return '';
+  const tarjeta = el.closest('.card');
+  const bloque = tarjeta && tarjeta.innerText.length <= 600 ? tarjeta : el.closest('p, li, pre, h2, h3, .card');
+  return recorte(bloque && bloque.innerText, 400);
+}
 function contextoCharla(){
-  if (codAbierto !== null) return {zona: codAbierto, reto: codAbierto, codigo: String(codEdit[codAbierto] || '').slice(0, 4000)};
-  if (vista.tipo === 'unidad') return {zona: vista.u};
-  return {};
+  const comun = {zonasCompletas: UNIDADES.filter((_, i) => unitDone(i)).length};
+  if (codAbierto !== null){
+    const term = $('term'+codAbierto);
+    return Object.assign(comun, {tipo: 'editor', zona: codAbierto, reto: codAbierto,
+      codigo: String(codEdit[codAbierto] || '').slice(0, 4000), terminal: recorte(term && term.textContent, 1500),
+      retoHecho: !!(S.cod && S.cod['u'+codAbierto])});
+  }
+  if (!S.nombre) return Object.assign(comun, {tipo: 'bienvenida'});
+  if (vista.tipo === 'padres') return Object.assign(comun, {tipo: 'papas'});
+  if (vista.tipo === 'unidad'){
+    const i = vista.u, U = UNIDADES[i];
+    const j = U.ejercicios.findIndex((_, k) => !S.ej[K(i,k)]);
+    return Object.assign(comun, {tipo: 'zona', zona: i, hechos: hechos(i), totalEj: U.ejercicios.length,
+      falta: j >= 0 ? recorte(U.ejercicios[j].q, 300) : '',
+      retoFinal: unitDone(i) ? 'aprobado' : (exDone(i) ? 'disponible' : 'bloqueado'), viendo: queVe()});
+  }
+  const sig = siguienteMision();
+  return Object.assign(comun, {tipo: 'inicio', siguiente: sig ? recorte(ZONAS[sig.i] + ' · ' + sig.txt, 300) : '', viendo: queVe()});
 }
 function agregarCharla(m){ charla = [...charla, m].slice(-MAX_CHARLA); }
 async function enviarCharla(texto){
@@ -1680,7 +1709,7 @@ async function enviarCharla(texto){
     charlaOcupada = true;
     pintarCharla();
     const mensajes = charla.filter(m => !m.local).map(m => ({rol: m.rol, texto: m.texto}));
-    const r = await pedirAlServidor(codigo, Object.assign({mensajes}, contextoCharla()), URL_CHARLA);
+    const r = await pedirAlServidor(codigo, {mensajes, pantalla: contextoCharla()}, URL_CHARLA);
     charlaOcupada = false;
     agregarCharla(r.texto ? {rol: 'tuli', texto: r.texto} : {rol: 'tuli', texto: r.error, local: true});
   }
