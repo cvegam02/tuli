@@ -1,37 +1,8 @@
 // Pruebas de los tipos de ejercicio nuevos: contenido correcto y que se puedan resolver.
-// Carga el script completo de index.html en un entorno falso (sin navegador).
 // Ejecutar desde la raíz del proyecto con:  node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import vm from 'node:vm';
-
-const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8');
-const js = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
-
-function cargarPagina() {
-  const elementos = {};
-  const nuevoEl = () => ({ innerHTML: '', textContent: '', value: '', style: {}, focus() {}, remove() {} });
-  const document = {
-    getElementById: (id) => (elementos[id] ||= nuevoEl()),
-    createElement: nuevoEl,
-    body: { appendChild() {} },
-    addEventListener() {},
-    removeEventListener() {},
-    querySelectorAll: () => [],
-  };
-  const ctx = {
-    document, console, setTimeout, Promise,
-    localStorage: { getItem: () => null, setItem() {} },
-    scrollTo() {},
-  };
-  ctx.window = ctx;
-  vm.createContext(ctx);
-  vm.runInContext(js, ctx);
-  const evaluar = (expr) => vm.runInContext(expr, ctx);
-  return { ctx, elementos, evaluar };
-}
+import { cargarPagina } from './helpers/pagina.mjs';
 
 const TIPOS_NUEVOS = ['clasificar', 'emparejar', 'error', 'completar', 'predecir', 'vfrazon'];
 const base = cargarPagina();
