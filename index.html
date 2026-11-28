@@ -1720,13 +1720,27 @@ function soloClaves(o, patron, valor){
 }
 const entero = v => Number.isFinite(Number(v)) ? Math.max(0, Math.round(Number(v))) : 0;
 const FECHA_RE = /^\d{4}-\d{2}-\d{2}$/;
+// Solo fechas que existen y no son futuras (con un día de margen por la zona horaria del otro aparato)
+function fechaValida(d){
+  if (typeof d !== 'string' || !FECHA_RE.test(d)) return false;
+  const [a, m, dd] = d.split('-').map(Number);
+  const f = new Date(a, m - 1, dd);
+  if (f.getFullYear() !== a || f.getMonth() !== m - 1 || f.getDate() !== dd) return false;
+  const hoy = new Date();
+  return d <= fechaLocal(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 1));
+}
 function limpiarDias(dias){
   if (!Array.isArray(dias)) return [];
-  return dias.filter(d => typeof d === 'string' && FECHA_RE.test(d)).reduce(marcarDia, []);
+  return dias.filter(fechaValida).reduce(marcarDia, []);
 }
-function unirFallos(a, b){
-  const fuera = Object.assign({}, a);
-  for (const k of Object.keys(b)) fuera[k] = k in fuera ? Math.min(fuera[k], b[k]) : b[k];
+// De cada ejercicio se queda el menor número de fallos. Un ejercicio resuelto sin registro de fallos cuenta como 0.
+function unirFallos(a, b, ejA = {}, ejB = {}){
+  const valor = (fallos, ej, k) => k in fallos ? fallos[k] : (ej[k] ? 0 : undefined);
+  const fuera = {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])){
+    const n = Math.min(...[valor(a, ejA, k), valor(b, ejB, k)].filter(v => v !== undefined));
+    if (n > 0) fuera[k] = n;
+  }
   return fuera;
 }
 function limpiarProgreso(p){
@@ -1763,7 +1777,7 @@ function cargarProgreso(texto){
     cod: Object.assign({}, S.cod, p.cod),
     ev,
     dias: limpiarDias([...(S.dias || []), ...p.dias]),
-    fallos: unirFallos(S.fallos || {}, p.fallos)
+    fallos: unirFallos(S.fallos || {}, p.fallos, S.ej, p.ej)
   });
   guardar();
   render();

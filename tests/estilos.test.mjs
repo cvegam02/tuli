@@ -62,3 +62,10 @@ test('la animación del sello se apaga con movimiento reducido', () => {
   assert.match(css, /@keyframes cae-sello/);
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*\.sello-premio\{animation:none/);
 });
+
+test('el foco del teclado se distingue de la zona actual y se ve sobre papel', () => {
+  const regla = (sel) => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\{([^}]*)\\}')) || [])[1] || '';
+  assert.doesNotMatch(regla('.zona.actual'), /outline/, 'La zona actual no debe usar el mismo anillo que el foco');
+  assert.match(css, /\.charla :focus-visible/);
+  assert.match(css, /\.cm-left :focus-visible/);
+});

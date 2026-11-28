@@ -160,3 +160,27 @@ test('los días y fallos raros se limpian antes de guardarlos', () => {
   assert.ok(S.dias.includes('2026-11-28'));
   assert.deepEqual(S.fallos, { u0e3: 2 });
 });
+
+test('al pegar se descartan fechas imposibles o futuras y hoy se sigue marcando', () => {
+  const futuras = Array.from({ length: 90 }, (_, k) => '9999-01-' + String(1 + (k % 28)).padStart(2, '0') + '');
+  const p = cargarPagina();
+  p.evaluar(`cargarProgreso(${JSON.stringify(JSON.stringify({
+    v: 3, nombre: 'Lu', ej: {}, ev: {}, cod: {},
+    dias: ['2026-13-45', '2026-02-30', '2026-11-20', ...futuras, '9999-12-31'],
+    fallos: {},
+  }))})`);
+  const S = copia(p.evaluar('S'));
+  assert.deepEqual(S.dias, ['2026-11-20']);
+  p.evaluar('registrarDia()');
+  assert.ok(copia(p.evaluar('S')).dias.includes(p.evaluar('hoyLocal()')), 'El día de hoy queda marcado');
+});
+
+test('al pegar, un ejercicio resuelto al primer intento cuenta como 0 fallos', () => {
+  const destino = conProgreso({ nombre: 'Lu', ej: { u0e0: true }, fallos: { u0e1: 2 } });
+  destino.evaluar(`cargarProgreso(${JSON.stringify(JSON.stringify({
+    v: 3, nombre: 'Lu', ej: { u0e1: true }, ev: {}, cod: {}, dias: [],
+    fallos: { u0e0: 3 },
+  }))})`);
+  const S = copia(destino.evaluar('S'));
+  assert.deepEqual(S.fallos, {}, 'Los dos ejercicios se resolvieron al primer intento en algún aparato');
+});
