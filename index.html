@@ -432,68 +432,93 @@ function siguienteMision(){
     if (!unlocked(i)) return null;
     const j = UNIDADES[i].ejercicios.findIndex((_,j) => !S.ej[K(i,j)]);
     return j >= 0
-      ? {i, txt: 'Reto ' + (j+1) + ': ' + UNIDADES[i].ejercicios[j].q}
-      : {i, txt: 'Reto final de la zona: demuestra lo que aprendiste.'};
+      ? {i, j, txt: 'Reto ' + (j+1) + ' de ' + UNIDADES[i].ejercicios.length + ': ' + UNIDADES[i].ejercicios[j].q}
+      : {i, j: -1, txt: 'Reto final de la zona: demuestra lo que aprendiste.'};
   }
   return null;
 }
 function htmlBienvenida(){
-  return `<div class="card bienvenida">${tuliHTML('¡Hola! Soy Tuli, un robot al que le faltan mejoras. ¿Me ayudas a armarme?')}
-    <h2>¿Cómo te llamas?</h2>
-    <div class="fila-clave"><input id="nombreIn" class="campo" maxlength="30" autocomplete="off" placeholder="Tu nombre" aria-label="Tu nombre" onkeydown="if (event.key === 'Enter') guardarNombre(this.value)">
-      <button class="btn big" onclick="guardarNombre($('nombreIn').value)">¡Empezar!</button></div></div>`;
+  return `<div class="bienvenida">
+    <div class="bienvenida-tuli">${tuliSVG('idle', {}, 'grande')}</div>
+    <div class="hoja cinta"><p class="nota-mano">${escapar('¡Hola! Soy Tuli, un robot al que le faltan mejoras. ¿Me ayudas a armarme?')}</p>
+      <label class="etiqueta-campo" for="nombreIn"><h2>¿Cómo te llamas?</h2></label>
+      <div class="fila-clave"><input id="nombreIn" class="campo" maxlength="30" autocomplete="off" placeholder="Tu nombre" onkeydown="if (event.key === 'Enter') guardarNombre(this.value)">
+        <button class="btn big" onclick="guardarNombre($('nombreIn').value)">Empezar</button></div></div></div>`;
+}
+
+/* ---- Tablero: Tuli protagonista ---- */
+// Dónde señala cada nota del plano, en % de las imágenes img/tuli-N.webp (2:3). Se afinan en la revisión visual.
+const NOTAS_TULI = {
+  chip:    {x: 46, y: 9,  lado: 'izq'},
+  panel:   {x: 56, y: 47, lado: 'der'},
+  base:    {x: 30, y: 90, lado: 'izq'},
+  ojos:    {x: 60, y: 23, lado: 'der'},
+  brazos:  {x: 14, y: 70, lado: 'izq'},
+  antenas: {x: 70, y: 4,  lado: 'der'},
+  escaner: {x: 76, y: 36, lado: 'der'}
+};
+function htmlPlanoTuli(){
+  const sig = MEJORAS.findIndex((_, i) => !unitDone(i));
+  const notas = MEJORAS.map((m, i) => {
+    const hecha = unitDone(i);
+    if (!hecha && i !== sig) return '';
+    const p = NOTAS_TULI[m.k];
+    const texto = hecha ? icono('check') + escapar(m.n) : escapar(m.n) + ': zona ' + (i+1);
+    return `<span class="nota-plano ${p.lado} ${hecha ? 'hecha' : 'proxima'}" style="left:${p.x}%;top:${p.y}%">${texto}</span>`;
+  }).join('');
+  return `<div class="plano-tuli">
+    <p class="plano-nota">planos de Tuli, versión ${mejorasInstaladas()} de 7</p>
+    <div class="tuli-lienzo">${tuliSVG('idle', eqActual(), 'grande')}${notas}</div></div>`;
+}
+function htmlSiguiente(sig){
+  if (!sig) return `<div class="hoja cinta siguiente"><p class="nota-mano">taller completo</p>
+    <h2>Tuli está completo</h2><p>Terminaste las siete zonas y Tuli tiene todas sus mejoras.</p>
+    ${htmlVideoTuli('videoTablero')}</div>`;
+  return `<div class="hoja cinta siguiente"><p class="nota-mano">siguiente misión</p>
+    <h2>${escapar(ZONAS[sig.i])}</h2><p>${escapar(sig.txt)}</p>
+    <p class="gana">Al terminar la zona, Tuli gana ${icono(MEJORAS[sig.i].k)} <b>${escapar(MEJORAS[sig.i].n.toLowerCase())}</b>.</p>
+    <button class="btn big" onclick="ir('unidad',${sig.i})">Seguir armando</button></div>`;
+}
+function htmlSemana(){
+  const semana = semanaActual(hoyLocal(), S.dias);
+  const n = semana.filter(d => d.hecho).length;
+  const sellos = semana.map(d => `<li class="sello${d.hecho ? ' hecho' : ''}${d.esHoy ? ' hoy' : ''}"${d.esHoy ? ' aria-current="date"' : ''} aria-label="${d.fecha}${d.hecho ? ', con taller' : ''}">${d.letra}</li>`).join('');
+  return `<section class="semana" aria-label="Esta semana"><p class="plano-nota">esta semana</p>
+    <ol class="sellos">${sellos}</ol>
+    <p>${n} ${n === 1 ? 'día' : 'días'} de taller esta semana</p></section>`;
+}
+function htmlEstrellas(n){
+  return `<span class="estrellas" aria-label="${n} de 3 estrellas">${[1,2,3].map(k => icono(k <= n ? 'estrella' : 'estrella-vacia')).join('')}</span>`;
+}
+function htmlZonas(sig){
+  const filas = UNIDADES.map((U, i) => {
+    const hecha = unitDone(i), abierta = unlocked(i), actual = sig && sig.i === i;
+    const clase = 'zona' + (hecha ? ' hecha' : '') + (actual ? ' actual' : '') + (abierta ? '' : ' bloq');
+    const estado = hecha ? htmlEstrellas(estrellasZona(i))
+      : (!abierta ? `<span class="zona-estado">${icono('candado')}Se abre al terminar la ${i}</span>`
+      : `<span class="zona-estado">${actual ? '<span class="sr">zona actual, </span>' : ''}${hechos(i)} de ${U.ejercicios.length} retos</span>`);
+    return `<li><button class="${clase}" ${abierta ? `onclick="ir('unidad',${i})"` : 'disabled'}>
+      <span class="zona-n">${i+1}</span>
+      <span class="zona-t"><b>${escapar(U.titulo)}</b><small>${icono(MEJORAS[i].k)}${escapar(MEJORAS[i].n)}</small></span>
+      ${estado}</button></li>`;
+  }).join('');
+  return `<section aria-label="Zonas"><p class="plano-nota">zonas</p><ol class="zonas">${filas}</ol></section>`;
 }
 function htmlMapa(){
   const nombre = S.nombre || '';
   if (!nombre) return htmlBienvenida();
-  const total = UNIDADES.length;
-  const pasadas = UNIDADES.filter((_,i) => unitDone(i)).length;
-  const exTotal = UNIDADES.reduce((a,U) => a + U.ejercicios.length, 0);
-  const exHechos = UNIDADES.reduce((a,_,i) => a + hechos(i), 0);
-  const xp = exHechos * 10 + pasadas * 50;
-  const nivel = Math.floor(xp / 100) + 1;
-  const xpNivel = xp % 100;
-
+  const pasadas = mejorasInstaladas();
   const sig = siguienteMision();
-
   const saludoTuli = pasadas === 0 ? TULI_HOLA : (sig ? TULI_PISTA[sig.i] : '¡Gracias! Ya tengo mis siete mejoras.');
-  const piezasHTML = MEJORAS.map((p,i) => `<div class="pieza ${unitDone(i)?'ok':''}"><span class="pico">${unitDone(i) ? ['💡','⚙️','🛸','👁️','🦾','📶','🔍'][i] : '?'}</span><span class="ptxt"><b>${unitDone(i) ? escapar(p.n) : 'Pieza ' + (i+1)}</b><small>${unitDone(i) ? '¡Instalada!' : 'Por desbloquear'}</small></span></div>`).join('');
-  const misiones = UNIDADES.map((U,i) => {
-    const hecha = unitDone(i);
-    const ok = unlocked(i);
-    const estado = hecha ? 'Mejora instalada' : (!ok ? 'Bloqueada' : (exDone(i) ? 'Lista para el reto final' : 'En curso · ' + hechos(i) + '/' + U.ejercicios.length));
-    const pieza = MEJORAS[i].n;
-    const actual = sig && sig.i === i;
-    return `<div class="nodo ${hecha?'hecha':''} ${actual?'actual':''} ${ok?'':'bloq'}">
-      <button class="mis" ${ok?`onclick="ir('unidad',${i})"`:'disabled'}>
-        <span class="sello"><span class="mn">${hecha ? '✔' : (ok ? i+1 : '🔒')}</span></span>
-        <span class="mt"><small>Zona ${i+1}</small><b>${escapar(U.titulo)}</b><small>${escapar(estado)}</small></span>
-        <span class="mp"><span class="pz">${escapar(pieza)}</span></span>
-      </button></div>`;
-  }).join('');
-
-  const mision = sig
-    ? `<div class="mision-grande"><span class="etiqueta">Siguiente misión</span><h2>${escapar(ZONAS[sig.i])}</h2><p>${escapar(sig.txt)}</p><button class="btn big" onclick="ir('unidad',${sig.i})">¡Vamos!</button></div>`
-    : `<div class="mision-grande"><span class="etiqueta">Taller completo</span><h2>¡Tuli está lista!</h2><p>Completaste las siete zonas. Tuli tiene todas sus piezas.</p></div>`;
-
-  return `
-    <div class="saludo"><h2>Hola, ${escapar(nombre)}</h2><p>Este es tu progreso en el taller.</p></div>
-    <div class="tablero">
-      <aside class="tuli-panel">
-        <div class="placa">Tuli</div>
-        <div class="escena">${tuliSVG('idle', eqActual())}</div>
-        <div class="tglobo panel-globo">${escapar(saludoTuli)}</div>
-        <div class="nivel-row"><span class="nivel">Nivel ${nivel}</span><span>${xp} XP</span></div>
-        <div class="xpbar"><div style="width:${xpNivel}%"></div></div>
-        <div class="xptxt">${xpNivel}/100 para el siguiente nivel · ${pasadas}/${total} piezas</div>
-        <div class="piezas">${piezasHTML}</div>
-      </aside>
-      <section>
-        ${mision}
-        <div class="misiones-tit">Misiones</div>
-        <div class="ruta">${misiones}</div>
-      </section>
-    </div>`;
+  return `<div class="tablero">
+    <div class="tablero-izq">
+      <h2 class="saludo">Hola, ${escapar(nombre)}</h2>
+      <p class="dice-tuli">${escapar(saludoTuli)}</p>
+      ${htmlPlanoTuli()}
+      ${htmlSiguiente(sig)}
+    </div>
+    <div class="tablero-der">${htmlSemana()}${htmlZonas(sig)}</div>
+  </div>`;
 }
 
 /* ---- Una misión (zona) ---- */
