@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;600&family=Shantell+Sans:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilos.css?v=2">
+<link rel="stylesheet" href="estilos.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -39,31 +39,62 @@ function flujoSVG(items, flechas = true){
   return s + '</svg>';
 }
 
+/* Figura de una misión: si la imagen todavía no existe, la figura se quita sola */
+function figM1(n, alt, pie){
+  return '<figure class="fig"><img src="img/mision%201/m1-' + n + '.webp" alt="' + escapar(alt) + '" loading="lazy" onerror="this.closest(\'figure\').remove()"><figcaption>' + escapar(pie) + '</figcaption></figure>';
+}
+
 const UNIDADES = [
 {
   titulo: "Antes de programar: ¿qué es programar?",
-  svg: flujoSVG([{e:'🍎',t:'Entrada'},{e:'⚙️',t:'Proceso'},{e:'🧃',t:'Salida'}]),
   secciones: [
-    "<p>Programar es escribir <b>instrucciones claras</b> para que una computadora haga una tarea. Es como escribir una receta, pero para una máquina.</p>",
-    "<div class='ej'><b>¿Qué hace una computadora?</b> Sigue exactamente lo que le indicas, muy rápido. No entiende lo que quisiste decir: si te faltó un paso, se equivoca.</div>",
-    "<div class='ej'><b>Tres palabras para recordar: entrada, proceso y salida.</b><br>Imagina una <b>licuadora de jugo</b>:<br>1. <b>Entrada</b>: lo que metes. Por ejemplo, las manzanas.<br>2. <b>Proceso</b>: lo que la máquina hace. Por ejemplo, licuar.<br>3. <b>Salida</b>: lo que sale al final. Por ejemplo, el jugo.</div>",
-    "<div class='ej'><b>¿Qué se puede crear programando?</b> Videojuegos 🎮, apps para el celular 📱, páginas de internet 🌐, animaciones 🎬 y robots 🤖.</div>",
-    "<div class='ej'><b>Juega en casa (sin pantalla):</b> pídele a alguien que dibuje un cuadrado en papel, pero solo con instrucciones exactas, como 'dibuja una línea de 5 cm'. Verás que las instrucciones tienen que ser muy claras.</div>"
+    `<h3 class="paso"><span>1</span>Programar es dar instrucciones</h3>
+     <p>Programar es escribir <b>instrucciones</b> para que una computadora haga una tarea. Es como escribir una receta de cocina, pero para una máquina.</p>
+     ${figM1('programar', 'Tuli mira una tarjeta con tres pasos numerados y una computadora que los sigue.', 'Tú escribes los pasos. La computadora los sigue.')}`,
+
+    `<h3 class="paso"><span>2</span>La computadora hace EXACTAMENTE lo que dices</h3>
+     <p>Una persona entiende lo que quisiste decir aunque falte algo. Una computadora <b>no adivina</b>: solo hace lo que está escrito, y lo hace muy rápido.</p>
+     <div class='ej'><b>Ejemplo del robot cocinero.</b> Le dices: «pon mermelada en el pan».<br>Pero no le dijiste que primero hay que <b>abrir el frasco</b> ni que el pan está dentro de la <b>bolsa</b>. ¿Qué hace el robot? Intenta untar la mermelada sobre la bolsa cerrada. 🙈<br>El robot no se equivocó: <b>tú</b> olvidaste dos pasos.</div>
+     ${figM1('literal', 'Un robot cocinero unta mermelada sobre una bolsa de pan cerrada, con el frasco todavía tapado.', 'El robot obedeció al pie de la letra.')}`,
+
+    `<h3 class="paso"><span>3</span>Una buena instrucción es clara</h3>
+     <p>Una instrucción clara dice <b>qué hacer</b>, <b>cuánto</b> y <b>en qué orden</b>.</p>
+     <div class="comparar">
+       <div class="mala"><b>❌ Poco clara</b><p>«Dibuja un cuadrado.»</p><small>¿De qué tamaño? ¿Dónde empiezo? ¿Hacia dónde voy?</small></div>
+       <div class="buena"><b>✅ Clara</b><p>«Dibuja una línea de 5 cm. Gira a la derecha. Repite 4 veces.»</p><small>Dice qué, cuánto y en qué orden.</small></div>
+     </div>`,
+
+    `<h3 class="paso"><span>4</span>Entrada, proceso y salida</h3>
+     <p>Casi todo lo que hace una máquina tiene tres partes. Piensa en una <b>licuadora</b>:</p>
+     <ol class="epr"><li><b>Entrada</b>: lo que metes. Las frutas.</li><li><b>Proceso</b>: lo que la máquina hace. Licuar.</li><li><b>Salida</b>: lo que sale. El jugo.</li></ol>
+     ${figM1('licuadora', 'Una licuadora con tres etiquetas: frutas entrando, licuar en el centro y un vaso de jugo saliendo.', 'Entrada → Proceso → Salida')}
+     <div class='ej'><b>Truco para no confundirte:</b> pregúntate «¿qué METO?» (entrada), «¿qué HACE la máquina?» (proceso) y «¿qué SALE?» (salida).</div>`,
+
+    `<h3 class="paso"><span>5</span>¿Qué se puede crear programando?</h3>
+     <p>Videojuegos 🎮, apps para el celular 📱, páginas de internet 🌐, animaciones 🎬 y robots 🤖. Todo empieza con instrucciones escritas paso a paso.</p>
+     ${figM1('crear', 'Cinco iconos de colores: videojuego, celular, página web, animación y robot.', 'Todo esto se programa.')}`,
+
+    `<div class='ej'><b>Juega en casa (sin pantalla):</b> pídele a alguien que haga un dibujo siguiendo SOLO tus instrucciones, sin verlo. Por ejemplo: «dibuja una línea de 5 cm». Verás que las instrucciones tienen que ser muy exactas. ¡Eres la programadora y esa persona es la computadora!</div>`,
+
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Programar es dar instrucciones claras a una máquina.</li><li>La computadora no adivina: si falta un paso, falla.</li><li>Entrada → proceso → salida.</li></ul></div>`
   ],
   ejercicios: [
-    {t:"quiz", q:"Mira esta fila (el dibujo se repite): 🔴 🔴 🔵 🔴 🔴 🔵 🔴 … ¿Qué color sigue?", o:["🔴","🔵","🟢"], a:0},
-    {t:"quiz", q:"Regla: si el animal tiene alas, va en la caja A. Si no tiene alas, va en la caja B. Un pingüino no vuela, pero sí tiene alas. ¿En qué caja va?", o:["Caja A","Caja B","No va a ninguna"], a:0},
-    {t:"quiz", q:"Una lavadora recibe ropa sucia, la lava con agua y jabón, y la seca. ¿Cuál es el proceso?", o:["La ropa sucia","Lavar y secar la ropa","La ropa limpia"], a:1},
-    {t:"quiz", q:"Un amigo dice: 'programar es lo mismo que jugar videojuegos'. ¿Qué le responderías?", o:["No es lo mismo: programar es escribir instrucciones que la computadora sigue","Sí, es lo mismo","Programar es apagar la computadora"], a:0},
-    {t:"quiz", q:"Quieres que un robot dibuje un cuadrado. ¿Qué le tienes que dar?", o:["Una lista de instrucciones exactas, como avanzar y girar","Solo la palabra cuadrado","Un dibujo terminado del cuadrado"], a:0},
-    {t:"clasificar", q:"Una máquina hace pan. Clasifica cada cosa: ¿es entrada, proceso o salida?", grupos:["Entrada","Proceso","Salida"], items:[{x:"🌾 Harina",g:0},{x:"💧 Agua",g:0},{x:"🌀 Mezclar y hornear",g:1},{x:"🍞 Pan recién hecho",g:2}], e:"Lo que entra es la harina y el agua. La máquina mezcla y hornea. Lo que sale es el pan."}
+    {t:"quiz", q:"Quieres que una computadora dibuje una casa. ¿Cuál de estas instrucciones es la más clara?", o:["Dibuja una casa bonita","Dibuja un cuadrado de 5 cm y encima un triángulo de 5 cm","Tú ya sabes cómo hacer una casa"], a:1, e:"Dice qué dibujar, de qué tamaño y en qué orden. La computadora no puede adivinar lo que es «bonito»."},
+    {t:"quiz", q:"Una tostadora recibe pan blanco y sale pan tostado. Si en lugar de pan blanco metes pan integral, ¿qué cambia?", o:["La entrada cambia; el proceso (tostar) es el mismo","El proceso cambia a licuar","Nada cambia, ni la entrada"], a:0, e:"Metiste otra cosa, así que cambió la entrada. La máquina sigue haciendo lo mismo: tostar."},
+    {t:"orden", q:"El robot cocinero va a untar mermelada. Ordena los pasos para que no se equivoque.", pasos:["Abrir la bolsa del pan","Sacar una rebanada","Destapar el frasco de mermelada","Untar la mermelada con la cuchara","Cerrar la bolsa del pan"]},
+    {t:"quiz", q:"Le dijiste al robot: «pon el pan en el plato». El robot no hizo nada. Revisas y notas que no le dijiste dónde estaba el pan. ¿Qué tipo de problema fue?", o:["Faltó información en la instrucción","El robot se enojó","El plato era muy grande"], a:0, e:"La computadora solo usa lo que le dices. Si no dices dónde está el pan, no puede encontrarlo."},
+    {t:"quiz", q:"Mira el patrón: 🟦 🟥 🟥 🟦 🟥 🟥 🟦 🟥 🟥 … ¿Qué color es el que ocupa el lugar número 12?", o:["🟦","🟥","🟩"], a:1, e:"El patrón se repite cada 3: azul, rojo, rojo. Los lugares 3, 6, 9 y 12 son siempre el último del grupo: 🟥."},
+    {t:"clasificar", q:"Un cajero automático entrega dinero. Clasifica cada cosa: ¿es entrada, proceso o salida?", grupos:["Entrada","Proceso","Salida"], items:[{x:"💳 Tu tarjeta",g:0},{x:"🔢 El número que escribes",g:0},{x:"🔍 Revisar si tienes dinero",g:1},{x:"🧮 Restar el dinero de tu cuenta",g:1},{x:"💵 Los billetes que salen",g:2},{x:"🧾 El recibo",g:2}], e:"Lo que tú le das al cajero es la entrada. Lo que el cajero hace por dentro es el proceso. Lo que te entrega es la salida."},
+    {t:"emparejar", q:"Une cada situación con la palabra que le corresponde.", pares:[["Las naranjas que metes a la exprimidora","Entrada"],["Exprimir las naranjas","Proceso"],["El vaso de jugo que sale","Salida"],["Olvidar un paso de la receta","Instrucción incompleta"]], e:"Lo que metes es la entrada, lo que la máquina hace es el proceso y lo que sale es la salida. Si falta un paso, la instrucción está incompleta."},
+    {t:"error", q:"Este programa debía mostrar los 4 pasos de la receta de cereal, pero un paso salió repetido y falta otro. Toca la línea con el error.", lineas:['print("Tomar un tazón")','print("Servir el cereal")','print("Servir el cereal")','print("Comer")'], a:2, fix:'print("Agregar la leche")', esperado:"Tomar un tazón\nServir el cereal\nAgregar la leche\nComer", e:"Al copiar una línea se te olvidó cambiar el texto, y el paso «Agregar la leche» nunca aparece. La computadora muestra exactamente lo que está escrito."},
+    {t:"predecir", q:"¿Qué muestra la terminal con este programa? Fíjate bien en la línea que empieza con #.", codigo:'print("Hola")\n# print("Adiós")\nprint("Tuli")', o:["Hola\nAdiós\nTuli","Hola\nTuli","Hola\n# print(\"Adiós\")\nTuli"], e:"Las líneas que empiezan con # son comentarios: la computadora las ignora. Solo se ejecutan los dos print()."}
   ],
   evaluacion: [
-    {q:"Escribes 'avanzar' en tu programa, pero la computadora no hace nada. ¿Cuál es la causa más probable?", o:["La instrucción está mal escrita o no existe","La computadora está cansada","Avanzar no sirve para nada"], a:0, e:"Si la instrucción está mal escrita, la computadora no la entiende."},
-    {q:"Si le das una instrucción incompleta a una computadora, ¿qué pasa?", o:["Entiende y completa lo que falta","Se confunde o no la hace bien","Se vuelve más inteligente"], a:1, e:"La computadora no adivina lo que falta."},
-    {q:"En una cafetera entran agua y café molido. La máquina calienta el agua y sale café. ¿Cuál es el proceso?", o:["El agua y el café molido","Calentar el agua","El café"], a:1, e:"El proceso es lo que la máquina hace con lo que entra."},
-    {q:"Mira el patrón: 🟢 🟢 🟡 🟢 🟢 🟡 🟢 … ¿Qué sigue?", o:["🟢","🟡","🔴"], a:0, e:"El patrón se repite cada tres colores: verde, verde, amarillo."},
-    {q:"¿Cuál de estas NO es una instrucción que una computadora pueda seguir?", o:["Avanzar 3 pasos","Girar a la derecha","Pensar en lo que quiero comer"], a:2, e:"La computadora solo sigue instrucciones que se le puedan dar."}
+    {q:"Escribes «avanzar» en tu programa, pero la computadora no hace nada. ¿Cuál es la causa más probable?", o:["La instrucción está mal escrita o la computadora no la conoce","La computadora está cansada","Avanzar no sirve para nada"], a:0, e:"Si la instrucción está mal escrita, la computadora no la entiende."},
+    {q:"Le das a una computadora una instrucción incompleta. ¿Qué pasa?", o:["Adivina lo que falta y lo completa","Falla o hace algo distinto de lo que querías","Se vuelve más inteligente"], a:1, e:"La computadora no adivina lo que falta."},
+    {q:"En una cafetera entran agua y café molido. La máquina calienta el agua y la pasa por el café. Sale café. ¿Cuál es el proceso?", o:["El agua y el café molido","Calentar el agua y pasarla por el café","El café"], a:1, e:"El proceso es lo que la máquina hace con lo que entra."},
+    {q:"Mira el patrón: 🟢 🟢 🟡 🟢 🟢 🟡 🟢 🟢 … ¿Qué sigue?", o:["🟢","🟡","🔴"], a:1, e:"Se repite cada tres: verde, verde, amarillo. Después de dos verdes toca el amarillo."},
+    {q:"¿Cuál de estas NO es una instrucción que una computadora pueda seguir?", o:["Avanzar 3 pasos","Girar a la derecha","Hacer lo que yo estoy pensando"], a:2, e:"La computadora solo sigue instrucciones que se le escriben; no puede leer tu mente."}
   ]
 },
 {
@@ -214,7 +245,7 @@ const UNIDADES = [
 
 /* ---- Ejemplos resueltos paso a paso (uno por unidad) ---- */
 const EJEMPLOS = [
-  "<p><b>Problema:</b> una máquina de jugo recibe 2 naranjas y saca jugo.</p><ol><li>¿Qué metemos a la máquina? Las naranjas. Eso es la <b>entrada</b>.</li><li>¿Qué hace la máquina? Las licua. Eso es el <b>proceso</b>.</li><li>¿Qué sale al final? El jugo. Eso es la <b>salida</b>.</li></ol>",
+  "<p><b>Problema:</b> una máquina de jugo recibe 2 naranjas y saca jugo. Vamos a separar sus tres partes.</p><ol><li><b>¿Qué metemos?</b> Las naranjas. Eso es la <b>entrada</b>.</li><li><b>¿Qué hace la máquina?</b> Las exprime. Eso es el <b>proceso</b>.</li><li><b>¿Qué sale?</b> El jugo. Eso es la <b>salida</b>.</li></ol><p><b>Ahora cambia algo:</b> si metes 5 naranjas, cambia la entrada y sale más jugo. El proceso sigue siendo exprimir.</p><p><b>Segundo ejemplo, ahora con instrucciones.</b> Quieres que el robot te traiga agua.</p><ol><li>Instrucción poco clara: «tráeme agua». ¿Dónde está el agua? ¿En qué la trae? ¿Me la da a mí?</li><li>Instrucción clara: «Ve a la cocina. Toma el vaso azul. Llénalo de agua. Camina hasta mí. Dame el vaso.»</li></ol><p>La segunda dice <b>qué, dónde y en qué orden</b>. Así la computadora no tiene que adivinar.</p>",
   "<p><b>Problema:</b> escribir los pasos para hacer un sándwich.</p><ol><li>Toma dos rebanadas de pan.</li><li>Pon el queso en una rebanada.</li><li>Cierra con la otra rebanada.</li></ol><p>Si cambio el orden y cierro antes de poner el queso, el sándwich sale mal. Por eso el orden importa.</p>",
   "<p><b>Problema:</b> el robot empieza abajo a la izquierda y la estrella está 2 casillas arriba y 1 a la derecha.</p><ol><li>Primero, avanzar 2 veces: sube dos casillas.</li><li>Segundo, girar a la derecha: ahora mira a la derecha.</li><li>Tercero, avanzar 1 vez: llega a la estrella.</li></ol><p><b>Programa:</b> Avanzar, Avanzar, Girar a la derecha, Avanzar.</p>",
   "<p><b>Regla:</b> si llueve, entonces llevo paraguas. Hoy llueve.</p><ol><li>Miro la condición: ¿llueve? Sí.</li><li>Como la condición se cumple, hago lo del entonces: llevo paraguas.</li></ol><p>Si hoy no lloviera, la condición sería falsa y no llevaría paraguas.</p>",
