@@ -601,6 +601,25 @@ function completarEj(i, j){
   render();
 }
 
+/* ---- Intentos fallidos y estrellas: ★★★ si resolvió al primer intento el 80 % o más ---- */
+function sumarFallo(i, j){
+  const key = K(i,j);
+  if (S.ej[key]) return;
+  const fallos = S.fallos || {};
+  S.fallos = Object.assign({}, fallos, {[key]: (fallos[key] || 0) + 1});
+  guardar();
+}
+function estrellasDe(total, primeros){
+  const r = total ? primeros / total : 1;
+  return r >= 0.8 ? 3 : (r >= 0.5 ? 2 : 1);
+}
+function estrellasZona(i){
+  if (!unitDone(i)) return null;
+  const ejs = UNIDADES[i].ejercicios, fallos = S.fallos || {};
+  const primeros = ejs.filter((_, j) => !(fallos[K(i,j)] > 0)).length;
+  return estrellasDe(ejs.length, primeros);
+}
+
 function unitDone(i){ return !!(S.ev['u'+i] || {}).pasada; }
 function unlocked(i){ return i === 0 || unitDone(i-1); }
 function exDone(i){ return UNIDADES[i].ejercicios.every((_,j) => S.ej[K(i,j)]); }
@@ -734,6 +753,7 @@ function quizEx(i,j,k){
   if (k === ex.a){
     completarEj(i, j);
   } else {
+    sumarFallo(i, j);
     const fb = $('fb-'+key);
     if (fb) fb.innerHTML = '<span class="bad-text">Casi. Piénsalo otra vez.</span>';
   }
@@ -761,8 +781,9 @@ function ordRevisar(i,j){
   if (os.sel.length < ex.pasos.length){ if (fb) fb.innerHTML = '<span class="bad-text">Todavía faltan pasos.</span>'; return; }
   if (os.sel.every((p,n) => p === ex.pasos[n])){
     completarEj(i, j);
-  } else if (fb) {
-    fb.innerHTML = '<span class="bad-text">Algo quedó fuera de orden. Pulsa Borrar y vuelve a intentarlo.</span>';
+  } else {
+    sumarFallo(i, j);
+    if (fb) fb.innerHTML = '<span class="bad-text">Algo quedó fuera de orden. Pulsa Borrar y vuelve a intentarlo.</span>';
   }
 }
 
@@ -822,6 +843,7 @@ async function robRun(i,j){
     completarEj(i, j); return;
   }
   botonesRob(key, false);
+  sumarFallo(i, j);
   const m = $('m-'+key);
   if (m) m.innerHTML = choco
     ? '<span class="bad-text">¡Ups! El robot chocó. Cambia tu programa.</span>'
@@ -832,7 +854,8 @@ async function robRun(i,j){
 const nvState = {};
 function nvSt(i,j,crear){ const key = K(i,j); if (!nvState[key]) nvState[key] = crear(); return nvState[key]; }
 function nvHecho(i,j){ completarEj(i, j); }
-function nvMal(i,j,txt){ render(); const fb = $('fb-'+K(i,j)); if (fb) fb.innerHTML = '<span class="bad-text">' + txt + '</span>'; }
+function nvAviso(i,j,txt){ render(); const fb = $('fb-'+K(i,j)); if (fb) fb.innerHTML = '<span class="bad-text">' + txt + '</span>'; }
+function nvMal(i,j,txt){ sumarFallo(i, j); nvAviso(i, j, txt); }
 const indices = n => Array.from({length: n}, (_, k) => k);
 const mezclar = arr => arr.map(v => [Math.random(), v]).sort((a,b) => a[0] - b[0]).map(p => p[1]);
 const fbDiv = (i,j) => `<div class="fb" id="fb-${K(i,j)}"></div>`;
@@ -858,7 +881,7 @@ function htmlAsignar(i,j,ex){
 function asigElegir(i,j,f,o){ const st = asigSt(i,j,UNIDADES[i].ejercicios[j]); st.sel[f] = o; delete st.mal[f]; render(); }
 function asigRevisar(i,j){
   const ex = UNIDADES[i].ejercicios[j], d = asigDatos(ex), st = asigSt(i,j,ex);
-  if (d.filas.some((_, f) => st.sel[f] === undefined)) return nvMal(i,j,'Todavía faltan por elegir.');
+  if (d.filas.some((_, f) => st.sel[f] === undefined)) return nvAviso(i,j,'Todavía faltan por elegir.');
   const malas = indices(d.filas.length).filter(f => st.sel[f] !== d.buenas[f]);
   if (!malas.length) return nvHecho(i,j);
   malas.forEach(f => { st.mal[f] = true; });
