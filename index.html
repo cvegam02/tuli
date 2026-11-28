@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=11">
+<link rel="stylesheet" href="estilos.css?v=12">
 </head>
 <body>
 <header class="top">
@@ -39,54 +39,54 @@ function flujoSVG(items, flechas = true){
   return s + '</svg>';
 }
 
-/* Figura de una misión: si la imagen todavía no existe, la figura se quita sola */
-function figM1(n, alt, pie){
-  return '<figure class="fig"><img src="img/mision%201/m1-' + n + '.webp" alt="' + escapar(alt) + '" loading="lazy" onerror="this.closest(\'figure\').remove()"><figcaption>' + escapar(pie) + '</figcaption></figure>';
+/* Figura de una misión: img/mision N/mN-nombre.webp. Si la imagen todavía no existe, la figura se quita sola */
+function figM(m, n, alt, pie){
+  return '<figure class="fig"><img src="img/mision%20' + m + '/m' + m + '-' + n + '.webp" alt="' + escapar(alt) + '" loading="lazy" onerror="this.closest(\'figure\').remove()"><figcaption>' + escapar(pie) + '</figcaption></figure>';
 }
 
-/* Tarjeta de un paso de la lección (misión 1) y cajas de apoyo */
-function pasoM1(n, color, titulo, texto, fig, ancho){
+/* Tarjeta de un paso de la lección y cajas de apoyo */
+function pasoCard(n, color, titulo, texto, fig, ancho){
   return '<article id="paso-' + n + '" class="paso-card c-' + color + (ancho ? ' ancho' : '') + '"><header><span class="paso-num">' + n + '</span><h3>' + titulo + '</h3></header><div class="paso-cuerpo"><div class="paso-texto">' + texto + '</div>' + (fig || '') + '</div></article>';
 }
-const cajaM1 = (tipo, titulo, html) => '<div class="caja ' + tipo + '"><span class="caja-t">' + titulo + '</span>' + html + '</div>';
+const cajaCard = (tipo, titulo, html) => '<div class="caja ' + tipo + '"><span class="caja-t">' + titulo + '</span>' + html + '</div>';
 
 const UNIDADES = [
 {
   titulo: "Antes de programar: ¿qué es programar?",
   tarjetas: true,
   secciones: [
-    pasoM1(1, 'cian', 'Programar es dar instrucciones',
+    pasoCard(1, 'cian', 'Programar es dar instrucciones',
       `<p>Programar es escribir <b>instrucciones</b> para que una computadora haga una tarea. Es como una receta de cocina, pero para una máquina.</p>
-       ${cajaM1('truco', 'Tú y la computadora', '<p>Tú escribes los pasos. La computadora los sigue, uno por uno.</p>')}`,
-      figM1('programar', 'Tuli mira una tarjeta con tres pasos numerados y una computadora que los sigue.', 'Tú escribes los pasos. La computadora los sigue.')),
+       ${cajaCard('truco', 'Tú y la computadora', '<p>Tú escribes los pasos. La computadora los sigue, uno por uno.</p>')}`,
+      figM(1, 'programar', 'Tuli mira una tarjeta con tres pasos numerados y una computadora que los sigue.', 'Tú escribes los pasos. La computadora los sigue.')),
 
-    pasoM1(2, 'oro', 'La computadora hace EXACTAMENTE lo que dices',
+    pasoCard(2, 'oro', 'La computadora hace EXACTAMENTE lo que dices',
       `<p>Una persona entiende lo que quisiste decir aunque falte algo. Una computadora <b>no adivina</b>: solo hace lo que está escrito, y lo hace muy rápido.</p>
-       ${cajaM1('ejemplo', 'Ejemplo: el robot cocinero', '<p>Le dices: «pon mermelada en el pan».</p><p>Pero no le dijiste que primero hay que <b>abrir el frasco</b> ni que el pan está dentro de la <b>bolsa</b>. Entonces intenta untar la mermelada sobre la bolsa cerrada.</p><p>El robot no se equivocó: <b>tú</b> olvidaste dos pasos.</p>')}`,
-      figM1('literal', 'Un robot cocinero unta mermelada sobre una bolsa de pan cerrada, con el frasco todavía tapado.', 'El robot obedeció al pie de la letra.')),
+       ${cajaCard('ejemplo', 'Ejemplo: el robot cocinero', '<p>Le dices: «pon mermelada en el pan».</p><p>Pero no le dijiste que primero hay que <b>abrir el frasco</b> ni que el pan está dentro de la <b>bolsa</b>. Entonces intenta untar la mermelada sobre la bolsa cerrada.</p><p>El robot no se equivocó: <b>tú</b> olvidaste dos pasos.</p>')}`,
+      figM(1, 'literal', 'Un robot cocinero unta mermelada sobre una bolsa de pan cerrada, con el frasco todavía tapado.', 'El robot obedeció al pie de la letra.')),
 
-    pasoM1(3, 'cobre', 'Una buena instrucción es clara',
+    pasoCard(3, 'cobre', 'Una buena instrucción es clara',
       `<p>Una instrucción clara dice <b>qué hacer</b>, <b>cuánto</b> y <b>en qué orden</b>.</p>
        <div class="comparar">
          <div class="mala"><b>✕ Poco clara</b><div class="cuerpo"><p>«Dibuja un cuadrado.»</p><small>¿De qué tamaño? ¿Dónde empiezo? ¿Hacia dónde voy?</small></div></div>
          <div class="buena"><b>✓ Clara</b><div class="cuerpo"><p>«Dibuja una línea de 5 cm. Gira a la derecha. Repite 4 veces.»</p><small>Dice qué, cuánto y en qué orden.</small></div></div>
        </div>`, '', true),
 
-    pasoM1(4, 'lavanda', 'Entrada, proceso y salida',
+    pasoCard(4, 'lavanda', 'Entrada, proceso y salida',
       `<p>Casi todo lo que hace una máquina tiene tres partes. Piensa en una <b>licuadora</b>:</p>
        <div class="epr3">
          <div class="t-ent"><b>Entrada</b><span>Lo que metes</span><i>Las frutas</i></div>
          <div class="t-pro"><b>Proceso</b><span>Lo que la máquina hace</span><i>Licuar</i></div>
          <div class="t-sal"><b>Salida</b><span>Lo que sale</span><i>El jugo</i></div>
        </div>
-       ${figM1('licuadora', 'Una licuadora con tres etapas: frutas entrando, licuar en el centro y un vaso de jugo saliendo.', 'Entrada → Proceso → Salida')}
-       ${cajaM1('truco', 'Truco para no confundirte', '<p>Pregúntate: «¿qué <b>meto</b>?» (entrada), «¿qué <b>hace</b> la máquina?» (proceso) y «¿qué <b>sale</b>?» (salida).</p>')}`, '', true),
+       ${figM(1, 'licuadora', 'Una licuadora con tres etapas: frutas entrando, licuar en el centro y un vaso de jugo saliendo.', 'Entrada → Proceso → Salida')}
+       ${cajaCard('truco', 'Truco para no confundirte', '<p>Pregúntate: «¿qué <b>meto</b>?» (entrada), «¿qué <b>hace</b> la máquina?» (proceso) y «¿qué <b>sale</b>?» (salida).</p>')}`, '', true),
 
-    pasoM1(5, 'cian', '¿Qué se puede crear programando?',
+    pasoCard(5, 'cian', '¿Qué se puede crear programando?',
       `<p>Videojuegos, apps para el celular, páginas de internet, animaciones y robots. Todo empieza con instrucciones escritas paso a paso.</p>
-       ${figM1('crear', 'Cinco iconos: videojuego, celular, página web, animación y robot.', 'Todo esto se programa.')}`, '', true),
+       ${figM(1, 'crear', 'Cinco iconos: videojuego, celular, página web, animación y robot.', 'Todo esto se programa.')}`, '', true),
 
-    cajaM1('casa', 'Juega en casa (sin pantalla)', '<p>Pídele a alguien que haga un dibujo siguiendo SOLO tus instrucciones, sin verlo. Por ejemplo: «dibuja una línea de 5 cm». Verás que las instrucciones tienen que ser muy exactas. ¡Tú eres la programadora y esa persona es la computadora!</p>'),
+    cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Pídele a alguien que haga un dibujo siguiendo SOLO tus instrucciones, sin verlo. Por ejemplo: «dibuja una línea de 5 cm». Verás que las instrucciones tienen que ser muy exactas. ¡Tú eres la programadora y esa persona es la computadora!</p>'),
 
     `<div class="recuerda"><b>Recuerda</b><ul><li>Programar es dar instrucciones claras a una máquina.</li><li>La computadora no adivina: si falta un paso, falla.</li><li>Entrada → proceso → salida.</li></ul></div>`
   ],
@@ -118,26 +118,68 @@ const UNIDADES = [
 },
 {
   titulo: "¿Qué es un algoritmo?",
-  svg: flujoSVG([{e:'🥣',t:'Tazón'},{e:'🌾',t:'Cereal'},{e:'🥛',t:'Leche'},{e:'😋',t:'Comer'}]),
+  tarjetas: true,
   secciones: [
-    "<p>Un <b>algoritmo</b> es una lista de pasos ordenados para lograr algo. Es la base de cualquier programa.</p>",
-    "<div class='ej'><b>Ejemplo:</b> para preparar cereal: 1) tomar un tazón, 2) servir el cereal, 3) agregar leche, 4) comer. Si cambias el orden, el resultado cambia.</div>",
-    "<div class='ej'><b>Un buen algoritmo es claro y completo.</b> No salta pasos. Por ejemplo, 'ponte los zapatos' sale mal si antes no te pusiste los calcetines.</div>"
+    pasoCard(1, 'cian', 'Un algoritmo es una receta',
+      `<p>Un <b>algoritmo</b> es una lista de pasos, en orden, para lograr algo. Es la base de cualquier programa.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: preparar cereal', '<p>1. Tomar un tazón.<br>2. Servir el cereal.<br>3. Agregar la leche.<br>4. Comer.</p>')}`,
+      figM(2, 'algoritmo', 'Cuatro cuadros numerados: un tazón vacío, cereal cayendo en el tazón, leche sirviéndose y un robot comiendo.', 'Cuatro pasos, uno tras otro.')),
+
+    pasoCard(2, 'oro', 'El orden importa',
+      `<p>Si cambias el orden de los pasos, cambia el resultado, o ya no funciona.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: zapatos y calcetines', '<p>Para vestir los pies, primero van los <b>calcetines</b> y después los <b>zapatos</b>.</p><p>Si te pones los zapatos primero, los calcetines ya no caben. ¡Los mismos pasos, en otro orden, dan otro resultado!</p>')}`,
+      figM(2, 'orden', 'Un robot con los zapatos ya puestos mira confundido un calcetín que no puede ponerse.', 'Los mismos pasos, en otro orden: no funciona.')),
+
+    pasoCard(3, 'cobre', 'Cómo es un buen algoritmo',
+      `<p>Un buen algoritmo cumple cuatro cosas:</p>
+       <div class="tiles">
+         <div class="t-a"><b>Ordenado</b><span>Los pasos van en la secuencia correcta.</span></div>
+         <div class="t-b"><b>Completo</b><span>No se salta ningún paso.</span></div>
+         <div class="t-c"><b>Claro</b><span>Cada paso se entiende sin adivinar.</span></div>
+         <div class="t-d"><b>Tiene final</b><span>Llega a un resultado y termina.</span></div>
+       </div>
+       ${cajaCard('truco', 'Truco para revisarlo', '<p>Léelo como si fueras un robot que no sabe nada. Si en algún paso no sabrías qué hacer, le falta algo.</p>')}`, '', true),
+
+    pasoCard(4, 'lavanda', 'Hay algoritmos por todas partes',
+      `<p>No solo existen en las computadoras. Una receta de cocina, las reglas de un juego de mesa y la ruta para llegar a la escuela son algoritmos. Las computadoras los usan para mostrar un mapa, mover un personaje en un videojuego o encontrar una canción.</p>
+       ${figM(2, 'por-todas-partes', 'Cuatro cuadros: un libro de recetas, un mapa con una ruta, un control de videojuego y una lavadora.', 'Recetas, rutas, juegos y máquinas usan algoritmos.')}`, '', true),
+
+    pasoCard(5, 'cian', 'De algoritmo a programa',
+      `<p>Una computadora no entiende «sírvete cereal». Un <b>programa</b> es un algoritmo escrito en un lenguaje que la computadora sí entiende. Ya conoces una instrucción: <b>print()</b> muestra un mensaje.</p>
+       <p>Así se ven dos pasos del cereal escritos como programa:</p>
+       <pre class="cm-ejemplo">print("Tomar un tazón")
+print("Servir el cereal")</pre>
+       <p>Cada línea es un paso, y la computadora los hace en ese orden.</p>
+       ${figM(2, 'programa', 'Tuli sostiene una tarjeta con pasos y la computadora muestra líneas de código parecidas.', 'Del algoritmo en papel al programa en la computadora.')}`, '', true),
+
+    cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Escribe en tarjetas los pasos de algo que haces todos los días, como lavarte las manos. Revuélvelas y pídele a alguien que las ordene. Después cambia dos tarjetas de lugar y mira qué pasa. ¡Acabas de depurar un algoritmo!</p>'),
+
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Un algoritmo es una lista de pasos ordenados para lograr algo.</li><li>El orden importa: cambiar un paso de lugar cambia el resultado.</li><li>Un buen algoritmo es ordenado, completo, claro y termina.</li></ul></div>`
+  ],
+  resumen: [
+    "Un algoritmo es una lista de pasos ordenados para lograr algo.",
+    "El orden importa: si cambias un paso de lugar, el resultado cambia.",
+    "Un buen algoritmo es ordenado, completo, claro y termina.",
+    "Los algoritmos están en las recetas, los mapas, los juegos y las computadoras.",
+    "Un programa es un algoritmo escrito en un lenguaje que la computadora entiende."
   ],
   ejercicios: [
-    {t:"orden", q:"Ordena los pasos para lavarte los dientes.", pasos:["Toma tu cepillo","Pon la pasta de dientes","Cepilla tus dientes","Enjuaga la boca"]},
-    {t:"orden", q:"Ordena los pasos para vestirte.", pasos:["Ponte la playera","Ponte el pantalón","Amarra tus zapatos"]},
-    {t:"quiz", q:"Tu amiga escribe: 'tomar cereal, comer'. ¿Por qué eso no es un algoritmo completo?", o:["Le faltan pasos, como tomar un tazón y servir el cereal","Tiene muy pocas letras","El cereal no es comida"], a:0},
-    {t:"orden", q:"Ordena los pasos para preparar cereal.", pasos:["Toma un tazón","Sirve el cereal","Agrega leche","Come con tu cuchara"]},
-    {t:"quiz", q:"Esta receta de cereal con leche tiene los pasos en desorden: 1) Agregar leche al tazón, 2) Tomar un tazón, 3) Servir el cereal, 4) Comer. ¿Cuál paso está fuera de lugar?", o:["Agregar leche al tazón","Servir el cereal","Comer"], a:0},
-    {t:"completar", q:"Falta un paso para plantar una semilla. ¿Cuál va en el hueco?", lineas:["Hacer un hoyo en la tierra","___","Tapar con tierra","Regar"], o:["Cortar la flor","Poner la semilla en el hoyo","Comer la semilla"], a:1, e:"Sin poner la semilla, el algoritmo no sirve: no crecería nada."}
+    {t:"orden", q:"Ordena los pasos para lavarte las manos.", pasos:["Abrir la llave","Mojarte las manos","Ponerles jabón y frotar","Enjuagarlas con agua","Secarlas con la toalla"]},
+    {t:"quiz", q:"En un algoritmo para hacer jugo, ¿qué pasa si metes la fruta DESPUÉS de licuar?", o:["El jugo sale igual","Se licúa sin fruta y no hay jugo","La licuadora trabaja más rápido"], a:1, e:"El orden importa: la fruta tiene que entrar antes de licuar."},
+    {t:"quiz", q:"Escribiste: «1) Meter la bolsa de palomitas al microondas. 2) Comer las palomitas». ¿Qué le falta a este algoritmo?", o:["Encender el microondas y esperar a que se inflen","Un nombre para las palomitas","Nada, ya está completo"], a:0, e:"Sin encender el microondas no hay palomitas. Un algoritmo completo no se salta pasos."},
+    {t:"orden", q:"Ordena los pasos para plantar una semilla.", pasos:["Hacer un hoyo en la tierra","Poner la semilla en el hoyo","Tapar la semilla con tierra","Regar con un poco de agua","Esperar a que crezca"]},
+    {t:"quiz", q:"El algoritmo del sándwich tiene 4 pasos: abrir la bolsa del pan, sacar dos rebanadas, poner el queso, cerrar el sándwich. Si le quitas el primer paso, ¿cuál es el primero que ya no se podría hacer?", o:["Sacar dos rebanadas","Poner el queso","Cerrar el sándwich"], a:0, e:"Sin abrir la bolsa no puedes sacar las rebanadas. Cada paso depende del anterior."},
+    {t:"clasificar", q:"Revisa estos algoritmos de la mochila y el sándwich. ¿Están bien, en desorden, o les falta un paso?", grupos:["Está en desorden","Le falta un paso","Está bien"], items:[{x:"Cerrar el sándwich → Poner el queso → Tomar dos rebanadas",g:0},{x:"Tomar dos rebanadas → Cerrar el sándwich",g:1},{x:"Tomar dos rebanadas → Poner el queso → Cerrar el sándwich",g:2},{x:"Abrir la mochila → Meter el cuaderno → Cerrar la mochila",g:2},{x:"Meter el cuaderno → Cerrar la mochila",g:1},{x:"Cerrar la mochila → Meter el cuaderno → Abrir la mochila",g:0}], e:"En desorden: los pasos están, pero en mala secuencia. Le falta un paso: no se puede hacer una parte. Está bien: ordenado y completo."},
+    {t:"emparejar", q:"Une cada característica de un buen algoritmo con lo que significa.", pares:[["Ordenado","Los pasos van uno después de otro, en la secuencia correcta"],["Completo","No se salta ningún paso"],["Claro","Cada paso se entiende sin adivinar"],["Tiene final","Llega a un resultado y termina"]], e:"Un buen algoritmo es ordenado, completo, claro y termina."},
+    {t:"completar", q:"A este algoritmo para cruzar la calle le falta un paso. ¿Cuál va en el hueco?", lineas:["Pararte en la banqueta","Esperar la luz verde","___","Cruzar caminando"], o:["Mirar a los dos lados","Tomar un helado","Atarte el cabello"], a:0, e:"Mirar a los dos lados protege. Un algoritmo completo incluye los pasos que importan."},
+    {t:"vfrazon", q:"¿Verdadero o falso? Los algoritmos solo sirven para las computadoras.", v:false, razones:["Una receta de cocina o las reglas de un juego también son algoritmos","Los algoritmos solo existen en los celulares","Las recetas no tienen pasos"], a:0, e:"Un algoritmo es cualquier lista de pasos ordenados. Las computadoras los usan mucho, pero tú también los usas todos los días."}
   ],
   evaluacion: [
-    {q:"Un algoritmo dice: 1) Abrir la puerta, 2) Entrar, 3) Tocar el timbre. ¿Qué problema tiene?", o:["El paso 3 debería ir antes de entrar","No tiene ningún problema","Le falta el color de la puerta"], a:0, e:"Tocar el timbre tiene que ir antes de entrar, así que el orden está mal."},
-    {q:"Escribiste 'poner queso en el pan'. Tu amigo no entiende qué hacer. ¿Qué le falta a tu instrucción?", o:["Decir qué pan usar y cuánto queso poner","Un dibujo del queso","Que sea más corta"], a:0, e:"Un buen algoritmo da todos los detalles que alguien necesita."},
-    {q:"¿Cuál de estos textos es un algoritmo?", o:["1) Abre el libro. 2) Lee la página 5. 3) Cierra el libro.","El libro es azul y tiene 100 hojas","Me gusta leer mucho"], a:0, e:"Es una lista de pasos ordenados."},
-    {q:"Un algoritmo para lavarte las manos: abrir la llave, enjabonar, enjuagar, secar. Si quitas 'enjabonar', ¿qué pasa?", o:["Las manos quedan igual de limpias","Quedan menos limpias, porque el jabón quita la suciedad","Se secan más rápido"], a:1, e:"Cada paso tiene una función; si quitas uno, el resultado cambia."},
-    {q:"Tu lista para salir de casa: 1) Agarrar las llaves, 2) Salir, 3) Cerrar la puerta con llave. ¿Qué paso falta?", o:["Abrir la puerta antes de salir","Pintar la puerta","Hacer la cama"], a:0, e:"Sin abrir la puerta no puedes salir."}
+    {q:"Un algoritmo para ir a la escuela dice: 1) Subir al autobús, 2) Esperar el autobús, 3) Bajar en la escuela. ¿Qué problema tiene?", o:["El paso 2 debería ir antes del paso 1","No tiene ningún problema","Le falta el color del autobús"], a:0, e:"Primero hay que esperar el autobús y luego subir: el orden estaba mal.", pista:"Imagina que haces los pasos tal como están escritos. ¿Puedes subir a un autobús que todavía no llegó?", ref:{id:"paso-2", t:"Paso 2 · El orden importa"}},
+    {q:"Escribes los pasos para hacer té: 1) Hervir agua, 2) Servir el agua en la taza, 3) Tomar el té. ¿Qué paso falta?", o:["Poner la bolsita de té en la taza","Pintar la taza","Apagar la televisión"], a:0, e:"Sin la bolsita no hay té: solo agua caliente.", pista:"Lee el algoritmo como un robot que no sabe nada. ¿Qué le diste a la taza además del agua?", ref:{id:"paso-3", t:"Paso 3 · Cómo es un buen algoritmo"}},
+    {q:"¿Cuál de estos textos NO es un algoritmo?", o:["1) Abrir el libro. 2) Leer la página 5. 3) Cerrar el libro.","Mi color favorito es el verde.","1) Tomar un vaso. 2) Llenarlo de agua. 3) Beber."], a:1, e:"Un algoritmo es una lista de pasos ordenados. Un color favorito no es un paso para lograr algo.", pista:"Un algoritmo siempre tiene pasos para lograr algo. ¿Cuál de los tres textos no dice qué hacer?", ref:{id:"paso-1", t:"Paso 1 · Un algoritmo es una receta"}},
+    {q:"¿Cuál de estos pasos es más claro para un algoritmo?", o:["Echa un poco de azúcar","Echa dos cucharadas de azúcar en el vaso","Hazlo como tú sabes"], a:1, e:"Dice qué echar, cuánto y dónde. No hay que adivinar nada.", pista:"Un paso claro dice qué hacer, cuánto y dónde. ¿Cuál de los tres lo dice todo?", ref:{id:"paso-3", t:"Paso 3 · Cómo es un buen algoritmo"}},
+    {q:"¿Qué es un programa?", o:["Un algoritmo escrito en un lenguaje que la computadora entiende","Un dibujo de la computadora","Un cable para conectar la pantalla"], a:0, e:"Un programa es un algoritmo escrito para que la computadora lo pueda seguir.", pista:"Piensa en la tarjeta con los pasos del cereal y en cómo se vieron escritos con print().", ref:{id:"paso-5", t:"Paso 5 · De algoritmo a programa"}}
   ]
 },
 {
@@ -265,7 +307,7 @@ const UNIDADES = [
 /* ---- Ejemplos resueltos paso a paso (uno por unidad) ---- */
 const EJEMPLOS = [
   "<p><b>Problema:</b> una máquina de jugo recibe 2 naranjas y saca jugo. Vamos a separar sus tres partes.</p><ol><li><b>¿Qué metemos?</b> Las naranjas. Eso es la <b>entrada</b>.</li><li><b>¿Qué hace la máquina?</b> Las exprime. Eso es el <b>proceso</b>.</li><li><b>¿Qué sale?</b> El jugo. Eso es la <b>salida</b>.</li></ol><p><b>Ahora cambia algo:</b> si metes 5 naranjas, cambia la entrada y sale más jugo. El proceso sigue siendo exprimir.</p><p><b>Segundo ejemplo, ahora con instrucciones.</b> Quieres que el robot te traiga agua.</p><ol><li>Instrucción poco clara: «tráeme agua». ¿Dónde está el agua? ¿En qué la trae? ¿Me la da a mí?</li><li>Instrucción clara: «Ve a la cocina. Toma el vaso azul. Llénalo de agua. Camina hasta mí. Dame el vaso.»</li></ol><p>La segunda dice <b>qué, dónde y en qué orden</b>. Así la computadora no tiene que adivinar.</p>",
-  "<p><b>Problema:</b> escribir los pasos para hacer un sándwich.</p><ol><li>Toma dos rebanadas de pan.</li><li>Pon el queso en una rebanada.</li><li>Cierra con la otra rebanada.</li></ol><p>Si cambio el orden y cierro antes de poner el queso, el sándwich sale mal. Por eso el orden importa.</p>",
+  "<p><b>Problema:</b> escribir el algoritmo para dejar lista la mochila. Vamos a construirlo con calma.</p><ol><li><b>¿Qué quiero lograr?</b> Que la mochila esté lista para salir.</li><li><b>Escribo las acciones sueltas:</b> abrir la mochila, meter el cuaderno, cerrar la mochila, ponérmela.</li><li><b>Las ordeno</b> preguntando qué necesita ir antes. No puedo meter el cuaderno con la mochila cerrada, así que abrir va primero.</li><li><b>Reviso:</b> ¿está completo? ¿se entiende? ¿termina? Sí a las tres.</li></ol><p><b>Algoritmo final:</b> 1) Abrir la mochila. 2) Meter el cuaderno. 3) Cerrar la mochila. 4) Ponérmela.</p><p>Si cambio el paso 1 al final, intento meter el cuaderno en una mochila cerrada y el algoritmo falla.</p>",
   "<p><b>Problema:</b> el robot empieza abajo a la izquierda y la estrella está 2 casillas arriba y 1 a la derecha.</p><ol><li>Primero, avanzar 2 veces: sube dos casillas.</li><li>Segundo, girar a la derecha: ahora mira a la derecha.</li><li>Tercero, avanzar 1 vez: llega a la estrella.</li></ol><p><b>Programa:</b> Avanzar, Avanzar, Girar a la derecha, Avanzar.</p>",
   "<p><b>Regla:</b> si llueve, entonces llevo paraguas. Hoy llueve.</p><ol><li>Miro la condición: ¿llueve? Sí.</li><li>Como la condición se cumple, hago lo del entonces: llevo paraguas.</li></ol><p>Si hoy no lloviera, la condición sería falsa y no llevaría paraguas.</p>",
   "<p><b>Problema:</b> dar 3 saltos.</p><ol><li>¿Qué se repite? Saltar.</li><li>¿Cuántas veces? 3.</li></ol><p>Con <b>repetir</b> escribimos: <i>repetir 3 veces: saltar</i>. El resultado es: salto, salto, salto.</p>",
@@ -358,6 +400,10 @@ const TULI_ARTE = {ruta: n => 'img/tuli-' + Math.min(n, 6) + '.webp', tresVistas
 
 function eqActual(){
   return Object.fromEntries(MEJORAS.map((m, i) => [m.k, unitDone(i)]));
+}
+/* Tuli tal como queda al instalar la mejora de la zona i (las zonas 0..i) */
+function eqHasta(i){
+  return Object.fromEntries(MEJORAS.map((m, j) => [m.k, j <= i]));
 }
 function mejorasInstaladas(){ return UNIDADES.filter((_, i) => unitDone(i)).length; }
 function tuliSVG(estado = 'idle', eq = {}, clase = ''){
@@ -1751,7 +1797,7 @@ function htmlEval(i){
   if (es && es.res) return htmlResultado(i, es);
   if (ev.pasada){
     const M = MEJORAS[i], ultima = i === UNIDADES.length - 1;
-    const imagen = ultima ? htmlVideoTuli('videoPremio') : `<div class="premio-tuli">${tuliSVG('feliz', eqActual(), 'grande')}</div>`;
+    const imagen = ultima ? htmlVideoTuli('videoPremio') : `<div class="premio-tuli">${tuliSVG('feliz', eqHasta(i), 'grande')}</div>`;
     return `<div class="hoja premio">
       ${imagen}
       <span class="sello-premio">mejora instalada</span>

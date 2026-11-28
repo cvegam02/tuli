@@ -406,3 +406,10 @@ details{margin:8px 0} summary{cursor:pointer;font-family:var(--f-nota);color:var
 .acciones-res .btn{margin:0}
 a.btn{text-decoration:none}
 .ejercicio.fallo .caja{margin-bottom:10px}
+
+/* ===== Tiles de cuatro características ===== */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:16px 0 8px}
+.tiles>div{padding:14px;border-radius:8px;color:var(--plano-sombra);box-shadow:3px 3px 0 var(--plano-sombra)}
+.tiles b{display:block;font-family:var(--f-titulo);font-size:21px;margin-bottom:4px}
+.tiles span{display:block;font-size:16px;line-height:1.4}
+.t-a{background:#BDF3F8} .t-b{background:#FFE3A6} .t-c{background:#F6C9AE} .t-d{background:#D9DCFA}
