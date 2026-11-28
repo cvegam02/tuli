@@ -413,6 +413,21 @@ function render(){
   if (vista.tipo === 'mapa') app.innerHTML = htmlMapa();
   else if (vista.tipo === 'unidad') app.innerHTML = htmlUnidad(vista.u);
   else app.innerHTML = htmlPadres();
+  if (vista.tipo === 'unidad') observarIndice();
+}
+let observador = null;
+function observarIndice(){
+  if (observador){ observador.disconnect(); observador = null; }
+  if (typeof IntersectionObserver === 'undefined') return;
+  const enlaces = document.querySelectorAll('.indice a');
+  observador = new IntersectionObserver(entradas => {
+    for (const e of entradas){
+      if (!e.isIntersecting) continue;
+      const id = e.target.id.replace('sec-', '');
+      enlaces.forEach(a => a.classList.toggle('activa', a.dataset.sec === id));
+    }
+  }, {rootMargin: '-40% 0px -55% 0px'});
+  document.querySelectorAll('.mision-cuerpo > section[id^="sec-"]').forEach(s => observador.observe(s));
 }
 function ir(tipo, u){
   vista = {tipo, u: u || 0};
@@ -521,46 +536,70 @@ function htmlMapa(){
   </div>`;
 }
 
-/* ---- Una misión (zona) ---- */
+/* ---- Una misión (zona): una sola página con índice ---- */
+function seccionesUnidad(i){
+  const n = UNIDADES[i].ejercicios.length;
+  return [
+    {id: 'aprende', n: 'Aprende', hay: true, hecha: false},
+    {id: 'ejemplo', n: 'Ejemplo', hay: !!EJEMPLOS[i], hecha: false},
+    {id: 'practica', n: 'Practica ' + hechos(i) + '/' + n, hay: n > 0, hecha: exDone(i)},
+    {id: 'programa', n: 'Programa', hay: !!CODIGOS[i], hecha: !!(S.cod && S.cod['u'+i])},
+    {id: 'reto', n: 'Reto final', hay: true, hecha: unitDone(i)}
+  ].filter(s => s.hay);
+}
+function htmlIndice(i){
+  return `<nav class="indice" aria-label="Partes de la misión"><ol>${seccionesUnidad(i).map(s =>
+    `<li><a href="#sec-${s.id}" data-sec="${s.id}"${s.hecha ? ' class="hecha"' : ''}>${s.hecha ? icono('check') : ''}${escapar(s.n)}</a></li>`).join('')}</ol></nav>`;
+}
 function htmlUnidad(i){
-  const U = UNIDADES[i];
-  let h = `<div class="volver"><button class="btn sec" onclick="ir('mapa')">← Volver al taller</button></div>
-    <div class="card hero"><div class="aurora"></div><div class="estrellas"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="cabecera-unidad">${tuliSVG('idle', eqActual())}<div class="insignia">${['🧠','🥣','🤖','🔀','🔁','🧩','🐛'][i]}</div><div><div class="num">${ZONAS[i]}</div><h2>${U.titulo}</h2><p class="relato">${RELATO[i]}</p></div></div>
-      ${U.svg ? '<div class="ilus">' + U.svg + '</div>' : ''}
-      ${U.secciones.join('')}
-    </div>
-    ${EJEMPLOS[i] ? '<div class="card sub bloque ejemplo"><div class="num">Ejemplo resuelto</div>' + EJEMPLOS[i] + '</div>' : ''}
-    ${VIDEOS[i] ? '<div class="card sub bloque video"><b>Video recomendado:</b><br>' + VIDEOS[i] + '</div>' : ''}
-    ${tuliHTML(TULI_PISTA[i])}
-    <div class="progreso-ej"><h3>Ejercicios</h3><div class="barra"><div style="width:${Math.round(hechos(i)/U.ejercicios.length*100)}%"></div></div><small>${hechos(i)}/${U.ejercicios.length}</small></div>`;
-  h += U.ejercicios.map((ex,j) => htmlEj(i,j,ex)).join('');
-  h += htmlCodigo(i);
-  h += htmlEval(i);
-  return h;
+  const U = UNIDADES[i], M = MEJORAS[i];
+  const ejemplo = EJEMPLOS[i] ? `<section id="sec-ejemplo" class="hoja"><p class="nota-mano">ejemplo resuelto</p>${EJEMPLOS[i]}</section>` : '';
+  const video = VIDEOS[i] ? `<div class="hoja video"><p class="nota-mano">video recomendado</p>${VIDEOS[i]}</div>` : '';
+  return `<div class="volver"><button class="btn sec" onclick="ir('mapa')">${icono('volver')}Taller</button></div>
+    <div class="mision">
+      ${htmlIndice(i)}
+      <div class="mision-cuerpo">
+        <section id="sec-aprende" class="leccion">
+          <header class="hoja cinta mision-cabeza">
+            <div class="mision-tuli">${tuliSVG('idle', eqActual())}</div>
+            <div><p class="nota-mano">zona ${i+1}: ${escapar(ZONAS[i].replace(/^Zona \d+ · /, ''))}</p>
+              <h2>${U.titulo}</h2><p class="relato">${RELATO[i]}</p>
+              <p class="gana">${icono(M.k)} Al terminar, Tuli gana <b>${escapar(M.n.toLowerCase())}</b>.</p></div>
+          </header>
+          <div class="hoja">${U.svg ? '<div class="ilus">' + U.svg + '</div>' : ''}${U.secciones.join('')}</div>
+          ${video}
+        </section>
+        ${ejemplo}
+        ${tuliHTML(TULI_PISTA[i])}
+        <section id="sec-practica" class="practica"><h3 class="titulo-plano">Practica</h3>
+          ${U.ejercicios.map((ex,j) => htmlEj(i,j,ex)).join('')}</section>
+        <section id="sec-programa">${htmlCodigo(i)}</section>
+        <section id="sec-reto">${htmlEval(i)}</section>
+      </div>
+    </div>`;
 }
 
 function htmlEj(i,j,ex){
-  const key = K(i,j);
+  const key = K(i,j), n = UNIDADES[i].ejercicios.length;
+  if (S.ej[key]){
+    return `<article class="hoja ejercicio hecho" id="ej-${key}"><p class="nota-mano">reto ${j+1} de ${n}</p>
+      <p class="hecho-linea">${icono('check')}<b>${ex.q}</b></p>${ex.e ? '<p class="relato">' + ex.e + '</p>' : ''}</article>`;
+  }
   let body;
-  if (S.ej[key]) body = '<p class="good-text">✔ Completado</p>' + (ex.e ? '<p class="relato">' + ex.e + '</p>' : '');
-  else if (ex.t === 'quiz') body = `<div class="opts">${ex.o.map((t,k) => `<button onclick="quizEx(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div><div class="fb" id="fb-${key}"></div>`;
+  if (ex.t === 'quiz') body = `<div class="opts">${ex.o.map((t,k) => `<button${elegidaMal[key] === k ? ' class="mal"' : ''} onclick="quizEx(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div><div class="fb" id="fb-${key}" aria-live="polite"></div>`;
   else if (ex.t === 'orden') body = htmlOrden(i,j,ex);
   else if (ex.t === 'robot') body = htmlRobot(i,j,ex);
   else body = HTML_NUEVOS[ex.t](i,j,ex);
-  return `<div class="card sub"><p><b>${ex.q}</b></p>${body}</div>`;
+  return `<article class="hoja ejercicio" id="ej-${key}"><p class="nota-mano">reto ${j+1} de ${n}</p><h3>${ex.q}</h3>${body}</article>`;
 }
 
 /* ---- Quiz ---- */
+const elegidaMal = {};
 function quizEx(i,j,k){
   const key = K(i,j), ex = UNIDADES[i].ejercicios[j];
-  if (k === ex.a){
-    completarEj(i, j);
-  } else {
-    sumarFallo(i, j);
-    const fb = $('fb-'+key);
-    if (fb) fb.innerHTML = '<span class="bad-text">Casi. Piénsalo otra vez.</span>';
-  }
+  if (k === ex.a) return completarEj(i, j);
+  elegidaMal[key] = k;
+  nvMal(i, j, 'Casi. Piénsalo otra vez.');
 }
 
 /* ---- Ordenar pasos ---- */
@@ -662,7 +701,7 @@ function nvAviso(i,j,txt){ render(); const fb = $('fb-'+K(i,j)); if (fb) fb.inne
 function nvMal(i,j,txt){ sumarFallo(i, j); nvAviso(i, j, txt); }
 const indices = n => Array.from({length: n}, (_, k) => k);
 const mezclar = arr => arr.map(v => [Math.random(), v]).sort((a,b) => a[0] - b[0]).map(p => p[1]);
-const fbDiv = (i,j) => `<div class="fb" id="fb-${K(i,j)}"></div>`;
+const fbDiv = (i,j) => `<div class="fb" id="fb-${K(i,j)}" aria-live="polite"></div>`;
 
 /* Clasificar y emparejar: cada fila elige una opción con botones (sin arrastrar, para tableta) */
 function asigDatos(ex){
@@ -723,11 +762,12 @@ function errElegir(i,j,k){
 function htmlPredecir(i,j,ex){
   return `<pre class="cm-ejemplo">${escapar(ex.codigo)}</pre>
     <p class="relato">Toca lo que crees que mostrará la terminal:</p>
-    <div class="opts predecir">${ex.o.map((t,k) => `<button onclick="predElegir(${i},${j},${k})"><pre class="mini-term">${escapar(t)}</pre></button>`).join('')}</div>${fbDiv(i,j)}`;
+    <div class="opts predecir">${ex.o.map((t,k) => `<button${elegidaMal[K(i,j)] === k ? ' class="mal"' : ''} onclick="predElegir(${i},${j},${k})"><pre class="mini-term">${escapar(t)}</pre></button>`).join('')}</div>${fbDiv(i,j)}`;
 }
 function predElegir(i,j,k){
   const ex = UNIDADES[i].ejercicios[j];
   if (ex.o[k] === pyRun(ex.codigo).out.join('\n')) return nvHecho(i,j);
+  elegidaMal[K(i,j)] = k;
   nvMal(i,j, 'Casi. Lee el programa línea por línea, como lo hace la computadora.');
 }
 
@@ -736,7 +776,7 @@ function htmlVF(i,j,ex){
   const st = nvSt(i,j, () => ({ok: false}));
   const cuerpo = st.ok
     ? `<p class="good-text">✔ Sí, es ${ex.v ? 'verdadero' : 'falso'}. ¿Por qué?</p>
-       <div class="opts">${ex.razones.map((t,k) => `<button onclick="vfRazon(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div>`
+       <div class="opts">${ex.razones.map((t,k) => `<button${elegidaMal[K(i,j)] === k ? ' class="mal"' : ''} onclick="vfRazon(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div>`
     : `<div class="opts vf">${[true, false].map(v => `<button onclick="vfElegir(${i},${j},${v})">${v ? 'Verdadero' : 'Falso'}</button>`).join('')}</div>`;
   return cuerpo + fbDiv(i,j);
 }
@@ -747,6 +787,7 @@ function vfElegir(i,j,v){
 }
 function vfRazon(i,j,k){
   if (k === UNIDADES[i].ejercicios[j].a) return nvHecho(i,j);
+  elegidaMal[K(i,j)] = k;
   nvMal(i,j, 'Esa razón no explica por qué. Prueba otra.');
 }
 
@@ -1529,7 +1570,7 @@ function queVe(){
   const r = app.getBoundingClientRect();
   const el = document.elementFromPoint(r.left + r.width / 2, Math.min(window.innerHeight / 2, r.bottom - 1));
   if (!el || !app.contains(el)) return '';
-  const tarjeta = el.closest('.card');
+  const tarjeta = el.closest('.hoja, .card');
   const bloque = tarjeta && tarjeta.innerText.length <= 600 ? tarjeta : el.closest('p, li, pre, h2, h3, .card');
   return recorte(bloque && bloque.innerText, 400);
 }
@@ -1584,7 +1625,7 @@ function htmlEval(i){
       <p>Sacaste ${ev.score} de ${ev.total} en el reto final.</p>
       <button class="btn big" onclick="ir('mapa')">Volver al taller</button></div>`;
   }
-  if (!exDone(i)) return `<div class="card sub"><p>🔒 Completa todos los ejercicios para desbloquear el reto final.</p></div>`;
+  if (!exDone(i)) return `<div class="hoja bloqueado"><p>${icono('candado')} Completa todos los ejercicios para desbloquear el reto final.</p></div>`;
   const es = evState[i] || (evState[i] = {sel:[], res:null});
   if (es.res){
     const items = U.evaluacion.map((p,k) => {
