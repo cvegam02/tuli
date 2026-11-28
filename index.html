@@ -516,26 +516,86 @@ print(tengo_chocolate or tengo_galleta)</pre>
 },
 {
   titulo: "Errores y depurar",
-  svg: flujoSVG([{e:'📖',t:'Leer'},{e:'🔍',t:'Comparar'},{e:'🐛',t:'Encontrar error'},{e:'🔧',t:'Arreglar'}]),
+  tarjetas: true,
   secciones: [
-    "<p>Un <b>error</b> en un programa se llama <b>bug</b>. <b>Depurar</b> es encontrar y corregir esos errores.</p>",
-    "<div class='ej'><b>Cómo depurar, paso a paso:</b> 1) lee las instrucciones, 2) compara lo que esperabas con lo que pasó, 3) busca el paso que no coincide, 4) arréglalo y prueba otra vez.</div>",
-    "<div class='ej'><b>Ser detective:</b> un error no es un fracaso, es una pista. Cada bug que encuentras te enseña algo nuevo.</div>"
+    pasoCard(1, 'cian', 'Un error se llama bug',
+      `<p>Un <b>error</b> en un programa se llama <b>bug</b> (en inglés, «bicho»). <b>Depurar</b> es encontrar los errores y corregirlos.</p>
+       ${cajaCard('ejemplo', 'Una historia verdadera', '<p>En 1947 una computadora gigante dejó de funcionar. Al revisarla, las personas que la cuidaban encontraron una polilla atrapada adentro. Desde entonces, a los errores de los programas se les llama bugs.</p>')}
+       <p>Los errores no son un fracaso. Todas las personas que programan los tienen, y cada uno que encuentras te enseña algo.</p>`,
+      figM(7, 'bug', 'Un robot con una lupa mira un escarabajo pequeño sobre un circuito.', 'Un bug es un error escondido en el programa.')),
+
+    pasoCard(2, 'oro', 'Qué tipos de errores hay',
+      `<p>Casi todos los errores son de uno de estos cuatro tipos:</p>
+       <div class="tiles">
+         <div class="t-a"><b>Orden equivocado</b><span>Los pasos están, pero en mala secuencia.</span></div>
+         <div class="t-b"><b>Falta un paso</b><span>El programa se salta algo que importa.</span></div>
+         <div class="t-c"><b>Número equivocado</b><span>Repite 2 veces y debía ser 3.</span></div>
+         <div class="t-d"><b>Mal escrito</b><span>Una letra, una comilla o un paréntesis fuera de lugar.</span></div>
+       </div>
+       ${cajaCard('ejemplo', 'Ejemplos', '<p><b>Orden:</b> ponerte los zapatos antes que los calcetines.<br><b>Falta un paso:</b> hacer un sándwich sin abrir la bolsa del pan.<br><b>Número:</b> el robot avanza 4 casillas y debía avanzar 3.<br><b>Mal escrito:</b> escribir Print con mayúscula.</p>')}`, '', true),
+
+    pasoCard(3, 'cobre', 'Cómo depurar: sé detective',
+      `<p>Cuando algo no sale como esperabas, sigue estos pasos:</p>
+       <ol>
+         <li><b>Lee</b> el programa, línea por línea.</li>
+         <li><b>Compara</b> lo que esperabas con lo que pasó.</li>
+         <li>Busca la <b>primera diferencia</b>: ahí está la pista.</li>
+         <li><b>Cambia una sola cosa</b> y prueba otra vez.</li>
+       </ol>
+       ${cajaCard('truco', 'Truco del detective', '<p>Cambia <b>una cosa a la vez</b>. Si cambias tres y funciona, no sabrás cuál era el error. Y si no funciona, no sabrás cuál empeoró todo.</p>')}
+       ${figM(7, 'detective', 'Un robot detective con lupa sigue unas huellas de código hasta una línea marcada en rojo.', 'Sigue la pista hasta la primera diferencia.')}`, '', true),
+
+    pasoCard(4, 'lavanda', 'Ejecuta el programa en tu cabeza',
+      `<p>Para encontrar el error, haz de cuenta que eres la computadora y sigue el programa línea por línea. Este programa debía escribir «Hola» 3 veces y después «Adiós»:</p>
+       <pre class="cm-ejemplo">for i in range(2):
+    print("Hola")
+print("Adiós")</pre>
+       <ol>
+         <li>El bucle repite <b>2</b> veces: escribe «Hola» y «Hola».</li>
+         <li>Después escribe «Adiós» una sola vez.</li>
+         <li>Esperabas 3 «Hola» y salieron 2. <b>La primera diferencia</b> es el número de repeticiones.</li>
+         <li>Arreglo: cambiar <b>range(2)</b> por <b>range(3)</b> y probar de nuevo.</li>
+       </ol>`, '', true),
+
+    pasoCard(5, 'cian', 'Lo que te dice la terminal',
+      `<p>Cuando algo está mal escrito, la terminal te dice <b>en qué línea</b> está el problema. Léelo con calma: es una pista.</p>
+       <div class="tiles">
+         <div class="t-a"><b>Comillas</b><span>print("Hola)<br>«Falta cerrar las comillas.»</span></div>
+         <div class="t-b"><b>Paréntesis</b><span>print("Hola"<br>«Falta cerrar el paréntesis.»</span></div>
+         <div class="t-c"><b>Mayúsculas</b><span>Print("Hola")<br>«¿Quisiste decir print()?»</span></div>
+         <div class="t-d"><b>Dos puntos</b><span>for i in range(3)<br>«le falta algo, como los dos puntos.»</span></div>
+       </div>
+       ${cajaCard('truco', 'Truco', '<p>El mensaje empieza con «Línea 3:». Ve a esa línea primero. A veces el error está justo ahí, y a veces en la línea de arriba.</p>')}
+       ${figM(7, 'terminal', 'Un monitor con una terminal y un mensaje de error señalado con una lupa.', 'La terminal te dice en qué línea buscar.')}`, '', true),
+
+    cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Escribe en tarjetas los pasos de una receta, pero cambia un paso de lugar o quita uno. Pide a alguien que encuentre el error leyendo paso por paso, como si fuera la computadora. ¿De qué tipo era el error?</p>'),
+
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Un bug es un error. Depurar es encontrarlo y corregirlo.</li><li>Compara lo que esperabas con lo que pasó, y busca la primera diferencia.</li><li>Cambia una sola cosa a la vez y prueba de nuevo.</li></ul></div>`
+  ],
+  resumen: [
+    "Un bug es un error en un programa; depurar es encontrarlo y corregirlo.",
+    "Los errores son de cuatro tipos: orden equivocado, falta un paso, número equivocado y mal escrito.",
+    "Para depurar: lee, compara lo esperado con lo que pasó, busca la primera diferencia y cambia una sola cosa.",
+    "Ejecutar el programa en tu cabeza, línea por línea, te ayuda a ver dónde falla.",
+    "El mensaje de la terminal te dice en qué línea buscar."
   ],
   ejercicios: [
-    {t:"quiz", q:"Tu robot debía girar a la derecha, pero lo hiciste girar dos veces a la izquierda. ¿Qué revisas primero?", o:["Los comandos de giro","El nombre del robot","El color de la cuadrícula"], a:0},
-    {t:"quiz", q:"Tu programa imprime 'Hola' 3 veces, pero debía imprimirlo 5. ¿Qué parte revisas?", o:["El número que indica cuántas veces se repite","El color del texto","La cuadrícula del robot"], a:0},
-    {t:"quiz", q:"Tu programa debía decir 'Hola' una vez, pero la terminal dice 'Hola' dos veces. ¿Qué parte del código revisas?", o:["La línea que se repite","El nombre del archivo","El color del fondo"], a:0},
-    {t:"quiz", q:"Tu robot debía llegar a una casilla y terminó en la de al lado. La terminal muestra tres 'avanzar'. ¿Qué compruebas primero?", o:["Cuántos avanzar hay y dónde están los giros","Si el robot tiene nombre","Si la pantalla tiene brillo suficiente"], a:0},
-    {t:"quiz", q:"Cambiaste una línea y solo probaste esa parte. ¿Qué te conviene hacer la próxima vez?", o:["Probar el programa completo después de cada cambio","No probar nada","Cambiar todas las líneas a la vez"], a:0},
-    {t:"error", q:"Este programa debía imprimir «Hola» 3 veces y después «Adiós». Toca la línea con el error.", lineas:["for i in range(2):",'    print("Hola")','print("Adiós")'], a:0, fix:"for i in range(3):", esperado:"Hola\nHola\nHola\nAdiós", e:"range(2) repite solo 2 veces. Para repetir 3 veces se escribe range(3)."}
+    {t:"quiz", q:"La estrella estaba 3 casillas arriba. El programa del robot dice: avanzar, avanzar. El robot se queda una casilla antes. ¿Qué tipo de error es?", o:["Falta un paso: falta un avanzar","Orden equivocado","Mal escrito"], a:0, e:"El robot solo da 2 pasos y necesitaba 3. Le falta un avanzar."},
+    {t:"quiz", q:"Una receta dice: 1) Hornear el pastel. 2) Mezclar los ingredientes. 3) Servir el pastel. ¿Qué tipo de error tiene?", o:["Orden equivocado","Número equivocado","Mal escrito"], a:0, e:"Primero se mezcla y después se hornea. Los pasos están, pero en mala secuencia."},
+    {t:"orden", q:"Ordena los pasos del detective para depurar un programa.", pasos:["Leer el programa línea por línea","Comparar lo que esperabas con lo que pasó","Buscar la primera diferencia","Cambiar una sola cosa y probar otra vez"]},
+    {t:"quiz", q:"Tu programa falla. Cambiaste 3 cosas a la vez y ahora funciona, pero no sabes cuál era el error. ¿Qué debiste hacer?", o:["Cambiar una sola cosa y probar después de cada cambio","Cambiar todavía más cosas","Borrar todo y empezar de nuevo"], a:0, e:"Con un cambio a la vez sabes exactamente cuál arregló el problema."},
+    {t:"quiz", q:"La terminal dice: «Línea 3: Falta cerrar el paréntesis». ¿Qué haces primero?", o:["Voy a la línea 3 y reviso sus paréntesis","Borro todo el programa","Cambio el número del bucle"], a:0, e:"El mensaje te dice dónde buscar: empieza por la línea que menciona."},
+    {t:"clasificar", q:"¿De qué tipo es cada error?", grupos:["Orden equivocado","Falta un paso","Número equivocado"], items:[{x:"Ponerte los zapatos antes que los calcetines",g:0},{x:"Hacer un sándwich sin abrir la bolsa del pan",g:1},{x:"Aplaudir 2 veces cuando debían ser 5",g:2},{x:"Cerrar la mochila antes de meter el cuaderno",g:0},{x:"Preparar té sin poner la bolsita",g:1},{x:"El robot avanza 4 casillas y debían ser 3",g:2}], e:"Orden: los pasos están mal colocados. Falta un paso: se salta algo. Número: la cantidad no es la correcta."},
+    {t:"emparejar", q:"Une cada palabra con lo que significa.", pares:[["Bug","Un error en un programa"],["Depurar","Encontrar los errores y corregirlos"],["Primera diferencia","Donde lo esperado deja de coincidir con lo que pasó"],["Mensaje de la terminal","Te dice en qué línea buscar"]], e:"Depurar es seguir la pista del bug: comparar, encontrar la primera diferencia y corregir."},
+    {t:"error", q:"Este programa debía imprimir «Hola» 3 veces y después «Adiós». Toca la línea con el error.", lineas:["for i in range(2):",'    print("Hola")','print("Adiós")'], a:0, fix:"for i in range(3):", esperado:"Hola\nHola\nHola\nAdiós", e:"range(2) repite solo 2 veces. Para repetir 3 veces se escribe range(3)."},
+    {t:"error", q:"Hoy sí llueve y el programa debía mostrar «Llevo paraguas», pero muestra otra cosa. Toca la línea con el error.", lineas:["llueve = False","if llueve:",'    print("Llevo paraguas")',"else:",'    print("Salgo sin paraguas")'], a:0, fix:"llueve = True", esperado:"Llevo paraguas", e:"La variable guarda False, aunque hoy sí llueve. Con True entra por el camino del paraguas."}
   ],
   evaluacion: [
-    {q:"Un programa imprime lo correcto, pero en el orden equivocado. ¿Qué tipo de problema es?", o:["Un error de orden","Un bucle","Una condición"], a:0, e:"Lo que se imprime bien pero en otro orden es un error de orden."},
-    {q:"Tu programa falla solo en la línea 7 de 10. ¿Qué haces?", o:["Revisar las líneas hasta la 7 y comparar lo esperado con lo que pasó","Borrar las 10 líneas","Cambiar de programa"], a:0, e:"Así encuentras el paso donde algo no coincide."},
-    {q:"Un programa imprime 'Hola' 4 veces y debían ser 3. ¿Qué parte del programa revisas?", o:["El número de repeticiones","El color de la terminal","La cuadrícula del robot"], a:0, e:"El número de repeticiones controla cuántas veces se imprime."},
-    {q:"Tu hermano dice que depurar es borrar todo y empezar de nuevo. ¿Qué diferencia hay?", o:["Depurar es encontrar el error y corregirlo, sin borrar lo que funciona","Son lo mismo","Depurar es escribir más líneas"], a:0, e:"Depurar busca el error exacto."},
-    {q:"Un bucle debía terminar, pero sigue corriendo para siempre. ¿Qué revisas?", o:["La condición que decide cuándo termina el bucle","El tamaño de la pantalla","El nombre del archivo"], a:0, e:"Si la condición nunca cambia, el bucle no termina."}
+    {q:"Un programa escribe «Hola» después de «Adiós», pero debía ser al revés. ¿Qué tipo de error es?", o:["Orden equivocado","Falta un paso","Número equivocado"], a:0, e:"Los dos mensajes están, pero en mala secuencia: es un error de orden.", pista:"Los pasos no faltan ni sobran. ¿Qué está mal con ellos?", ref:{id:"paso-2", t:"Paso 2 · Qué tipos de errores hay"}},
+    {q:"Un programa escribe «Hola» 4 veces y debían ser 3. ¿Qué parte revisas?", o:["El número dentro de range()","El nombre de la variable","Los paréntesis de print"], a:0, e:"El número de range() controla cuántas veces se repite.", pista:"Piensa en el bucle: ¿qué parte decide cuántas veces se repite?", ref:{id:"paso-4", t:"Paso 4 · Ejecuta el programa en tu cabeza"}},
+    {q:"Tu hermano dice que depurar es borrar todo y empezar de nuevo. ¿Qué es depurar en realidad?", o:["Encontrar el error y corregirlo, sin borrar lo que funciona","Escribir más líneas","Apagar la computadora"], a:0, e:"Depurar busca el error exacto y lo arregla.", pista:"Depurar viene de «quitar bichos». ¿Se quita todo o solo el bicho?", ref:{id:"paso-1", t:"Paso 1 · Un error se llama bug"}},
+    {q:"Encontraste el error y ya lo corregiste. ¿Qué haces después?", o:["Pruebo el programa otra vez","Lo guardo sin probar","Cambio otras tres líneas"], a:0, e:"Hay que probar para comprobar que el error se arregló y que no apareció otro.", pista:"El último paso del detective: cambias una cosa y …", ref:{id:"paso-3", t:"Paso 3 · Cómo depurar: sé detective"}},
+    {q:"La terminal dice: «Línea 4: Falta cerrar las comillas.» ¿Dónde buscas?", o:["En la línea 4","En la línea 1","En ninguna: la terminal se equivocó"], a:0, e:"El mensaje empieza diciendo la línea donde está el problema.", pista:"Mira cómo empieza el mensaje: te dice un número.", ref:{id:"paso-5", t:"Paso 5 · Lo que te dice la terminal"}}
   ]
 }
 ];
@@ -548,7 +608,7 @@ const EJEMPLOS = [
   "<p><b>Regla:</b> si el número es mayor que 10, digo «grande»; si no, digo «pequeño». El número de hoy es 7.</p><ol><li>Miro la condición: ¿7 es mayor que 10? No.</li><li>Como la condición es falsa, me voy por el camino del «si no».</li><li>Digo: «pequeño».</li></ol><p>Si el número fuera 12, la condición sería verdadera y diría «grande».</p>",
   "<p><b>Problema:</b> aplaudir 4 veces y después decir «¡Gracias!» una sola vez.</p><ol><li>¿Qué se repite? Aplaudir.</li><li>¿Cuántas veces? 4.</li><li>¿Qué se hace una sola vez, al final? Decir «¡Gracias!».</li></ol><p><b>Programa:</b> repetir 4 veces: aplaudir. Después, fuera del bucle, decir «¡Gracias!».</p><p>En Python, el aplauso lleva sangría y «¡Gracias!» no.</p>",
   "<p><b>Problema:</b> puedo salir a jugar si hay sol <b>Y</b> terminé la tarea. Hoy hay sol, pero no terminé la tarea. ¿Puedo salir?</p><ol><li>¿Hay sol? Verdadero.</li><li>¿Terminé la tarea? Falso.</li><li>Con <b>Y</b>, las dos partes deben ser verdaderas, y una falla.</li><li>Resultado: <b>falso</b>. No puedo salir todavía.</li></ol><p>Si la regla fuera con <b>O</b>, sí podría salir, porque basta con una parte verdadera.</p>",
-  "<p><b>Problema:</b> el programa debía girar a la derecha, pero gira a la izquierda y el robot se equivoca.</p><ol><li>Leo los comandos uno por uno.</li><li>Comparo: debía decir derecha, pero dice izquierda.</li><li>Corrijo ese comando y pruebo otra vez.</li></ol>"
+  "<p><b>Problema:</b> el programa debía escribir «Hola» 3 veces, pero la terminal solo muestra 2.</p><pre class=\"cm-ejemplo\">for i in range(2):\n    print(\"Hola\")</pre><ol><li><b>Leo</b> el programa: el bucle repite lo que tiene sangría, y range(2) significa 2 veces.</li><li><b>Comparo:</b> esperaba 3 «Hola» y salieron 2.</li><li><b>Primera diferencia:</b> el número de repeticiones.</li><li><b>Cambio una sola cosa:</b> escribo range(3) y pruebo otra vez. Ahora salen 3.</li></ol>"
 ];
 
 /* ---- Videos recomendados por zona. Revisados el 2026-11-27: públicos, en español y marcados por YouTube como aptos para familias ---- */
