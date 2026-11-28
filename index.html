@@ -184,26 +184,79 @@ print("Servir el cereal")</pre>
 },
 {
   titulo: "Secuencias: ¡ayuda al robot!",
-  svg: flujoSVG([{e:'⬆️',t:'Avanzar'},{e:'↪️',t:'Girar'},{e:'⬆️',t:'Avanzar'}]),
+  tarjetas: true,
   secciones: [
-    "<p>Una <b>secuencia</b> es una lista de instrucciones que se ejecutan una después de otra, de arriba hacia abajo.</p>",
-    "<div class='ej'><b>Los comandos del robot:</b> ⬆️ <b>Avanzar</b> (un paso al frente), ↪️ <b>Girar a la derecha</b> y ↩️ <b>Girar a la izquierda</b>. El robot empieza mirando hacia arriba.</div>",
-    "<div class='ej'><b>Tú eres la programadora o el programador.</b> Piensa el camino antes de tocar los botones, como si dieras instrucciones a un amigo que no puede ver.</div>"
+    pasoCard(1, 'cian', 'Una secuencia son órdenes en fila',
+      `<p>Una <b>secuencia</b> es una lista de órdenes que se hacen una después de otra, de arriba hacia abajo. La computadora no se salta ninguna ni cambia el orden.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: el robot en fila', '<p>1. Avanzar<br>2. Avanzar<br>3. Girar a la derecha</p><p>El robot hace la 1, luego la 2 y al final la 3. Si cambias el orden, llega a otro lugar.</p>')}`,
+      figM(3, 'secuencia', 'Un robot sobre una cuadrícula sigue un camino con flechas numeradas 1, 2 y 3 hasta una estrella.', 'Una orden tras otra, en orden.')),
+
+    pasoCard(2, 'oro', 'Los tres comandos del robot',
+      `<p>El robot solo entiende tres órdenes. Con ellas puedes llevarlo a cualquier casilla.</p>
+       <div class="tiles">
+         <div class="t-a"><b>Avanzar</b><span>Da un paso al frente, hacia donde mira.</span></div>
+         <div class="t-b"><b>Girar a la derecha</b><span>Gira hacia su derecha, sin moverse de casilla.</span></div>
+         <div class="t-c"><b>Girar a la izquierda</b><span>Gira hacia su izquierda, sin moverse de casilla.</span></div>
+       </div>
+       <p>Al empezar, el robot casi siempre mira hacia arriba.</p>
+       ${figM(3, 'comandos', 'Tres botones: una flecha hacia arriba para avanzar, una flecha curva a la derecha y una flecha curva a la izquierda.', 'Avanzar, girar a la derecha y girar a la izquierda.')}`, '', true),
+
+    pasoCard(3, 'cobre', 'Girar no es avanzar',
+      `<p>Girar solo cambia <b>hacia dónde mira</b> el robot. Se queda en la misma casilla. Para cambiar de casilla tiene que <b>avanzar</b>.</p>
+       <p>Cada giro a la derecha es un cuarto de vuelta. Si el robot mira hacia arriba:</p>
+       <div class="tiles">
+         <div class="t-a"><b>1 giro</b><span>mira a la derecha</span></div>
+         <div class="t-b"><b>2 giros</b><span>mira hacia abajo</span></div>
+         <div class="t-c"><b>3 giros</b><span>mira a la izquierda</span></div>
+         <div class="t-d"><b>4 giros</b><span>otra vez hacia arriba</span></div>
+       </div>
+       ${cajaCard('truco', 'Truco', '<p>Gira tu cuerpo igual que el robot, o apunta con el dedo. Así ves hacia dónde va a avanzar antes de tocar el botón.</p>')}
+       ${figM(3, 'giros', 'Un robot visto desde arriba con cuatro flechas en círculo: arriba, derecha, abajo e izquierda.', 'Cuatro giros a la derecha te devuelven al inicio.')}`, '', true),
+
+    pasoCard(4, 'lavanda', 'Cómo planear el camino',
+      `<p>Antes de tocar los botones, piensa el camino. Cuenta las casillas que hay hasta la estrella y escribe las órdenes en tu mente.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: tres arriba y dos a la izquierda', '<p>El robot está abajo a la derecha, mirando hacia arriba. La estrella está 3 casillas arriba y 2 a la izquierda.</p><p>1. Avanzar, avanzar, avanzar (sube 3).<br>2. Girar a la izquierda (ahora mira a la izquierda).<br>3. Avanzar, avanzar (llega a la estrella).</p>')}
+       <p><b>Cuenta las casillas que vas a recorrer</b>, no la casilla donde ya está el robot. Si hay un muro oscuro, rodéalo: el robot no puede pasar por encima.</p>
+       ${figM(3, 'planear', 'Una cuadrícula con un robot, una estrella y un muro; una línea punteada muestra el camino que rodea el muro.', 'Planea el camino y rodea los muros.')}`, '', true),
+
+    pasoCard(5, 'cian', 'De secuencia a código',
+      `<p>En Python, cada orden del robot se escribe como una línea. Se escribe el nombre y unos paréntesis: <b>avanzar()</b>, <b>girar_derecha()</b> y <b>girar_izquierda()</b>.</p>
+       <p>Esta secuencia sube dos casillas, gira y da un paso a la derecha:</p>
+       <pre class="cm-ejemplo">avanzar()
+avanzar()
+girar_derecha()
+avanzar()</pre>
+       <p>Una línea es una orden, y se ejecutan de arriba hacia abajo, en orden.</p>
+       ${figM(3, 'codigo', 'Un robot sobre una cuadrícula a la izquierda y cuatro líneas de código a la derecha con una flecha entre ambos.', 'Cada línea de código es una orden para el robot.')}`, '', true),
+
+    cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Dibuja una cuadrícula de 5 por 5 en una hoja y pon una moneda como robot. Pide a alguien que te diga órdenes: «avanza», «gira a la derecha». Mueve la moneda solo con lo que oyes. Después cambien de lugar: ¡tú das las órdenes!</p>'),
+
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Una secuencia son órdenes que se hacen una tras otra, en orden.</li><li>Girar cambia hacia dónde mira el robot. Avanzar lo mueve de casilla.</li><li>Planea el camino antes de tocar los botones.</li></ul></div>`
+  ],
+  resumen: [
+    "Una secuencia es una lista de órdenes que se ejecutan una tras otra, en orden.",
+    "El robot entiende tres órdenes: avanzar, girar a la derecha y girar a la izquierda.",
+    "Girar solo cambia hacia dónde mira el robot; para moverse hay que avanzar.",
+    "Antes de programar, cuenta las casillas y planea el camino, rodeando los muros.",
+    "En Python, cada orden se escribe en una línea: avanzar(), girar_derecha(), girar_izquierda()."
   ],
   ejercicios: [
     {t:"robot", q:"Nivel 1: lleva al robot a la estrella.", inicio:{r:4,c:0,d:0}, meta:{r:0,c:4}, muros:[], pista:"Sube 4 veces, gira a la derecha y avanza 4 veces."},
-    {t:"robot", q:"Nivel 2: ahora hay obstáculos (muros oscuros).", inicio:{r:4,c:0,d:0}, meta:{r:1,c:3}, muros:[[3,1],[2,2]], pista:"Sube 3 veces, gira a la derecha y avanza 3 veces."},
-    {t:"quiz", q:"El robot mira hacia arriba. ¿Qué pasa con: Girar a la derecha, Girar a la derecha, Avanzar?", o:["Avanza hacia arriba","Avanza hacia abajo","Se queda en el mismo lugar"], a:1},
-    {t:"robot", q:"Nivel 3: ahora la estrella está abajo a la derecha.", inicio:{r:4,c:0,d:0}, meta:{r:4,c:4}, muros:[], pista:"Gira a la derecha y avanza 4 veces."},
-    {t:"quiz", q:"Un robot mira hacia arriba. Quieres que llegue una casilla arriba y una a la derecha. ¿Cuál programa lo logra?", o:["Avanzar, Girar a la derecha, Avanzar","Girar a la derecha, Avanzar, Avanzar","Avanzar, Avanzar"], a:0},
-    {t:"error", robot:true, q:"Este programa debía llevar al robot a la estrella, pero tiene un error. Toca el comando equivocado.", inicio:{r:4,c:0,d:0}, meta:{r:2,c:2}, muros:[], prog:["avanzar","avanzar","izquierda","avanzar","avanzar"], a:2, fix:"derecha", e:"Había que girar a la derecha. Con girar a la izquierda, el robot se sale de la cuadrícula."}
+    {t:"quiz", q:"El robot mira hacia arriba. Tocas solo «Girar a la derecha». ¿Qué pasa?", o:["Se queda en la misma casilla, pero ahora mira a la derecha","Avanza una casilla hacia la derecha","Se da la vuelta y mira hacia abajo"], a:0, e:"Girar no mueve al robot: solo cambia hacia dónde mira."},
+    {t:"robot", q:"Nivel 2: rodea los muros oscuros para llegar a la estrella.", inicio:{r:4,c:0,d:0}, meta:{r:1,c:2}, muros:[[3,0],[2,1]], pista:"Arriba del robot hay un muro. Gira a la derecha y avanza 2 veces; luego gira a la izquierda y sube 3 veces."},
+    {t:"quiz", q:"El robot mira hacia arriba. ¿Qué pasa con: Girar a la derecha, Girar a la derecha, Avanzar?", o:["Avanza hacia arriba","Avanza hacia abajo","Se queda en el mismo lugar"], a:1, e:"Dos giros a la derecha lo ponen mirando hacia abajo. Entonces avanza hacia abajo."},
+    {t:"robot", q:"Nivel 3: ahora el robot empieza mirando a la derecha. ¡Cuidado con los muros!", inicio:{r:0,c:0,d:1}, meta:{r:3,c:3}, muros:[[0,3],[1,3],[2,3]], pista:"Avanza una casilla, gira a la derecha para mirar hacia abajo y baja hasta la fila de la estrella. Luego gira para mirar a la derecha y avanza."},
+    {t:"clasificar", q:"Mira cada programa. ¿El robot cambia de casilla o se queda en la misma?", grupos:["Cambia de casilla","Se queda en su casilla"], items:[{x:"Avanzar",g:0},{x:"Girar a la derecha",g:1},{x:"Girar a la izquierda, Girar a la izquierda",g:1},{x:"Girar a la derecha, Avanzar",g:0},{x:"Avanzar, Girar a la derecha",g:0},{x:"Girar a la derecha, Girar a la izquierda, Girar a la derecha",g:1}], e:"Si el programa tiene al menos un Avanzar, el robot cambia de casilla. Si solo tiene giros, se queda donde está."},
+    {t:"emparejar", q:"Une cada nombre con lo que hace.", pares:[["Secuencia","Órdenes que se hacen una después de otra, en orden"],["Avanzar","Da un paso al frente, hacia donde mira"],["Girar a la derecha","Cambia hacia donde mira, a su derecha, sin moverse"],["Girar a la izquierda","Cambia hacia donde mira, a su izquierda, sin moverse"]], e:"Girar cambia hacia dónde mira. Avanzar es lo que mueve al robot."},
+    {t:"error", robot:true, q:"Este programa debía llevar al robot a la estrella, pero tiene un error. Toca el comando equivocado.", inicio:{r:4,c:0,d:0}, meta:{r:2,c:2}, muros:[], prog:["avanzar","avanzar","izquierda","avanzar","avanzar"], a:2, fix:"derecha", e:"Había que girar a la derecha. Con girar a la izquierda, el robot se sale de la cuadrícula."},
+    {t:"vfrazon", q:"¿Verdadero o falso? «Girar a la derecha» mueve al robot una casilla hacia la derecha.", v:false, razones:["Girar solo cambia hacia dónde mira; para moverse hay que avanzar","El robot siempre avanza cuando gira","Girar y avanzar son la misma orden"], a:0, e:"Girar no cambia al robot de casilla. Solo después de girar, Avanzar lo mueve en esa dirección."}
   ],
   evaluacion: [
-    {q:"En una secuencia, si una instrucción da error, ¿qué pasa con las siguientes?", o:["Siguen ejecutándose","No se ejecutan, porque el camino se corta","Se ejecutan al azar"], a:1, e:"Como van una después de otra, un error corta la secuencia."},
-    {q:"Programa A: Avanzar, Avanzar, Girar a la derecha. Programa B: Avanzar, Girar a la derecha, Avanzar. ¿Terminan en la misma casilla?", o:["Sí, porque tienen las mismas instrucciones","No, porque el orden cambia el camino"], a:1, e:"Tienen las mismas instrucciones, pero en distinto orden."},
-    {q:"Quieres que el robot avance 3 casillas, gire a la derecha y avance 2. ¿Cuántos Avanzar escribes en total?", o:["3","4","5"], a:2, e:"3 + 2 = 5 avanzar."},
-    {q:"El robot mira hacia la derecha. ¿Qué comando lo hace mirar hacia arriba?", o:["Girar a la derecha","Girar a la izquierda","Avanzar"], a:1, e:"Girar a la izquierda lo pone mirando hacia arriba."},
-    {q:"El robot mira hacia abajo. ¿Cuántos Girar a la derecha lo hacen mirar hacia arriba?", o:["1","2","3"], a:1, e:"Dos giros a la derecha: abajo, izquierda y arriba."}
+    {q:"En una secuencia, si una orden da error, ¿qué pasa con las siguientes?", o:["Siguen ejecutándose","No se ejecutan, porque el camino se corta","Se ejecutan al azar"], a:1, e:"Como van una después de otra, un error corta la secuencia.", pista:"Piensa en una fila: si una orden se detiene, las que vienen detrás no pueden seguir.", ref:{id:"paso-1", t:"Paso 1 · Una secuencia son órdenes en fila"}},
+    {q:"Programa A: Avanzar, Avanzar, Girar a la derecha. Programa B: Avanzar, Girar a la derecha, Avanzar. ¿Terminan en la misma casilla?", o:["Sí, porque tienen las mismas órdenes","No, porque el orden cambia el camino"], a:1, e:"Tienen las mismas órdenes, pero en distinto orden. A termina 2 casillas arriba; B, una arriba y una a la derecha.", pista:"Sigue cada programa con el dedo en una hoja. ¿Dónde está el robot al terminar?", ref:{id:"paso-1", t:"Paso 1 · Una secuencia son órdenes en fila"}},
+    {q:"Quieres que el robot avance 3 casillas, gire a la derecha y avance 2. ¿Cuántos Avanzar escribes en total?", o:["3","4","5"], a:2, e:"3 + 2 = 5 avanzar, más un giro.", pista:"Cuenta cuántos pasos da el robot antes de girar y cuántos después.", ref:{id:"paso-4", t:"Paso 4 · Cómo planear el camino"}},
+    {q:"El robot mira hacia la derecha. ¿Qué comando lo hace mirar hacia arriba?", o:["Girar a la derecha","Girar a la izquierda","Avanzar"], a:1, e:"Girar a la izquierda lo pone mirando hacia arriba.", pista:"Imagina que eres el robot: ¿hacia qué lado giras tu cuerpo para quedar mirando hacia arriba?", ref:{id:"paso-3", t:"Paso 3 · Girar no es avanzar"}},
+    {q:"El robot mira hacia abajo. ¿Cuántos Girar a la derecha lo hacen mirar hacia arriba?", o:["1","2","3"], a:1, e:"Dos giros a la derecha: de abajo a la izquierda y de ahí hacia arriba.", pista:"Gira en círculo hacia la derecha: abajo, izquierda, arriba. Cuenta los giros.", ref:{id:"paso-3", t:"Paso 3 · Girar no es avanzar"}}
   ]
 },
 {
