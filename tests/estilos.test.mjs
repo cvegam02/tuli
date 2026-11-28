@@ -51,3 +51,14 @@ test('se respeta reducir movimiento y el foco se ve', () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /:focus-visible/);
 });
+
+test('no quedan estilos de pantallas viejas', () => {
+  for (const viejo of ['.xpbar', '.tuli-panel', '.mision-grande', '.pieza', '.hero', '.aurora', '.nodo', '.misiones-tit']) {
+    assert.ok(!css.includes(viejo + '{') && !css.includes(viejo + ' ') && !css.includes(viejo + ','), 'Queda ' + viejo);
+  }
+});
+
+test('la animación del sello se apaga con movimiento reducido', () => {
+  assert.match(css, /@keyframes cae-sello/);
+  assert.match(css, /prefers-reduced-motion: reduce[\s\S]*\.sello-premio\{animation:none/);
+});

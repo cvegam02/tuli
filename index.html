@@ -326,7 +326,7 @@ function htmlVideoTuli(id){
   return `<video class="video-tuli" id="${id}" src="${VIDEO_TULI}" poster="img/tuli-6.webp" controls playsinline preload="metadata" width="768" height="1152" aria-label="Tuli completo con sus siete mejoras"></video>`;
 }
 function tuliHTML(texto, estado = 'idle'){
-  return '<div class="tuli"><div class="tcara">' + tuliHabla() + '</div><div class="tglobo">' + escapar(texto) + '</div></div>';
+  return '<div class="tuli"><div class="tcara">' + tuliHabla() + '</div><p class="tglobo">' + escapar(texto) + '</p></div>';
 }
 
 /* =========================================================
@@ -775,7 +775,7 @@ function predElegir(i,j,k){
 function htmlVF(i,j,ex){
   const st = nvSt(i,j, () => ({ok: false}));
   const cuerpo = st.ok
-    ? `<p class="good-text">✔ Sí, es ${ex.v ? 'verdadero' : 'falso'}. ¿Por qué?</p>
+    ? `<p class="good-text">${icono('check')} Sí, es ${ex.v ? 'verdadero' : 'falso'}. ¿Por qué?</p>
        <div class="opts">${ex.razones.map((t,k) => `<button${elegidaMal[K(i,j)] === k ? ' class="mal"' : ''} onclick="vfRazon(${i},${j},${k})">${escapar(t)}</button>`).join('')}</div>`
     : `<div class="opts vf">${[true, false].map(v => `<button onclick="vfElegir(${i},${j},${v})">${v ? 'Verdadero' : 'Falso'}</button>`).join('')}</div>`;
   return cuerpo + fbDiv(i,j);
@@ -1526,7 +1526,7 @@ async function probarCodigo(){
   if (!codigo) return;
   if (fb) fb.innerHTML = 'Probando…';
   const r = await pedirAlServidor(codigo, {probar: true});
-  if (fb) fb.innerHTML = r.ok ? '<span class="good-text">✔ Conexión correcta. Tuli ya puede dar pistas.</span>' : '<span class="bad-text">' + escapar(r.error) + '</span>';
+  if (fb) fb.innerHTML = r.ok ? '<span class="good-text">' + icono('check') + ' Conexión correcta. Tuli ya puede dar pistas.</span>' : '<span class="bad-text">' + escapar(r.error) + '</span>';
 }
 
 /* ---- Pregúntale a Tuli: una charla con Tuli (Claude con su personalidad, desde el servidor de Vercel).
@@ -1549,7 +1549,7 @@ function montarCharla(){
   const panel = document.createElement('section');
   panel.id = 'charla'; panel.className = 'charla'; panel.hidden = true;
   panel.setAttribute('aria-label', 'Pregúntale a Tuli');
-  panel.innerHTML = `<header class="charla-top"><span class="tcara">${tuliCara()}</span><b>Pregúntale a Tuli</b><button type="button" class="charla-x" onclick="cerrarCharla()" aria-label="Cerrar">✕</button></header>
+  panel.innerHTML = `<header class="charla-top"><span class="tcara">${tuliCara()}</span><b>Pregúntale a Tuli</b><button type="button" class="charla-x" onclick="cerrarCharla()" aria-label="Cerrar">${icono('cruz')}</button></header>
     <div class="charla-msgs" id="charlaMsgs" aria-live="polite"></div>
     <div class="charla-atajos">${ATAJOS_CHARLA.map((t, k) => `<button type="button" onclick="enviarCharla(ATAJOS_CHARLA[${k}])">${escapar(t)}</button>`).join('')}</div>
     <form class="charla-form" onsubmit="event.preventDefault(); enviarCharla($('charlaIn').value)">
@@ -1575,7 +1575,7 @@ function pintarCharla(){
   caja.innerHTML = charla.map(m => m.rol === 'tuli'
     ? `<div class="msg tuli"><span class="tcara">${tuliCara()}</span><p>${escapar(m.texto)}</p></div>`
     : `<div class="msg ella"><p>${escapar(m.texto)}</p></div>`).join('') +
-    (charlaOcupada ? '<div class="msg tuli pensando"><p>Tuli está pensando… ⚙️</p></div>' : '');
+    (charlaOcupada ? '<div class="msg tuli pensando"><p>Tuli está pensando…</p></div>' : '');
   caja.scrollTop = caja.scrollHeight;
 }
 // Lo que Tuli necesita saber de lo que ella tiene en pantalla
@@ -1587,7 +1587,7 @@ function queVe(){
   const r = app.getBoundingClientRect();
   const el = document.elementFromPoint(r.left + r.width / 2, Math.min(window.innerHeight / 2, r.bottom - 1));
   if (!el || !app.contains(el)) return '';
-  const tarjeta = el.closest('.hoja, .card');
+  const tarjeta = el.closest('.hoja');
   const bloque = tarjeta && tarjeta.innerText.length <= 600 ? tarjeta : el.closest('p, li, pre, h2, h3, .card');
   return recorte(bloque && bloque.innerText, 400);
 }
@@ -1635,11 +1635,14 @@ async function enviarCharla(texto){
 function htmlEval(i){
   const U = UNIDADES[i], ev = S.ev['u'+i] || {};
   if (ev.pasada){
-    return `<div class="card recompensa"><div class="num">Mejora instalada</div>
-      ${tuliSVG('feliz', eqActual())}
-      <h2>${MEJORAS[i].n}</h2>
-      <div class="pieza-nueva pieza-pop">${MEJORAS[i].d}</div>
-      <p>Sacaste ${ev.score} de ${ev.total} en el reto final.</p>
+    const M = MEJORAS[i], ultima = i === UNIDADES.length - 1;
+    const imagen = ultima ? htmlVideoTuli('videoPremio') : `<div class="premio-tuli">${tuliSVG('feliz', eqActual(), 'grande')}</div>`;
+    return `<div class="hoja premio">
+      ${imagen}
+      <span class="sello-premio">mejora instalada</span>
+      <h2>${escapar(M.logro)}</h2>
+      <p>${escapar(M.d)} ${escapar(M.concepto)}</p>
+      <p class="relato">Sacaste ${ev.score} de ${ev.total} en el reto final.</p>
       <button class="btn big" onclick="ir('mapa')">Volver al taller</button></div>`;
   }
   if (!exDone(i)) return `<div class="hoja bloqueado"><p>${icono('candado')} Completa todos los ejercicios para desbloquear el reto final.</p></div>`;
@@ -1647,16 +1650,16 @@ function htmlEval(i){
   if (es.res){
     const items = U.evaluacion.map((p,k) => {
       const ok = es.sel[k] === p.a;
-      return `<div class="card sub"><p><b>${k+1}. ${p.q}</b></p><p>${ok ? '<span class="good-text">✔ Correcta</span>' : '<span class="bad-text">✘ Incorrecta</span>'}. ${p.e || ''}</p></div>`;
+      return `<div class="hoja"><p><b>${k+1}. ${p.q}</b></p><p>${ok ? '<span class="good-text">' + icono('check') + ' Correcta</span>' : '<span class="bad-text">No era esa</span>'}. ${p.e || ''}</p></div>`;
     }).join('');
-    return `<h3 style="margin-top:20px">Resultado: ${es.res.score} de ${es.res.total}</h3>${items}
+    return `<h3 class="titulo-plano">Resultado: ${es.res.score} de ${es.res.total}</h3>${items}
       <p>Repasa la zona y vuelve a intentarlo.</p>
       <button class="btn" onclick="evReintentar(${i})">Intentar de nuevo</button>`;
   }
-  const qs = U.evaluacion.map((p,k) => `<div class="card sub"><p><b>${k+1}. ${p.q}</b></p>
+  const qs = U.evaluacion.map((p,k) => `<div class="hoja"><p><b>${k+1}. ${p.q}</b></p>
     <div class="opts">${p.o.map((t,j) => `<button class="${es.sel[k]===j?'sel':''}" onclick="evSel(${i},${k},${j})">${escapar(t)}</button>`).join('')}</div></div>`).join('');
   const listo = U.evaluacion.every((_,k) => es.sel[k] !== undefined);
-  return `<h3 style="margin-top:20px">Reto final de la zona</h3>${qs}
+  return `<h3 class="titulo-plano">Reto final de la zona</h3>${qs}
     <button class="btn big" ${listo?'':'disabled'} onclick="evEntregar(${i})">Entregar</button>`;
 }
 const evState = {};
@@ -1673,6 +1676,13 @@ function evEntregar(i){
   }
   if (pasa) registrarDia();
   guardar(); render();
+  if (pasa && i === UNIDADES.length - 1 && !(prev && prev.pasada)) reproducirVideo('videoPremio');
+}
+function reproducirVideo(id){
+  const v = $(id);
+  const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!v || quieto || typeof v.play !== 'function') return;
+  try { const r = v.play(); if (r && r.catch) r.catch(() => {}); } catch(e){}
 }
 function evReintentar(i){ evState[i] = {sel:[], res:null}; render(); }
 
@@ -1681,7 +1691,7 @@ function htmlConexionTuli(){
   const codigo = leerCodigo();
   const estado = codigo ? '<b class="good-text">Código guardado</b>' : '<b>Sin conectar</b>';
   const aviso = enInternet() ? '' : '<p class="nota-com">Abriste el taller como archivo en esta computadora. Las pistas solo funcionan en la dirección de Vercel.</p>';
-  return `<div class="card"><h2>Pistas de Tuli con Claude</h2>
+  return `<div class="hoja"><h2>Pistas de Tuli con Claude</h2>
     <p>Cuando un reto de código no sale, aparece el botón «Pídele una pista a Tuli». Tuli le manda a Claude la misión, el código y lo que pasó, y le responde con una pista sin darle la solución.</p>
     <p>La clave de Anthropic vive en Vercel, no en este aparato. Aquí solo se escribe el código familiar: el mismo que pusiste en Vercel como CODIGO_FAMILIA.</p>
     ${aviso}<p class="nota-com">Al pedir una pista se envía el código del reto a Anthropic, sin el nombre de la aprendiz.</p>
@@ -1691,7 +1701,7 @@ function htmlConexionTuli(){
     <div class="fb" id="codigoFb"></div></div>`;
 }
 function htmlNombrePadres(){
-  return `<div class="card"><h2>Nombre de la aprendiz</h2>
+  return `<div class="hoja"><h2>Nombre de la aprendiz</h2>
     <div class="fila-clave"><input id="nombrePadresIn" class="campo" maxlength="30" autocomplete="off" value="${escapar(S.nombre)}" aria-label="Nombre de la aprendiz">
       <button class="btn" onclick="guardarNombre($('nombrePadresIn').value)">Guardar</button></div></div>`;
 }
@@ -1758,10 +1768,10 @@ function cargarProgreso(texto){
   guardar();
   render();
   const fb = $('progresoFb');
-  if (fb) fb.innerHTML = '<span class="good-text">✔ Listo. El progreso se sumó al de este aparato.</span>';
+  if (fb) fb.innerHTML = '<span class="good-text">' + icono('check') + ' Listo. El progreso se sumó al de este aparato.</span>';
 }
 function htmlProgresoPadres(){
-  return `<div class="card"><h2>Pasar el progreso a otro aparato</h2>
+  return `<div class="hoja"><h2>Pasar el progreso a otro aparato</h2>
     <p>Cada navegador guarda su propio progreso. Para llevarlo a otro aparato (o de este archivo a la página de Vercel), copia este texto y pégalo allá, en este mismo panel.</p>
     <textarea class="campo area-progreso" readonly onclick="this.select()" aria-label="Progreso para copiar">${escapar(codigoProgreso())}</textarea>
     <p>¿Traes el progreso de otro aparato? Pégalo aquí. Se suma a lo que ya hay: no se borra nada.</p>
@@ -1770,12 +1780,12 @@ function htmlProgresoPadres(){
     <div class="fb" id="progresoFb"></div></div>`;
 }
 function htmlPadres(){
-  let h = `<div class="volver"><button class="btn sec" onclick="ir('mapa')">← Volver al taller</button></div>
-    <div class="card"><h2>Panel para padres</h2><p>Avance de la escuelita.</p>
+  let h = `<div class="volver"><button class="btn sec" onclick="ir('mapa')">${icono('volver')}Taller</button></div>
+    <div class="hoja"><h2>Panel para padres</h2><p>Avance de la escuelita.</p>
     <table class="tabla"><tr><th>Zona</th><th>Ejercicios</th><th>Reto final</th><th>Mejora</th></tr>`;
   UNIDADES.forEach((U,i) => {
     const ev = S.ev['u'+i];
-    const pieza = unitDone(i) ? '✔ ' + MEJORAS[i].n : (unlocked(i) ? 'En curso' : 'Bloqueada');
+    const pieza = unitDone(i) ? MEJORAS[i].n : (unlocked(i) ? 'En curso' : 'Bloqueada');
     h += `<tr><td>${i+1}. ${U.titulo}</td><td>${hechos(i)}/${U.ejercicios.length}</td><td>${ev ? ev.score+'/'+ev.total : '—'}</td><td>${pieza}</td></tr>`;
   });
   h += `</table><p>Si un reto final sale bajo, conviene revisar juntas esa zona.</p></div>`;

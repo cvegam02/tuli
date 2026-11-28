@@ -63,3 +63,38 @@ test('la página de la misión no usa emojis como íconos', () => {
   assert.doesNotMatch(app(p), EMOJIS_ICONO);
   assert.doesNotMatch(app(p), /class="insignia"/);
 });
+
+test('al pasar la zona se ve la mejora instalada con su concepto', () => {
+  const p = conProgreso({ ev: { u0: { score: 5, total: 5, pasada: true } } });
+  p.evaluar(`ir('unidad', 0)`);
+  assert.match(app(p), /class="sello-premio">mejora instalada</);
+  assert.match(app(p), /¡Tuli encendió su chip cerebro!/);
+  assert.match(app(p), /Programar es darle instrucciones a una máquina\./);
+  assert.match(app(p), /Sacaste 5 de 5 en el reto final\./);
+});
+
+test('al pasar la zona 7 se ve el video de Tuli completo', () => {
+  const ev = {};
+  for (let i = 0; i < 7; i++) ev['u' + i] = { score: 5, total: 5, pasada: true };
+  const p = conProgreso({ ev });
+  p.evaluar(`ir('unidad', 6)`);
+  assert.match(app(p), /<video class="video-tuli" id="videoPremio"/);
+  assert.doesNotThrow(() => p.evaluar(`reproducirVideo('videoPremio')`));
+});
+
+test('el resultado del reto final no dice «incorrecta» a secas', () => {
+  const p = conProgreso({});
+  p.evaluar(`evState[0] = {sel: UNIDADES[0].evaluacion.map(q => (q.a + 1) % q.o.length), res: {score: 0, total: UNIDADES[0].evaluacion.length}}`);
+  p.evaluar(`(() => { const n = UNIDADES[0].ejercicios.length; for (let j = 0; j < n; j++) S.ej['u0e' + j] = true; })()`);
+  p.evaluar(`ir('unidad', 0)`);
+  assert.doesNotMatch(app(p), /Incorrecta/);
+  assert.match(app(p), /No era esa/);
+});
+
+test('el panel de papás muestra la columna de mejoras', () => {
+  const p = conProgreso({ ev: { u0: { score: 5, total: 5, pasada: true } } });
+  p.evaluar(`ir('padres')`);
+  assert.match(app(p), /<th>Mejora<\/th>/);
+  assert.match(app(p), /Chip cerebro/);
+  assert.doesNotMatch(app(p), EMOJIS_ICONO);
+});
