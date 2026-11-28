@@ -98,3 +98,38 @@ test('el panel de papás muestra la columna de mejoras', () => {
   assert.match(app(p), /Chip cerebro/);
   assert.doesNotMatch(app(p), EMOJIS_ICONO);
 });
+
+test('al completar el reto de código aparece la felicitación y Continuar cierra el editor', () => {
+  const p = conProgreso({ ej: Object.fromEntries(Array.from({ length: 20 }, (_, j) => ['u0e' + j, true])) });
+  p.evaluar(`ir('unidad', 0); abrirCodigo(0)`);
+  assert.equal(p.evaluar(`document.getElementById('cmcont0').innerHTML`), '', 'Antes de terminar no hay botón');
+  p.evaluar('codOk(0)');
+  assert.match(p.evaluar(`document.getElementById('cmcont0').innerHTML`), /Continuar/);
+  assert.match(p.evaluar(`document.getElementById('cm-logro').innerHTML`), /Felicidades/);
+  p.evaluar('codContinuar(0)');
+  assert.equal(p.evaluar('codAbierto'), null, 'El editor se cierra');
+});
+
+const todosHechos = { ej: Object.fromEntries(Array.from({ length: 20 }, (_, j) => ['u0e' + j, true])) };
+
+test('con una pregunta mal no hay mejora: se muestran la pista y dónde repasar', () => {
+  const p = conProgreso(todosHechos);
+  p.evaluar(`ir('unidad', 0); evState[0] = {sel: UNIDADES[0].evaluacion.map((q, k) => k === 2 ? (q.a + 1) % q.o.length : q.a), res: null}; evEntregar(0)`);
+  assert.equal(copia(p.evaluar('S.ev.u0')).pasada, false, 'Con 4 de 5 no se pasa');
+  const html = app(p);
+  assert.match(html, /Resultado: 4 de 5/);
+  assert.match(html, /Revisa esta pregunta/);
+  assert.match(html, /href="#paso-4"/, 'Dice dónde repasar');
+  assert.match(html, /Lo que aprendiste en la misión 1/);
+  assert.doesNotMatch(html, /Recibir mi mejora/);
+});
+
+test('con todas bien se ve el resumen y Recibir mi mejora lleva a la mejora instalada', () => {
+  const p = conProgreso(todosHechos);
+  p.evaluar(`ir('unidad', 0); evState[0] = {sel: UNIDADES[0].evaluacion.map(q => q.a), res: null}; evEntregar(0)`);
+  assert.equal(copia(p.evaluar('S.ev.u0')).pasada, true);
+  assert.match(app(p), /Recibir mi mejora/);
+  assert.doesNotMatch(app(p), /mejora instalada/);
+  p.evaluar('evContinuar(0)');
+  assert.match(app(p), /mejora instalada/);
+});

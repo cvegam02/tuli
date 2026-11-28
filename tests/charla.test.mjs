@@ -93,11 +93,11 @@ test('Tuli sabe qué hay en su pantalla: inicio, zona o editor', async () => {
   assert.match(sys, /range\(5\) repite 5 veces/);
   assert.match(sys, /sigue bloqueado/);
 
-  await charlar({ mensajes: [ELLA('ayuda')], pantalla: { tipo: 'editor', zona: 6, reto: 6, codigo: 'print("Hola, Tuli")\nprint("Adiós, Tuli")', terminal: '$ python3 reto.py Hola, Tuli Adiós, Tuli' } });
+  await charlar({ mensajes: [ELLA('ayuda')], pantalla: { tipo: 'editor', zona: 6, reto: 6, codigo: 'print("Hola, Tuli")\nprint("Adiós, Tuli")', terminal: 'Hola, Tuli Adiós, Tuli' } });
   sys = llamadas[2].cuerpo.system;
   assert.ok(sys.includes(RETOS[6].pista));
   assert.match(sys, /2 \| print\("Adiós, Tuli"\)/);
-  assert.match(sys, /La terminal muestra: «\$ python3 reto\.py/);
+  assert.match(sys, /La terminal muestra: «Hola, Tuli/);
 });
 
 test('sin pantalla, Tuli sabe que no sabe y pregunta', async () => {
@@ -209,7 +209,7 @@ test('manda qué hay en pantalla: inicio, zona, editor y panel', async () => {
   assert.equal(pant.falta, p.evaluar('UNIDADES[3].ejercicios[1].q').replace(/\s+/g, ' ').trim().slice(0, 300));
 
   p.evaluar('abrirCodigo(3)');
-  p.evaluar('document.getElementById("term3").textContent = "$ python3 reto.py\\nLlevo paraguas"');
+  p.evaluar('document.getElementById("term3").textContent = "Llevo paraguas"');
   await p.evaluar('enviarCharla("ayuda")');
   pant = copia(pedidos[2].cuerpo.pantalla);
   assert.deepEqual([pant.tipo, pant.reto], ['editor', 3]);

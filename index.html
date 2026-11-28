@@ -6,8 +6,8 @@
 <title>Taller de Tuli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;600&family=Shantell+Sans:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilos.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilos.css?v=11">
 </head>
 <body>
 <header class="top">
@@ -44,57 +44,76 @@ function figM1(n, alt, pie){
   return '<figure class="fig"><img src="img/mision%201/m1-' + n + '.webp" alt="' + escapar(alt) + '" loading="lazy" onerror="this.closest(\'figure\').remove()"><figcaption>' + escapar(pie) + '</figcaption></figure>';
 }
 
+/* Tarjeta de un paso de la lección (misión 1) y cajas de apoyo */
+function pasoM1(n, color, titulo, texto, fig, ancho){
+  return '<article id="paso-' + n + '" class="paso-card c-' + color + (ancho ? ' ancho' : '') + '"><header><span class="paso-num">' + n + '</span><h3>' + titulo + '</h3></header><div class="paso-cuerpo"><div class="paso-texto">' + texto + '</div>' + (fig || '') + '</div></article>';
+}
+const cajaM1 = (tipo, titulo, html) => '<div class="caja ' + tipo + '"><span class="caja-t">' + titulo + '</span>' + html + '</div>';
+
 const UNIDADES = [
 {
   titulo: "Antes de programar: ¿qué es programar?",
+  tarjetas: true,
   secciones: [
-    `<h3 class="paso"><span>1</span>Programar es dar instrucciones</h3>
-     <p>Programar es escribir <b>instrucciones</b> para que una computadora haga una tarea. Es como escribir una receta de cocina, pero para una máquina.</p>
-     ${figM1('programar', 'Tuli mira una tarjeta con tres pasos numerados y una computadora que los sigue.', 'Tú escribes los pasos. La computadora los sigue.')}`,
+    pasoM1(1, 'cian', 'Programar es dar instrucciones',
+      `<p>Programar es escribir <b>instrucciones</b> para que una computadora haga una tarea. Es como una receta de cocina, pero para una máquina.</p>
+       ${cajaM1('truco', 'Tú y la computadora', '<p>Tú escribes los pasos. La computadora los sigue, uno por uno.</p>')}`,
+      figM1('programar', 'Tuli mira una tarjeta con tres pasos numerados y una computadora que los sigue.', 'Tú escribes los pasos. La computadora los sigue.')),
 
-    `<h3 class="paso"><span>2</span>La computadora hace EXACTAMENTE lo que dices</h3>
-     <p>Una persona entiende lo que quisiste decir aunque falte algo. Una computadora <b>no adivina</b>: solo hace lo que está escrito, y lo hace muy rápido.</p>
-     <div class='ej'><b>Ejemplo del robot cocinero.</b> Le dices: «pon mermelada en el pan».<br>Pero no le dijiste que primero hay que <b>abrir el frasco</b> ni que el pan está dentro de la <b>bolsa</b>. ¿Qué hace el robot? Intenta untar la mermelada sobre la bolsa cerrada. 🙈<br>El robot no se equivocó: <b>tú</b> olvidaste dos pasos.</div>
-     ${figM1('literal', 'Un robot cocinero unta mermelada sobre una bolsa de pan cerrada, con el frasco todavía tapado.', 'El robot obedeció al pie de la letra.')}`,
+    pasoM1(2, 'oro', 'La computadora hace EXACTAMENTE lo que dices',
+      `<p>Una persona entiende lo que quisiste decir aunque falte algo. Una computadora <b>no adivina</b>: solo hace lo que está escrito, y lo hace muy rápido.</p>
+       ${cajaM1('ejemplo', 'Ejemplo: el robot cocinero', '<p>Le dices: «pon mermelada en el pan».</p><p>Pero no le dijiste que primero hay que <b>abrir el frasco</b> ni que el pan está dentro de la <b>bolsa</b>. Entonces intenta untar la mermelada sobre la bolsa cerrada.</p><p>El robot no se equivocó: <b>tú</b> olvidaste dos pasos.</p>')}`,
+      figM1('literal', 'Un robot cocinero unta mermelada sobre una bolsa de pan cerrada, con el frasco todavía tapado.', 'El robot obedeció al pie de la letra.')),
 
-    `<h3 class="paso"><span>3</span>Una buena instrucción es clara</h3>
-     <p>Una instrucción clara dice <b>qué hacer</b>, <b>cuánto</b> y <b>en qué orden</b>.</p>
-     <div class="comparar">
-       <div class="mala"><b>❌ Poco clara</b><p>«Dibuja un cuadrado.»</p><small>¿De qué tamaño? ¿Dónde empiezo? ¿Hacia dónde voy?</small></div>
-       <div class="buena"><b>✅ Clara</b><p>«Dibuja una línea de 5 cm. Gira a la derecha. Repite 4 veces.»</p><small>Dice qué, cuánto y en qué orden.</small></div>
-     </div>`,
+    pasoM1(3, 'cobre', 'Una buena instrucción es clara',
+      `<p>Una instrucción clara dice <b>qué hacer</b>, <b>cuánto</b> y <b>en qué orden</b>.</p>
+       <div class="comparar">
+         <div class="mala"><b>✕ Poco clara</b><div class="cuerpo"><p>«Dibuja un cuadrado.»</p><small>¿De qué tamaño? ¿Dónde empiezo? ¿Hacia dónde voy?</small></div></div>
+         <div class="buena"><b>✓ Clara</b><div class="cuerpo"><p>«Dibuja una línea de 5 cm. Gira a la derecha. Repite 4 veces.»</p><small>Dice qué, cuánto y en qué orden.</small></div></div>
+       </div>`, '', true),
 
-    `<h3 class="paso"><span>4</span>Entrada, proceso y salida</h3>
-     <p>Casi todo lo que hace una máquina tiene tres partes. Piensa en una <b>licuadora</b>:</p>
-     <ol class="epr"><li><b>Entrada</b>: lo que metes. Las frutas.</li><li><b>Proceso</b>: lo que la máquina hace. Licuar.</li><li><b>Salida</b>: lo que sale. El jugo.</li></ol>
-     ${figM1('licuadora', 'Una licuadora con tres etiquetas: frutas entrando, licuar en el centro y un vaso de jugo saliendo.', 'Entrada → Proceso → Salida')}
-     <div class='ej'><b>Truco para no confundirte:</b> pregúntate «¿qué METO?» (entrada), «¿qué HACE la máquina?» (proceso) y «¿qué SALE?» (salida).</div>`,
+    pasoM1(4, 'lavanda', 'Entrada, proceso y salida',
+      `<p>Casi todo lo que hace una máquina tiene tres partes. Piensa en una <b>licuadora</b>:</p>
+       <div class="epr3">
+         <div class="t-ent"><b>Entrada</b><span>Lo que metes</span><i>Las frutas</i></div>
+         <div class="t-pro"><b>Proceso</b><span>Lo que la máquina hace</span><i>Licuar</i></div>
+         <div class="t-sal"><b>Salida</b><span>Lo que sale</span><i>El jugo</i></div>
+       </div>
+       ${figM1('licuadora', 'Una licuadora con tres etapas: frutas entrando, licuar en el centro y un vaso de jugo saliendo.', 'Entrada → Proceso → Salida')}
+       ${cajaM1('truco', 'Truco para no confundirte', '<p>Pregúntate: «¿qué <b>meto</b>?» (entrada), «¿qué <b>hace</b> la máquina?» (proceso) y «¿qué <b>sale</b>?» (salida).</p>')}`, '', true),
 
-    `<h3 class="paso"><span>5</span>¿Qué se puede crear programando?</h3>
-     <p>Videojuegos 🎮, apps para el celular 📱, páginas de internet 🌐, animaciones 🎬 y robots 🤖. Todo empieza con instrucciones escritas paso a paso.</p>
-     ${figM1('crear', 'Cinco iconos de colores: videojuego, celular, página web, animación y robot.', 'Todo esto se programa.')}`,
+    pasoM1(5, 'cian', '¿Qué se puede crear programando?',
+      `<p>Videojuegos, apps para el celular, páginas de internet, animaciones y robots. Todo empieza con instrucciones escritas paso a paso.</p>
+       ${figM1('crear', 'Cinco iconos: videojuego, celular, página web, animación y robot.', 'Todo esto se programa.')}`, '', true),
 
-    `<div class='ej'><b>Juega en casa (sin pantalla):</b> pídele a alguien que haga un dibujo siguiendo SOLO tus instrucciones, sin verlo. Por ejemplo: «dibuja una línea de 5 cm». Verás que las instrucciones tienen que ser muy exactas. ¡Eres la programadora y esa persona es la computadora!</div>`,
+    cajaM1('casa', 'Juega en casa (sin pantalla)', '<p>Pídele a alguien que haga un dibujo siguiendo SOLO tus instrucciones, sin verlo. Por ejemplo: «dibuja una línea de 5 cm». Verás que las instrucciones tienen que ser muy exactas. ¡Tú eres la programadora y esa persona es la computadora!</p>'),
 
     `<div class="recuerda"><b>Recuerda</b><ul><li>Programar es dar instrucciones claras a una máquina.</li><li>La computadora no adivina: si falta un paso, falla.</li><li>Entrada → proceso → salida.</li></ul></div>`
   ],
   ejercicios: [
     {t:"quiz", q:"Quieres que una computadora dibuje una casa. ¿Cuál de estas instrucciones es la más clara?", o:["Dibuja una casa bonita","Dibuja un cuadrado de 5 cm y encima un triángulo de 5 cm","Tú ya sabes cómo hacer una casa"], a:1, e:"Dice qué dibujar, de qué tamaño y en qué orden. La computadora no puede adivinar lo que es «bonito»."},
     {t:"quiz", q:"Una tostadora recibe pan blanco y sale pan tostado. Si en lugar de pan blanco metes pan integral, ¿qué cambia?", o:["La entrada cambia; el proceso (tostar) es el mismo","El proceso cambia a licuar","Nada cambia, ni la entrada"], a:0, e:"Metiste otra cosa, así que cambió la entrada. La máquina sigue haciendo lo mismo: tostar."},
-    {t:"orden", q:"El robot cocinero va a untar mermelada. Ordena los pasos para que no se equivoque.", pasos:["Abrir la bolsa del pan","Sacar una rebanada","Destapar el frasco de mermelada","Untar la mermelada con la cuchara","Cerrar la bolsa del pan"]},
+    {t:"orden", q:"El robot cocinero va a hacer un sándwich de mermelada. Ordena los pasos para que no se equivoque.", pasos:["Abrir la bolsa del pan","Sacar dos rebanadas de pan","Untar mermelada en una rebanada","Tapar con la otra rebanada","Comer el sándwich"]},
     {t:"quiz", q:"Le dijiste al robot: «pon el pan en el plato». El robot no hizo nada. Revisas y notas que no le dijiste dónde estaba el pan. ¿Qué tipo de problema fue?", o:["Faltó información en la instrucción","El robot se enojó","El plato era muy grande"], a:0, e:"La computadora solo usa lo que le dices. Si no dices dónde está el pan, no puede encontrarlo."},
     {t:"quiz", q:"Mira el patrón: 🟦 🟥 🟥 🟦 🟥 🟥 🟦 🟥 🟥 … ¿Qué color es el que ocupa el lugar número 12?", o:["🟦","🟥","🟩"], a:1, e:"El patrón se repite cada 3: azul, rojo, rojo. Los lugares 3, 6, 9 y 12 son siempre el último del grupo: 🟥."},
     {t:"clasificar", q:"Un cajero automático entrega dinero. Clasifica cada cosa: ¿es entrada, proceso o salida?", grupos:["Entrada","Proceso","Salida"], items:[{x:"💳 Tu tarjeta",g:0},{x:"🔢 El número que escribes",g:0},{x:"🔍 Revisar si tienes dinero",g:1},{x:"🧮 Restar el dinero de tu cuenta",g:1},{x:"💵 Los billetes que salen",g:2},{x:"🧾 El recibo",g:2}], e:"Lo que tú le das al cajero es la entrada. Lo que el cajero hace por dentro es el proceso. Lo que te entrega es la salida."},
     {t:"emparejar", q:"Une cada situación con la palabra que le corresponde.", pares:[["Las naranjas que metes a la exprimidora","Entrada"],["Exprimir las naranjas","Proceso"],["El vaso de jugo que sale","Salida"],["Olvidar un paso de la receta","Instrucción incompleta"]], e:"Lo que metes es la entrada, lo que la máquina hace es el proceso y lo que sale es la salida. Si falta un paso, la instrucción está incompleta."},
-    {t:"error", q:"Este programa debía mostrar los 4 pasos de la receta de cereal, pero un paso salió repetido y falta otro. Toca la línea con el error.", lineas:['print("Tomar un tazón")','print("Servir el cereal")','print("Servir el cereal")','print("Comer")'], a:2, fix:'print("Agregar la leche")', esperado:"Tomar un tazón\nServir el cereal\nAgregar la leche\nComer", e:"Al copiar una línea se te olvidó cambiar el texto, y el paso «Agregar la leche» nunca aparece. La computadora muestra exactamente lo que está escrito."},
-    {t:"predecir", q:"¿Qué muestra la terminal con este programa? Fíjate bien en la línea que empieza con #.", codigo:'print("Hola")\n# print("Adiós")\nprint("Tuli")', o:["Hola\nAdiós\nTuli","Hola\nTuli","Hola\n# print(\"Adiós\")\nTuli"], e:"Las líneas que empiezan con # son comentarios: la computadora las ignora. Solo se ejecutan los dos print()."}
+    {t:"completar", q:"A las instrucciones para hacer pan tostado les falta un paso. ¿Cuál va en el hueco?", lineas:["Meter el pan en la tostadora","Bajar la palanca","___","Sacar el pan tostado"], o:["Esperar a que el pan salte","Apagar la luz de la cocina","Comer el pan"], a:0, e:"Sin esperar, el pan saldría crudo. Si falta un paso, la computadora no lo inventa: hace solo lo que está escrito."},
+    {t:"vfrazon", q:"¿Verdadero o falso? Si a las instrucciones les falta un paso, la computadora lo adivina porque entiende lo que quisiste decir.", v:false, razones:["La computadora no adivina: solo hace lo que está escrito","La computadora siempre entiende lo que pensamos","Las instrucciones nunca tienen pasos"], a:0, e:"Una persona puede completar lo que falta. Una computadora no: por eso las instrucciones tienen que ser claras y completas."}
+  ],
+  resumen: [
+    "Programar es escribir instrucciones claras para que una computadora haga una tarea.",
+    "La computadora no adivina: hace exactamente lo que está escrito. Si falta un paso, falla.",
+    "Una buena instrucción dice qué hacer, cuánto y en qué orden.",
+    "Casi todo tiene tres partes: entrada (lo que metes), proceso (lo que la máquina hace) y salida (lo que sale).",
+    "Con instrucciones se crean videojuegos, apps, páginas de internet, animaciones y robots."
   ],
   evaluacion: [
-    {q:"Escribes «avanzar» en tu programa, pero la computadora no hace nada. ¿Cuál es la causa más probable?", o:["La instrucción está mal escrita o la computadora no la conoce","La computadora está cansada","Avanzar no sirve para nada"], a:0, e:"Si la instrucción está mal escrita, la computadora no la entiende."},
-    {q:"Le das a una computadora una instrucción incompleta. ¿Qué pasa?", o:["Adivina lo que falta y lo completa","Falla o hace algo distinto de lo que querías","Se vuelve más inteligente"], a:1, e:"La computadora no adivina lo que falta."},
-    {q:"En una cafetera entran agua y café molido. La máquina calienta el agua y la pasa por el café. Sale café. ¿Cuál es el proceso?", o:["El agua y el café molido","Calentar el agua y pasarla por el café","El café"], a:1, e:"El proceso es lo que la máquina hace con lo que entra."},
-    {q:"Mira el patrón: 🟢 🟢 🟡 🟢 🟢 🟡 🟢 🟢 … ¿Qué sigue?", o:["🟢","🟡","🔴"], a:1, e:"Se repite cada tres: verde, verde, amarillo. Después de dos verdes toca el amarillo."},
-    {q:"¿Cuál de estas NO es una instrucción que una computadora pueda seguir?", o:["Avanzar 3 pasos","Girar a la derecha","Hacer lo que yo estoy pensando"], a:2, e:"La computadora solo sigue instrucciones que se le escriben; no puede leer tu mente."}
+    {q:"Escribes «avanzar» en tu programa, pero la computadora no hace nada. ¿Cuál es la causa más probable?", o:["La instrucción está mal escrita o la computadora no la conoce","La computadora está cansada","Avanzar no sirve para nada"], a:0, e:"Si la instrucción está mal escrita, la computadora no la entiende.", pista:"Piensa en el robot cocinero: solo hace lo que está escrito tal cual. ¿Qué pasa si la instrucción no es una que él conozca?", ref:{id:"paso-2", t:"Paso 2 · La computadora hace EXACTAMENTE lo que dices"}},
+    {q:"Le das a una computadora una instrucción incompleta. ¿Qué pasa?", o:["Adivina lo que falta y lo completa","Falla o hace algo distinto de lo que querías","Se vuelve más inteligente"], a:1, e:"La computadora no adivina lo que falta.", pista:"Recuerda la mermelada y la bolsa cerrada: cuando faltaron pasos, ¿el robot los inventó?", ref:{id:"paso-2", t:"Paso 2 · La computadora hace EXACTAMENTE lo que dices"}},
+    {q:"En una cafetera entran agua y café molido. La máquina calienta el agua y la pasa por el café. Sale café. ¿Cuál es el proceso?", o:["El agua y el café molido","Calentar el agua y pasarla por el café","El café"], a:1, e:"El proceso es lo que la máquina hace con lo que entra.", pista:"Hazte tres preguntas: ¿qué METO?, ¿qué HACE la máquina?, ¿qué SALE? El proceso es la del medio.", ref:{id:"paso-4", t:"Paso 4 · Entrada, proceso y salida"}},
+    {q:"Mira el patrón: 🟢 🟢 🟡 🟢 🟢 🟡 🟢 🟢 … ¿Qué sigue?", o:["🟢","🟡","🔴"], a:1, e:"Se repite cada tres: verde, verde, amarillo. Después de dos verdes toca el amarillo.", pista:"Encuentra el grupo que se repite y cuenta cuántos colores tiene. Luego mira cómo termina la fila.", ref:{id:"ej-u0e4", t:"Reto 5 de la práctica · el patrón"}},
+    {q:"¿Cuál de estas NO es una instrucción que una computadora pueda seguir?", o:["Avanzar 3 pasos","Girar a la derecha","Hacer lo que yo estoy pensando"], a:2, e:"La computadora solo sigue instrucciones que se le escriben; no puede leer tu mente.", pista:"Una instrucción tiene que decir qué hacer, cuánto y en qué orden. ¿Cuál de las tres no dice nada de eso?", ref:{id:"paso-3", t:"Paso 3 · Una buena instrucción es clara"}}
   ]
 },
 {
@@ -584,7 +603,7 @@ function htmlIndice(i){
 }
 function htmlUnidad(i){
   const U = UNIDADES[i], M = MEJORAS[i];
-  const ejemplo = EJEMPLOS[i] ? `<section id="sec-ejemplo" class="hoja"><p class="nota-mano">ejemplo resuelto</p>${EJEMPLOS[i]}</section>` : '';
+  const ejemplo = EJEMPLOS[i] ? `<section id="sec-ejemplo" class="paso-card seccion c-oro ancho"><header><span class="paso-num">${icono('foco')}</span><h3>Ejemplo resuelto</h3></header><div class="paso-cuerpo"><div class="paso-texto">${EJEMPLOS[i]}</div></div></section>` : '';
   const video = VIDEOS[i] ? `<div class="hoja video"><p class="nota-mano">video recomendado</p>${VIDEOS[i]}</div>` : '';
   return `<div class="volver"><button class="btn sec" onclick="ir('mapa')">${icono('volver')}Taller</button></div>
     <div class="mision">
@@ -597,12 +616,12 @@ function htmlUnidad(i){
               <h2>${U.titulo}</h2><p class="relato">${RELATO[i]}</p>
               <p class="gana">${icono(M.k)} Al terminar, Tuli gana <b>${escapar(M.n.toLowerCase())}</b>.</p></div>
           </header>
-          <div class="hoja">${U.svg ? '<div class="ilus">' + U.svg + '</div>' : ''}${U.secciones.join('')}</div>
+          ${U.tarjetas ? U.secciones.join('') : `<div class="hoja">${U.svg ? '<div class="ilus">' + U.svg + '</div>' : ''}${U.secciones.join('')}</div>`}
           ${video}
         </section>
         ${ejemplo}
         ${tuliHTML(TULI_PISTA[i])}
-        <section id="sec-practica" class="practica"><h3 class="titulo-plano">Practica</h3>
+        <section id="sec-practica" class="practica"><div class="practica-cab"><h3 class="titulo-plano">Practica</h3><ol class="puntos" aria-label="${hechos(i)} de ${U.ejercicios.length} retos hechos">${U.ejercicios.map((_, j) => `<li${S.ej[K(i,j)] ? ' class="hecho"' : ''}></li>`).join('')}</ol></div>
           ${U.ejercicios.map((ex,j) => htmlEj(i,j,ex)).join('')}</section>
         <section id="sec-programa">${htmlCodigo(i)}</section>
         <section id="sec-reto">${htmlEval(i)}</section>
@@ -1052,10 +1071,12 @@ function pyRun(src){
 
 function htmlCodigo(i){
   const hecho = S.cod && S.cod['u'+i];
-  return `<div class="hoja codigo"><p class="nota-mano">reto de código</p>
-    <p>Abre el taller del código, lee la misión y agrega o cambia el código. Después ejecútalo para ver el resultado en la terminal.</p>
-    <div class="fb" id="codst${i}">${hecho ? '<span class="good-text">' + icono('check') + ' Completado</span>' : ''}</div>
-    <button class="btn" onclick="abrirCodigo(${i})">Abrir el reto de código</button></div>`;
+  return `<article class="paso-card seccion c-cian ancho"><header><span class="paso-num">${icono('ejecutar')}</span><h3>Programa tu primer código</h3></header>
+    <div class="paso-cuerpo"><div class="paso-texto">
+      <ol><li>Abre el taller del código.</li><li>Lee tu misión y escribe o cambia el código.</li><li>Ejecútalo y mira el resultado en la terminal.</li></ol>
+      <div class="fb" id="codst${i}">${hecho ? '<span class="good-text">' + icono('check') + ' Completado</span>' : ''}</div>
+      <button class="btn" onclick="abrirCodigo(${i})">Abrir el reto de código</button>
+    </div></div></article>`;
 }
 function abrirCodigo(i){
   const C = CODIGOS[i], A = CODIGO_AYUDA[i], ex = UNIDADES[i].ejercicios[0];
@@ -1064,7 +1085,7 @@ function abrirCodigo(i){
   let m = $('cod-modal');
   if (!m){ m = document.createElement('div'); m.id = 'cod-modal'; m.className = 'cm-overlay'; document.body.appendChild(m); }
   m.onclick = e => { if (e.target === m) cerrarCodigo(); };
-  m.innerHTML = `<div class="cm-win" role="dialog" aria-modal="true" aria-label="Reto de código">
+  m.innerHTML = `<div class="cm-win" id="cm-win" role="dialog" aria-modal="true" aria-label="Reto de código">
     <section class="cm-left">
       <div class="cm-lefthead"><span class="nota-mano">${escapar(ZONAS[i])}</span><button class="btn sec" onclick="cerrarCodigo()">${icono('cruz')}Cerrar</button></div>
       <h2>Reto de código</h2>
@@ -1075,6 +1096,7 @@ function abrirCodigo(i){
       <ul class="cm-tips">${A.consejos.map(t => '<li>' + escapar(t) + '</li>').join('')}</ul>
       <h3>Ejemplo</h3>
       <pre class="cm-ejemplo">${escapar(A.ejemplo)}</pre>
+      <div class="cm-continuar" id="cmcont${i}"></div>
     </section>
     <section class="cm-right">
       <div class="cm-pane">
@@ -1090,6 +1112,7 @@ function abrirCodigo(i){
         <div class="cm-pista" id="pista${i}" aria-live="polite"></div>
       </div>
     </section>
+    <div class="cm-logro" id="cm-logro" hidden></div>
   </div>`;
   $('ed'+i).value = codEdit[i];
   codRevisar(i);
@@ -1097,6 +1120,7 @@ function abrirCodigo(i){
   // En tableta no abrimos el teclado de golpe: taparía la misión
   if (punteroFino()) $('ed'+i).focus();
   montarEditor(i);
+  pintarContinuar(i);
 }
 const punteroFino = () => !!(window.matchMedia && matchMedia('(pointer: fine)').matches);
 function escCod(e){ if (e.key === 'Escape') cerrarCodigo(); }
@@ -1386,6 +1410,36 @@ function codOk(i){
   const f = $('cfb'+i);
   if (f) f.innerHTML = '<span class="good-text">' + icono('check') + ' ¡Código completado! Tuli está feliz.</span>';
   const st = $('codst'+i); if (st) st.innerHTML = '<span class="good-text">' + icono('check') + ' Completado</span>';
+  pintarContinuar(i);
+  mostrarLogroCodigo(i);
+}
+/* ---- Al terminar el reto de código: felicitación y salida para seguir con la misión ---- */
+function pintarContinuar(i){
+  const c = $('cmcont'+i);
+  if (!c) return;
+  c.innerHTML = (S.cod && S.cod['u'+i])
+    ? `<p class="good-text">${icono('check')} <b>¡Reto completado!</b></p><button class="btn big" onclick="codContinuar(${i})">Continuar</button>`
+    : '';
+}
+function mostrarLogroCodigo(i){
+  const d = $('cm-logro');
+  if (!d) return;
+  const sig = exDone(i) ? 'el reto final' : 'la práctica';
+  d.innerHTML = `<div class="cm-logro-caja" role="alertdialog" aria-labelledby="logroT${i}">
+    <div class="logro-tuli">${tuliSVG('feliz', eqActual(), 'grande')}</div>
+    <h2 id="logroT${i}">¡Felicidades, lo lograste!</h2>
+    <p>Completaste el reto de código. Tuli está feliz.</p>
+    <button class="btn big" id="logroSig${i}" onclick="codContinuar(${i})">Continuar con ${sig}</button>
+    <button class="btn sec" onclick="document.getElementById('cm-logro').hidden = true">Seguir probando</button>
+  </div>`;
+  d.hidden = false;
+  const b = $('logroSig'+i); if (b && b.focus) b.focus();
+}
+function codContinuar(i){
+  cerrarCodigo();
+  render();
+  const meta = $(exDone(i) ? 'sec-reto' : 'sec-practica');
+  if (meta && meta.scrollIntoView) meta.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function codSim(i, cmds){
   const ex = UNIDADES[i].ejercicios[0];
@@ -1450,11 +1504,11 @@ async function codRun(i){
   const r = pyRun(codigo);
   const texto = r.out.join('\n').trim();
   if (r.error){
-    term.textContent = '$ python3 reto.py\n' + (texto ? texto + '\n' : '') + r.error;
+    term.textContent = (texto ? texto + '\n' : '') + r.error;
     return fallo('Hay un error. Léelo en la terminal y corrígelo.',
       'El intérprete dio este error: ' + r.error + (texto ? '\nAntes del error, la terminal mostró:\n' + texto : ''));
   }
-  term.textContent = '$ python3 reto.py\n' + (texto || '(sin salida)');
+  term.textContent = texto || '(sin salida)';
   if (C.tipo === 'robot') return codRobot(i, texto, fallo);
   const cmp = compararSalida(texto, C.esperado);
   if (cmp.ok){
@@ -1663,8 +1717,38 @@ async function enviarCharla(texto){
 }
 
 /* ---- Evaluación final: al aprobar, Tuli recibe su pieza ---- */
+/* La mejora de Tuli se gana solo con todas las preguntas bien */
+const apruebaEv = (score, total) => score === total;
+function htmlResultado(i, es){
+  const U = UNIDADES[i], M = MEJORAS[i], total = U.evaluacion.length, score = es.res.score;
+  const pasa = apruebaEv(score, total);
+  const bien = U.evaluacion.map((p,k) => es.sel[k] === p.a);
+  const malas = bien.map((b,k) => b ? -1 : k + 1).filter(n => n > 0);
+  const titulo = pasa ? '¡Perfecto! Todo salió bien' : 'Casi lo logras';
+  const mensaje = pasa ? 'Respondiste las ' + total + ' preguntas sin errores. ¡Ya puedes recibir tu mejora!'
+    : 'Acertaste ' + score + ' de ' + total + '. Para recibir la mejora de Tuli hay que responder todas bien. Revisa ' + (malas.length === 1 ? 'la pregunta ' : 'las preguntas ') + malas.join(' y ') + ' y vuelve a intentarlo.';
+  const puntos = bien.map((b,k) => `<li class="${b ? 'bien' : 'mal'}"><span class="sr">Pregunta ${k+1}: ${b ? 'bien' : 'para repasar'}</span><span aria-hidden="true">${k+1}</span></li>`).join('');
+  const tarjetas = U.evaluacion.map((p,k) => {
+    const cab = `<p class="nota-mano">pregunta ${k+1} de ${total}</p><h3>${p.q}</h3>`;
+    if (bien[k]) return `<div class="hoja ejercicio hecho">${cab}<p><span class="good-text">${icono('check')} Correcta.</span> ${p.e || ''}</p></div>`;
+    const ayuda = `<div class="caja truco"><span class="caja-t">Revisa esta pregunta</span><p>${p.pista || 'Lee otra vez la lección y piensa qué dice sobre este tema.'}</p>${p.ref ? `<p><a class="repasa" href="#${p.ref.id}">Repasa: ${escapar(p.ref.t)}</a></p>` : ''}</div>`;
+    return `<div class="hoja ejercicio fallo">${cab}<p class="bad-text">No era esa. Respondiste: «${escapar(p.o[es.sel[k]])}»</p>${ayuda}</div>`;
+  }).join('');
+  const resumen = (U.resumen || [M.concepto]).map(t => '<li>' + t + '</li>').join('');
+  const previa = S.ev['u'+i] && S.ev['u'+i].pasada;
+  const botones = pasa
+    ? `<button class="btn big" onclick="evContinuar(${i})">Recibir mi mejora</button><button class="btn sec" onclick="evReintentar(${i})">Intentar de nuevo</button>`
+    : `<button class="btn big" onclick="evReintentar(${i})">Intentar de nuevo</button><a class="btn sec" href="#sec-aprende">Repasar la lección</a>${previa ? `<button class="btn sec" onclick="evContinuar(${i})">Volver a mi mejora</button>` : ''}`;
+  return `<div class="practica-cab"><h3 class="titulo-plano">Resultado: ${score} de ${total}</h3></div>
+    <div class="resultado ${pasa ? 'paso' : 'repaso'}"><b>${titulo}</b><p>${mensaje}</p><ol class="puntos-res">${puntos}</ol></div>
+    ${tarjetas}
+    <div class="recuerda"><b>Lo que aprendiste en la misión ${i+1}</b><ul>${resumen}</ul></div>
+    <div class="acciones-res">${botones}</div>`;
+}
 function htmlEval(i){
   const U = UNIDADES[i], ev = S.ev['u'+i] || {};
+  const es = evState[i];
+  if (es && es.res) return htmlResultado(i, es);
   if (ev.pasada){
     const M = MEJORAS[i], ultima = i === UNIDADES.length - 1;
     const imagen = ultima ? htmlVideoTuli('videoPremio') : `<div class="premio-tuli">${tuliSVG('feliz', eqActual(), 'grande')}</div>`;
@@ -1677,20 +1761,13 @@ function htmlEval(i){
       <button class="btn big" onclick="ir('mapa')">Volver al taller</button></div>`;
   }
   if (!exDone(i)) return `<div class="hoja bloqueado"><p>${icono('candado')} Completa todos los ejercicios para desbloquear el reto final.</p></div>`;
-  const es = evState[i] || (evState[i] = {sel:[], res:null});
-  if (es.res){
-    const items = U.evaluacion.map((p,k) => {
-      const ok = es.sel[k] === p.a;
-      return `<div class="hoja"><p><b>${k+1}. ${p.q}</b></p><p>${ok ? '<span class="good-text">' + icono('check') + ' Correcta</span>' : '<span class="bad-text">No era esa</span>'}. ${p.e || ''}</p></div>`;
-    }).join('');
-    return `<h3 class="titulo-plano">Resultado: ${es.res.score} de ${es.res.total}</h3>${items}
-      <p>Repasa la zona y vuelve a intentarlo.</p>
-      <button class="btn" onclick="evReintentar(${i})">Intentar de nuevo</button>`;
-  }
-  const qs = U.evaluacion.map((p,k) => `<div class="hoja"><p><b>${k+1}. ${p.q}</b></p>
-    <div class="opts">${p.o.map((t,j) => `<button class="${es.sel[k]===j?'sel':''}" onclick="evSel(${i},${k},${j})">${escapar(t)}</button>`).join('')}</div></div>`).join('');
-  const listo = U.evaluacion.every((_,k) => es.sel[k] !== undefined);
-  return `<h3 class="titulo-plano">Reto final de la zona</h3>${qs}
+  const sel = (evState[i] || (evState[i] = {sel:[], res:null})).sel;
+  const nq = U.evaluacion.length;
+  const qs = U.evaluacion.map((p,k) => `<div class="hoja ejercicio"><p class="nota-mano">pregunta ${k+1} de ${nq}</p><h3>${p.q}</h3>
+    <div class="opts">${p.o.map((t,j) => `<button class="${sel[k]===j?'sel':''}" onclick="evSel(${i},${k},${j})">${escapar(t)}</button>`).join('')}</div></div>`).join('');
+  const listo = U.evaluacion.every((_,k) => sel[k] !== undefined);
+  const resp = U.evaluacion.filter((_,k) => sel[k] !== undefined).length;
+  return `<div class="practica-cab"><h3 class="titulo-plano">Reto final de la zona</h3><ol class="puntos" aria-label="${resp} de ${nq} preguntas contestadas">${U.evaluacion.map((_,k) => `<li${sel[k] !== undefined ? ' class="hecho"' : ''}></li>`).join('')}</ol></div>${qs}
     <button class="btn big" ${listo?'':'disabled'} onclick="evEntregar(${i})">Entregar</button>`;
 }
 const evState = {};
@@ -1700,14 +1777,22 @@ function evEntregar(i){
   const score = U.evaluacion.filter((p,k) => es.sel[k] === p.a).length;
   const total = U.evaluacion.length;
   es.res = {score, total};
-  const pasa = score >= Math.ceil(total * 0.6);
+  const pasa = apruebaEv(score, total);
   const prev = S.ev['u'+i];
   if (!prev || score > prev.score || (pasa && !prev.pasada)){
     S.ev['u'+i] = {score, total, pasada: pasa};
   }
   if (pasa) registrarDia();
+  es.primera = pasa && !(prev && prev.pasada);
   guardar(); render();
-  if (pasa && i === UNIDADES.length - 1 && !(prev && prev.pasada)) reproducirVideo('videoPremio');
+}
+function evContinuar(i){
+  const es = evState[i], primera = es && es.primera;
+  evState[i] = {sel:[], res:null};
+  render();
+  if (primera && i === UNIDADES.length - 1) reproducirVideo('videoPremio');
+  const meta = $('sec-reto');
+  if (meta && meta.scrollIntoView) meta.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function reproducirVideo(id){
   const v = $(id);
@@ -1834,7 +1919,28 @@ function htmlPadres(){
     h += `<tr><td>${i+1}. ${U.titulo}</td><td>${hechos(i)}/${U.ejercicios.length}</td><td>${ev ? ev.score+'/'+ev.total : '—'}</td><td>${pieza}</td></tr>`;
   });
   h += `</table><p>Si un reto final sale bajo, conviene revisar juntas esa zona.</p></div>`;
-  return h + htmlConexionTuli() + htmlNombrePadres() + htmlProgresoPadres();
+  return h + htmlConexionTuli() + htmlNombrePadres() + htmlProgresoPadres() + htmlBorrarPadres();
+}
+
+/* ---- Empezar de nuevo: borra el avance (con confirmación) y deja el nombre ---- */
+let borrarPendiente = false;
+function pedirBorrar(si){ borrarPendiente = !!si; render(); }
+function htmlBorrarPadres(){
+  const accion = borrarPendiente
+    ? `<div class="caja truco"><span class="caja-t">¿Seguro?</span><p>Se borran los ejercicios, los retos de código, los resultados y los días de taller. Tuli vuelve a empezar. Esto no se puede deshacer.</p>
+        <button class="btn" onclick="borrarProgreso()">Sí, borrar todo</button><button class="btn sec" onclick="pedirBorrar(false)">Cancelar</button></div>`
+    : '<button class="btn sec" onclick="pedirBorrar(true)">Borrar mi progreso</button>';
+  return `<div class="hoja"><h2>Empezar de nuevo</h2>
+    <p>Borra el avance de la escuelita para volver a empezar desde la zona 1. El nombre y el código familiar se quedan.</p>${accion}</div>`;
+}
+function borrarProgreso(){
+  S = {ej:{}, ev:{}, cod:{}, v:2, nombre: S.nombre || ''};
+  for (const o of [robState, ordState, elegidaMal, nvState, evState, codEdit, ultimoIntento]){
+    for (const k of Object.keys(o)) delete o[k];
+  }
+  borrarPendiente = false;
+  guardar();
+  ir('mapa');
 }
 
 /* =========================================================

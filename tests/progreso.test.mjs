@@ -184,3 +184,23 @@ test('al pegar, un ejercicio resuelto al primer intento cuenta como 0 fallos', (
   const S = copia(destino.evaluar('S'));
   assert.deepEqual(S.fallos, {}, 'Los dos ejercicios se resolvieron al primer intento en algún aparato');
 });
+
+test('borrar el progreso pide confirmación, vacía el avance y conserva el nombre', () => {
+  const p = cargarPagina({ guardado: { 'escuelita-v2': JSON.stringify({ v: 2, nombre: 'Lu', ej: { u0e0: true }, ev: { u0: { score: 5, total: 5, pasada: true } }, cod: { u0: true }, dias: ['2026-11-28'] }) } });
+  p.evaluar(`ir('padres')`);
+  assert.match(p.elementos.app.innerHTML, /Borrar mi progreso/);
+  assert.doesNotMatch(p.elementos.app.innerHTML, /Sí, borrar todo/);
+  p.evaluar('pedirBorrar(true)');
+  assert.match(p.elementos.app.innerHTML, /Sí, borrar todo/);
+  p.evaluar('pedirBorrar(false)');
+  assert.equal(Object.keys(copia(p.evaluar('S.ej'))).length, 1, 'Cancelar no borra nada');
+  p.evaluar('borrarProgreso()');
+  const S = copia(p.evaluar('S'));
+  assert.deepEqual(S.ej, {});
+  assert.deepEqual(S.ev, {});
+  assert.deepEqual(S.cod, {});
+  assert.equal(S.nombre, 'Lu');
+  assert.equal(S.dias, undefined);
+  const guardado = JSON.parse(p.almacen.get('escuelita-v2'));
+  assert.deepEqual(guardado.ej, {}, 'También se guarda vacío');
+});

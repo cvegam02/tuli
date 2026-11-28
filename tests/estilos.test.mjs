@@ -44,7 +44,7 @@ test('ya no hay vidrio, violeta ni las fuentes viejas', () => {
   assert.doesNotMatch(css + html, /family=Sora|family=Nunito/);
   assert.match(css, /Grandstander/);
   assert.match(css, /Lexend/);
-  assert.match(css, /Shantell Sans/);
+  assert.doesNotMatch(css, /Shantell Sans/, 'La letra de mano era difícil de leer: se usa Lexend');
 });
 
 test('se respeta reducir movimiento y el foco se ve', () => {

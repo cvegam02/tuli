@@ -6,7 +6,7 @@
   --gris-papel:#5A6380; --linea-papel:#D9D4C7;
   --f-titulo:'Grandstander',system-ui,sans-serif;
   --f-texto:'Lexend',system-ui,sans-serif;
-  --f-nota:'Shantell Sans','Comic Sans MS',cursive;
+  --f-nota:'Lexend',system-ui,sans-serif;
   --sombra-hoja:3px 4px 0 var(--plano-sombra);
   --radio:12px; --t-rapido:150ms; --t-normal:220ms;
 }
@@ -301,31 +301,108 @@ details{margin:8px 0} summary{cursor:pointer;font-family:var(--f-nota);color:var
   .sello-premio{animation:none}
 }
 
-/* ===== Misión 1: pasos numerados, figuras y comparación ===== */
-.paso{display:flex;align-items:center;gap:10px;margin:18px 0 6px;color:var(--tinta)}
-.paso span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cobre);color:#fff;font-size:17px;flex:none}
-.fig{margin:12px 0;border:2px solid var(--tinta);background:#fff}
+/* ===== Misión 1: tarjetas de pasos ===== */
+.nota-mano{font-weight:600}
+.paso-card{--acento:var(--cian);background:var(--papel);color:var(--tinta);box-shadow:var(--sombra-hoja);border-radius:6px;margin:0 0 28px;overflow:hidden;border-top:8px solid var(--acento)}
+.c-cian{--acento:var(--cian)} .c-oro{--acento:var(--oro)} .c-cobre{--acento:#E58B52} .c-lavanda{--acento:#A9B2F5}
+.paso-card header{display:flex;align-items:center;gap:14px;padding:16px 24px;background:var(--plano-sombra);color:#fff}
+.paso-card header h3{margin:0;color:#fff;font-size:24px}
+.paso-num{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--acento);color:var(--plano-sombra);font-family:var(--f-titulo);font-weight:800;font-size:26px;flex:none}
+.paso-cuerpo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:26px 24px}
+.paso-card.ancho .paso-cuerpo{grid-template-columns:minmax(0,1fr)}
+.paso-card:nth-of-type(even):not(.ancho) .fig{order:-1}
+.paso-texto p{font-size:18px;line-height:1.65;margin:0 0 10px}
+.fig{margin:0;border-radius:10px;overflow:hidden;background:var(--plano);box-shadow:0 0 0 3px var(--plano-sombra)}
 .fig img{display:block;width:100%;height:auto}
-.fig figcaption{padding:6px 12px;font-family:var(--f-nota);font-size:15px;color:var(--tinta);border-top:2px solid var(--tinta)}
-.comparar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
-.comparar>div{padding:10px 14px;border:2px solid var(--tinta);background:#fff}
-.comparar .mala{border-color:var(--mal)}
-.comparar .buena{border-color:var(--bien)}
-.comparar p{font-family:var(--f-nota);margin:6px 0}
-.comparar small{color:var(--gris-papel)}
-.epr li{margin:4px 0}
-.recuerda{margin:16px 0 4px;padding:12px 16px;border:2px dashed var(--cobre);background:#FFF8EA}
-.recuerda ul{margin:6px 0 0;padding-left:20px}
-@media (max-width:560px){.comparar{grid-template-columns:1fr}}
+.fig figcaption{background:var(--plano-sombra);color:var(--oro);padding:8px 14px;font-weight:600;font-size:14px}
+.paso-card.ancho .fig{max-width:640px;margin:18px auto 4px}
+.caja{position:relative;margin:24px 0 6px;padding:20px 18px 12px;border-radius:8px;border:2px solid var(--tinta)}
+.caja-t{position:absolute;top:-14px;left:14px;padding:3px 12px;border-radius:99px;background:var(--tinta);color:#fff;font-family:var(--f-titulo);font-weight:800;font-size:14px}
+.caja p{font-size:17px;margin:4px 0;line-height:1.55}
+.caja.ejemplo{background:#E3F8FB;border-color:#0F6F7B} .caja.ejemplo .caja-t{background:#0F6F7B}
+.caja.truco{background:#FFF3D1;border-color:#8A6508} .caja.truco .caja-t{background:#8A6508}
+.caja.casa{background:#E7EAFB;border-color:#4651B5;color:var(--tinta);margin:34px 0 28px;box-shadow:var(--sombra-hoja)} .caja.casa .caja-t{background:#4651B5}
+.comparar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.comparar>div{border-radius:8px;overflow:hidden;border:2px solid}
+.comparar b{display:block;padding:7px 14px;color:#fff;font-family:var(--f-titulo);font-size:18px}
+.comparar .cuerpo{padding:10px 14px 12px}
+.comparar p{font-weight:600;font-size:17px;margin:0 0 6px}
+.comparar small{font-size:15px;color:var(--tinta)}
+.comparar .mala{background:#FDECE8;border-color:var(--mal)} .comparar .mala b{background:var(--mal)}
+.comparar .buena{background:#E6F5EE;border-color:var(--bien)} .comparar .buena b{background:var(--bien)}
+.epr3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:18px 0 8px}
+.epr3>div{position:relative;padding:14px 14px 12px;border-radius:8px;color:var(--plano-sombra);box-shadow:3px 3px 0 var(--plano-sombra)}
+.epr3 b{display:block;font-family:var(--f-titulo);font-size:22px}
+.epr3 span{display:block;font-size:15px}
+.epr3 i{display:block;margin-top:8px;font-style:normal;font-weight:700;font-size:17px}
+.t-ent{background:#BDF3F8} .t-pro{background:#FFE3A6} .t-sal{background:#F6C9AE}
+.epr3>div:not(:last-child)::after{content:"→";position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:800;color:var(--tinta);width:24px;text-align:center}
+.recuerda{margin:0 0 8px;padding:20px 24px;border-radius:8px;background:var(--plano-sombra);color:#fff;border:2px solid var(--cian)}
+.recuerda b{font-family:var(--f-titulo);font-size:22px;color:var(--oro)}
+.recuerda ul{list-style:none;padding:0;margin:10px 0 0}
+.recuerda li{position:relative;padding-left:34px;margin:10px 0;font-size:18px}
+.recuerda li::before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--cian);color:var(--plano-sombra);display:grid;place-items:center;font-weight:800;font-size:14px}
+@media (max-width:760px){
+  .paso-cuerpo{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:18px}
+  .paso-card header{padding:14px 16px} .paso-card header h3{font-size:20px}
+  .paso-card:nth-of-type(even):not(.ancho) .fig{order:0}
+  .comparar{grid-template-columns:1fr}
+  .epr3{grid-template-columns:1fr;gap:12px} .epr3>div::after{display:none}
+}
 
-/* ===== Misión 1: más aire, menos cajas blancas ===== */
-.leccion .hoja{padding:28px 32px}
-.leccion .hoja p{line-height:1.7}
-.leccion .paso{margin:34px 0 10px}
-.leccion .paso:first-child{margin-top:0}
-.leccion .ej{background:#FBF1DC;border-left-color:var(--cobre);padding:14px 18px;margin:18px 0}
-.leccion .fig{max-width:640px;margin:20px auto;border:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px var(--tinta)}
-.leccion .comparar{gap:16px;margin:18px 0}
-.leccion .comparar>div{background:var(--papel);padding:14px 18px}
-.leccion .recuerda{margin-top:30px}
-@media (max-width:560px){.leccion .hoja{padding:20px 16px}}
+/* ===== Ejemplo resuelto, video y práctica ===== */
+.paso-card.seccion .paso-texto p:first-child{font-size:19px}
+.paso-card.seccion ol{list-style:none;counter-reset:p;padding:0;margin:12px 0}
+.paso-card.seccion li{counter-increment:p;position:relative;margin:8px 0;padding:10px 14px 10px 54px;background:#EEF1FB;border-radius:8px;font-size:17px;line-height:1.5}
+.paso-card.seccion li::before{content:counter(p);position:absolute;left:12px;top:9px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--oro);color:var(--plano-sombra);font-family:var(--f-titulo);font-weight:800;font-size:17px}
+.hoja.video{background:var(--plano-sombra);color:#fff;border:2px solid var(--plano-linea)}
+.hoja.video .nota-mano{color:var(--oro)}
+.hoja.video a{color:var(--cian)}
+.practica-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:34px 0 16px}
+.practica-cab .titulo-plano{margin:0;font-size:26px}
+.puntos{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.puntos li{width:18px;height:18px;border-radius:50%;border:2px solid var(--cian);background:transparent}
+.puntos li.hecho{background:var(--oro);border-color:var(--oro)}
+.ejercicio{padding-top:0;overflow:hidden;border-top:8px solid var(--cian)}
+.ejercicio.hecho{border-top-color:var(--bien)}
+.ejercicio > .nota-mano{margin:0 -20px 16px;padding:9px 20px;background:var(--plano-sombra);color:var(--oro);font-weight:700;font-size:15px}
+.ejercicio.hecho > .nota-mano{margin-bottom:12px}
+.ejercicio h3{font-size:22px;line-height:1.3}
+.opts button,.op,.linea,.box{background:#EEF1FB}
+.opts button,.op{box-shadow:0 3px 0 var(--tinta)}
+.opts button:hover,.op:hover{background:#FFF1C9}
+.opts button:active,.op:active{box-shadow:0 1px 0 var(--tinta);transform:translateY(2px)}
+.opts button.sel,.op.sel{background:#C9F3F8}
+
+/* ===== Programa y reto final ===== */
+.ejercicio.fallo{border-top-color:var(--mal)}
+.hoja.bloqueado{background:transparent;border:2px dashed var(--plano-linea);box-shadow:none;color:var(--lavanda)}
+.hoja.bloqueado p{color:var(--lavanda)}
+.ejercicio.hecho{padding-top:0}
+
+/* ===== Reto de código completado ===== */
+.cm-win{position:relative}
+.cm-continuar{margin-top:18px;padding-top:14px;border-top:2px dashed var(--linea-papel)}
+.cm-continuar:empty{display:none}
+.cm-logro{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(14,20,64,.82)}
+.cm-logro-caja{width:min(440px,100%);padding:24px;text-align:center;background:var(--papel);color:var(--tinta);border-top:8px solid var(--oro);border-radius:8px;box-shadow:var(--sombra-hoja)}
+.cm-logro-caja h2{color:var(--tinta);margin:10px 0 4px}
+.cm-logro-caja .btn{margin:12px 6px 0}
+.logro-tuli{width:min(40vw,150px);margin:0 auto}
+.cm-logro[hidden]{display:none}
+
+/* ===== Resultado del reto final ===== */
+.paso-card,.ejercicio{scroll-margin-top:130px}
+.resultado{margin:0 0 22px;padding:20px 24px;border-radius:8px;background:var(--plano-sombra);color:#fff;border:2px solid var(--cian);border-left-width:10px}
+.resultado.repaso{border-color:var(--oro)}
+.resultado b{display:block;font-family:var(--f-titulo);font-size:26px;color:var(--oro)}
+.resultado p{font-size:18px;margin:6px 0 12px}
+.puntos-res{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.puntos-res li{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-family:var(--f-titulo);font-weight:800;font-size:18px;color:#fff}
+.puntos-res li.bien{background:var(--bien)}
+.puntos-res li.mal{background:var(--mal)}
+.repasa{color:var(--cobre);font-weight:700}
+.acciones-res{margin:22px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.acciones-res .btn{margin:0}
+a.btn{text-decoration:none}
+.ejercicio.fallo .caja{margin-bottom:10px}
