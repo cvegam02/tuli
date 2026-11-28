@@ -162,7 +162,7 @@ function pagina(resp = { status: 200, json: { texto: '¡Bip! ¿Qué parte te con
 test('el botón con la cara de Tuli abre la charla con un saludo', () => {
   const { p, msgs } = pagina();
   assert.equal(p.evaluar('charlaMontada'), true, 'El botón se agrega al abrir la página');
-  assert.match(js, /fab\.innerHTML = tuliSVG\(/, 'El botón lleva la cara de Tuli');
+  assert.match(js, /fab\.innerHTML = tuliCara\(/, 'El botón lleva la cara de Tuli');
   p.evaluar('abrirCharla()');
   assert.equal(p.elementos.charla.hidden, false);
   assert.match(msgs(), /Soy Tuli/);
@@ -238,7 +238,7 @@ test('lo que escriben ella o Tuli se muestra como texto, no como HTML', async ()
   const { p, msgs } = pagina({ status: 200, json: { texto: '<img src=x onerror=alert(1)>' } });
   p.evaluar(`guardarCodigo(${JSON.stringify(FAMILIA)})`);
   await p.evaluar('enviarCharla("<b>hola</b>")');
-  assert.ok(!msgs().includes('<img') && !msgs().includes('<b>hola'));
+  assert.ok(!msgs().includes('<img src=x') && !msgs().includes('<b>hola'));
   assert.ok(msgs().includes('&lt;img'));
 });
 

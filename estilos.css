@@ -122,8 +122,6 @@ details{margin:10px 0} summary{cursor:pointer;color:var(--cobre2);font-weight:80
 .placa{font-family:var(--f-titulo);font-weight:700;font-size:20px;text-align:center;margin-bottom:6px}
 .escena{background:linear-gradient(160deg,#E3EAFF,#F3E8FF);border:1px solid rgba(23,33,59,.06);border-radius:20px;padding:12px 10px 4px;display:flex;justify-content:center}
 .tuli-svg{width:180px;height:auto;display:block}
-.tuli-img{height:auto;aspect-ratio:7/10;background-repeat:no-repeat;background-position:50% 41%;background-size:315.6% auto}
-.tuli-img.mini{width:52px;height:auto;aspect-ratio:7/10}
 .nivel-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-weight:800}
 .nivel{background:var(--cobre);color:#fff;border-radius:999px;padding:2px 12px;font-family:var(--f-titulo);font-weight:600;font-size:14px}
 .xpbar{height:10px;background:var(--linea);border-radius:999px;overflow:hidden}
@@ -299,6 +297,12 @@ details{margin:10px 0} summary{cursor:pointer;color:var(--cobre2);font-weight:80
   .cm-left{border-right:none;border-bottom:3px solid var(--tinta);overflow:visible}
   .cm-right{grid-template-rows:360px 260px}
 }
+
+/* ===== Imágenes de Tuli ===== */
+.tuli-foto{display:block;width:100%;height:auto;aspect-ratio:2/3}
+.tuli-cara{display:block;width:100%;height:auto;aspect-ratio:1}
+.tuli-habla{display:block;width:100%;height:auto;aspect-ratio:2/3}
+.video-tuli{display:block;width:min(100%,360px);height:auto;aspect-ratio:2/3;margin:12px auto;border:3px solid var(--tinta);background:var(--plano-sombra)}
 
 /* ===== Movimiento reducido ===== */
 @media (prefers-reduced-motion: reduce){

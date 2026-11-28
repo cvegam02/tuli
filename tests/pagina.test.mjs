@@ -2,7 +2,8 @@
 // Ejecutar desde la raíz del proyecto con:  node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { cargarPagina } from './helpers/pagina.mjs';
 import { fileURLToPath } from 'node:url';
 
 const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8');
@@ -52,4 +53,29 @@ test('los íconos son SVG con aria-hidden y existen todos los que usa la página
   const definidos = [...js.slice(ini, js.indexOf('\n};', ini)).matchAll(/^\s*'?([a-z-]+)'?\s*:/gm)].map(m => m[1]);
   for (const u of usados) assert.ok(definidos.includes(u), 'Falta el ícono ' + u);
   assert.match(js, /function icono\(nombre, clase = ''\)\{\s*return `<svg[^`]*aria-hidden="true"/);
+});
+
+const raiz = (r) => fileURLToPath(new URL('../' + r, import.meta.url));
+
+test('las imágenes de Tuli son WebP livianas y ya no quedan las de mago', () => {
+  for (const r of ['img/tuli-0.webp', 'img/tuli-1.webp', 'img/tuli-2.webp', 'img/tuli-3.webp', 'img/tuli-4.webp', 'img/tuli-5.webp', 'img/tuli-6.webp', 'img/tuli-cara.webp', 'img/tuli-habla.webp']) {
+    assert.ok(existsSync(raiz(r)), 'Falta ' + r);
+    assert.ok(statSync(raiz(r)).size < 150 * 1024, r + ' pesa demasiado');
+  }
+  for (let n = 0; n <= 6; n++) assert.ok(!existsSync(raiz(`img/tuli-${n}.png`)), 'Queda img/tuli-' + n + '.png');
+  assert.match(js, /tresVistas: false/);
+  assert.doesNotMatch(js, /tuli-7/);
+});
+
+test('el video final existe y se descarga solo al verlo', () => {
+  assert.ok(existsSync(raiz('video/tuli-completo.mp4')));
+  assert.match(js, /preload="metadata"/);
+  assert.match(js, /playsinline/);
+});
+
+test('la charla usa la cara de Tuli', () => {
+  const p = cargarPagina();
+  const cara = p.evaluar('tuliCara()');
+  assert.match(cara, /src="img\/tuli-cara\.webp"/);
+  assert.match(cara, /alt=""/);
 });

@@ -303,8 +303,8 @@ function icono(nombre, clase = ''){
   return `<svg class="icono ${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[nombre] || ''}</svg>`;
 }
 
-/* Imagen de Tuli: provisional (hoja de tres vistas, 0 a 6); la Tarea 6b la cambia por las imágenes nuevas */
-const TULI_ARTE = {ruta: n => 'img/tuli-' + Math.min(n, 6) + '.png', tresVistas: true};
+/* Imagen de Tuli: etapas 0 a 6. La mejora 7 (escáner) no tiene imagen: se celebra con el video final */
+const TULI_ARTE = {ruta: n => 'img/tuli-' + Math.min(n, 6) + '.webp', tresVistas: false};
 
 function eqActual(){
   return Object.fromEntries(MEJORAS.map((m, i) => [m.k, unitDone(i)]));
@@ -319,8 +319,14 @@ function tuliSVG(estado = 'idle', eq = {}, clase = ''){
   }
   return `<img class="tuli-svg tuli-foto ${cls} ${clase}" src="${TULI_ARTE.ruta(n)}" alt="${alt}" width="512" height="768" decoding="async">`;
 }
+function tuliCara(clase = ''){ return `<img class="tuli-cara ${clase}" src="img/tuli-cara.webp" alt="" width="256" height="256" decoding="async">`; }
+function tuliHabla(){ return '<img class="tuli-habla" src="img/tuli-habla.webp" alt="" width="384" height="576" decoding="async">'; }
+const VIDEO_TULI = 'video/tuli-completo.mp4';
+function htmlVideoTuli(id){
+  return `<video class="video-tuli" id="${id}" src="${VIDEO_TULI}" poster="img/tuli-6.webp" controls playsinline preload="metadata" width="768" height="1152" aria-label="Tuli completo con sus siete mejoras"></video>`;
+}
 function tuliHTML(texto, estado = 'idle'){
-  return '<div class="tuli"><div class="tcara">' + tuliSVG(estado, eqActual(), 'mini') + '</div><div class="tglobo">' + escapar(texto) + '</div></div>';
+  return '<div class="tuli"><div class="tcara">' + tuliHabla() + '</div><div class="tglobo">' + escapar(texto) + '</div></div>';
 }
 
 /* =========================================================
@@ -1416,7 +1422,7 @@ async function pedirAlServidor(codigo, datos, url = URL_PISTAS){
 function pintarPista(i, contenido){ const caja = $('pista'+i); if (caja) caja.innerHTML = contenido; }
 function limpiarPista(i){ pintarPista(i, ''); }
 function mostrarBotonPista(i){ pintarPista(i, `<button class="cm-btn" onclick="pedirPista(${i})">💡 Pídele una pista a Tuli</button>`); }
-function globoPista(texto){ return `<div class="tcara">${tuliSVG('idle', eqActual(), 'mini')}</div><div class="cm-pista-txt">${escapar(texto)}</div>`; }
+function globoPista(texto){ return `<div class="tcara">${tuliCara()}</div><div class="cm-pista-txt">${escapar(texto)}</div>`; }
 async function pedirPista(i){
   const it = ultimoIntento[i];
   if (!it || pistaOcupada) return;
@@ -1456,11 +1462,11 @@ function montarCharla(){
   fab.id = 'tuliFab'; fab.className = 'tuli-fab'; fab.type = 'button';
   fab.setAttribute('aria-label', 'Pregúntale a Tuli');
   fab.onclick = () => abrirCharla();
-  fab.innerHTML = tuliSVG('idle', eqActual(), 'mini');
+  fab.innerHTML = tuliCara();
   const panel = document.createElement('section');
   panel.id = 'charla'; panel.className = 'charla'; panel.hidden = true;
   panel.setAttribute('aria-label', 'Pregúntale a Tuli');
-  panel.innerHTML = `<header class="charla-top"><span class="tcara">${tuliSVG('idle', eqActual(), 'mini')}</span><b>Pregúntale a Tuli</b><button type="button" class="charla-x" onclick="cerrarCharla()" aria-label="Cerrar">✕</button></header>
+  panel.innerHTML = `<header class="charla-top"><span class="tcara">${tuliCara()}</span><b>Pregúntale a Tuli</b><button type="button" class="charla-x" onclick="cerrarCharla()" aria-label="Cerrar">✕</button></header>
     <div class="charla-msgs" id="charlaMsgs" aria-live="polite"></div>
     <div class="charla-atajos">${ATAJOS_CHARLA.map((t, k) => `<button type="button" onclick="enviarCharla(ATAJOS_CHARLA[${k}])">${escapar(t)}</button>`).join('')}</div>
     <form class="charla-form" onsubmit="event.preventDefault(); enviarCharla($('charlaIn').value)">
@@ -1484,7 +1490,7 @@ function cerrarCharla(){
 function pintarCharla(){
   const caja = $('charlaMsgs'); if (!caja) return;
   caja.innerHTML = charla.map(m => m.rol === 'tuli'
-    ? `<div class="msg tuli"><span class="tcara">${tuliSVG('idle', eqActual(), 'mini')}</span><p>${escapar(m.texto)}</p></div>`
+    ? `<div class="msg tuli"><span class="tcara">${tuliCara()}</span><p>${escapar(m.texto)}</p></div>`
     : `<div class="msg ella"><p>${escapar(m.texto)}</p></div>`).join('') +
     (charlaOcupada ? '<div class="msg tuli pensando"><p>Tuli está pensando… ⚙️</p></div>' : '');
   caja.scrollTop = caja.scrollHeight;
