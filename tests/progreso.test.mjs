@@ -112,3 +112,51 @@ test('un progreso con datos raros se limpia antes de guardarlo', () => {
   assert.deepEqual(S.ev, { u0: { score: 0, total: 5, pasada: false } });
   assert.deepEqual(S.cod, { u0: true });
 });
+
+/* ---------- Progreso v3: días y fallos ---------- */
+
+test('el progreso v3 lleva los días y los fallos a otro aparato', () => {
+  const origen = conProgreso({ ...PROGRESO, dias: ['2026-11-27', '2026-11-28'], fallos: { u0e1: 2 } });
+  const texto = origen.evaluar('codigoProgreso()');
+  assert.equal(JSON.parse(texto).v, 3);
+  const destino = cargarPagina();
+  destino.evaluar(`cargarProgreso(${JSON.stringify(texto)})`);
+  const S = copia(destino.evaluar('S'));
+  assert.deepEqual(S.dias, ['2026-11-27', '2026-11-28']);
+  assert.deepEqual(S.fallos, { u0e1: 2 });
+});
+
+test('un progreso v2 todavía se puede pegar', () => {
+  const destino = cargarPagina();
+  destino.evaluar(`cargarProgreso(${JSON.stringify(JSON.stringify({ v: 2, nombre: 'Lu', ej: { u0e0: true }, ev: {}, cod: {} }))})`);
+  const S = copia(destino.evaluar('S'));
+  assert.deepEqual(S.ej, { u0e0: true });
+  assert.deepEqual(S.dias, []);
+  assert.deepEqual(S.fallos, {});
+});
+
+test('al pegar se unen los días y de los fallos se queda el menor', () => {
+  const destino = conProgreso({ nombre: 'Lu', dias: ['2026-11-20'], fallos: { u0e0: 3, u0e1: 1 } });
+  destino.evaluar(`cargarProgreso(${JSON.stringify(JSON.stringify({
+    v: 3, nombre: 'Lu', ej: {}, ev: {}, cod: {},
+    dias: ['2026-11-21', '2026-11-20'], fallos: { u0e0: 1, u0e2: 4 },
+  }))})`);
+  const S = copia(destino.evaluar('S'));
+  assert.deepEqual(S.dias, ['2026-11-20', '2026-11-21']);
+  assert.deepEqual(S.fallos, { u0e0: 1, u0e1: 1, u0e2: 4 });
+});
+
+test('los días y fallos raros se limpian antes de guardarlos', () => {
+  const muchos = Array.from({ length: 500 }, (_, k) => '2025-' + String(1 + (k % 12)).padStart(2, '0') + '-' + String(1 + (k % 28)).padStart(2, '0'));
+  const p = cargarPagina();
+  p.evaluar(`cargarProgreso(${JSON.stringify(JSON.stringify({
+    v: 3, nombre: 'Lu', ej: {}, ev: {}, cod: {},
+    dias: ['<img src=x>', '2026-13-99x', 42, null, '2026-11-28', ...muchos],
+    fallos: { u0e0: -1, u0e1: 2.5, u0e2: '3', u0e3: 2, '__proto__': 1, 'malo': 5 },
+  }))})`);
+  const S = copia(p.evaluar('S'));
+  assert.ok(S.dias.length <= 90, 'Máximo 90 días');
+  assert.ok(S.dias.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)), 'Solo fechas');
+  assert.ok(S.dias.includes('2026-11-28'));
+  assert.deepEqual(S.fallos, { u0e3: 2 });
+});

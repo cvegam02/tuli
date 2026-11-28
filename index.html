@@ -1835,7 +1835,7 @@ function htmlNombrePadres(){
 }
 
 /* ---- Pasar el progreso a otro aparato: se copia un texto aquí y se pega en el otro ---- */
-function codigoProgreso(){ return JSON.stringify({v: 2, nombre: S.nombre, ej: S.ej, ev: S.ev, cod: S.cod}); }
+function codigoProgreso(){ return JSON.stringify({v: 3, nombre: S.nombre, ej: S.ej, ev: S.ev, cod: S.cod, dias: S.dias || [], fallos: S.fallos || {}}); }
 function soloClaves(o, patron, valor){
   const fuera = {};
   if (!o || typeof o !== 'object' || Array.isArray(o)) return fuera;
@@ -1847,14 +1847,26 @@ function soloClaves(o, patron, valor){
   return fuera;
 }
 const entero = v => Number.isFinite(Number(v)) ? Math.max(0, Math.round(Number(v))) : 0;
+const FECHA_RE = /^\d{4}-\d{2}-\d{2}$/;
+function limpiarDias(dias){
+  if (!Array.isArray(dias)) return [];
+  return dias.filter(d => typeof d === 'string' && FECHA_RE.test(d)).reduce(marcarDia, []);
+}
+function unirFallos(a, b){
+  const fuera = Object.assign({}, a);
+  for (const k of Object.keys(b)) fuera[k] = k in fuera ? Math.min(fuera[k], b[k]) : b[k];
+  return fuera;
+}
 function limpiarProgreso(p){
-  if (!p || typeof p !== 'object' || p.v !== 2) return null;
+  if (!p || typeof p !== 'object' || (p.v !== 2 && p.v !== 3)) return null;
   const si = v => v === true ? true : null;
   return {
     nombre: typeof p.nombre === 'string' ? p.nombre.trim().slice(0, 30) : '',
     ej: soloClaves(p.ej, /^u\d+e\d+$/, si),
     cod: soloClaves(p.cod, /^u\d+$/, si),
-    ev: soloClaves(p.ev, /^u\d+$/, v => v && typeof v === 'object' ? {score: entero(v.score), total: entero(v.total), pasada: v.pasada === true} : null)
+    ev: soloClaves(p.ev, /^u\d+$/, v => v && typeof v === 'object' ? {score: entero(v.score), total: entero(v.total), pasada: v.pasada === true} : null),
+    dias: limpiarDias(p.dias),
+    fallos: soloClaves(p.fallos, /^u\d+e\d+$/, v => Number.isInteger(v) && v >= 0 ? v : null)
   };
 }
 function mejorEv(a, b){
@@ -1877,7 +1889,9 @@ function cargarProgreso(texto){
     nombre: S.nombre || p.nombre,
     ej: Object.assign({}, S.ej, p.ej),
     cod: Object.assign({}, S.cod, p.cod),
-    ev
+    ev,
+    dias: limpiarDias([...(S.dias || []), ...p.dias]),
+    fallos: unirFallos(S.fallos || {}, p.fallos)
   });
   guardar();
   render();
