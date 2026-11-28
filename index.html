@@ -495,7 +495,7 @@ const VIDEOS = [
   '<a href="https://www.youtube.com/watch?v=nk_day-6DM0" target="_blank">¿Qué es un BUG? Aprende programación sin miedo (Educa en Digital)</a>'
 ];
 
-/* ===== El tablero: zonas, piezas de Tuli y textos ===== */
+/* ===== El tablero: zonas, mejoras de Tuli y textos ===== */
 const ZONAS = [
   "Zona 1 · El taller de los cimientos",
   "Zona 2 · El banco de los algoritmos",
@@ -506,24 +506,24 @@ const ZONAS = [
   "Zona 7 · La torre de los errores"
 ];
 const RELATO = [
-  "Tuli está sin sombrero y con el cobre opaco. Aquí aprenderás qué es programar.",
-  "Tuli necesita un engranaje en el pecho. Para armarlo, aprende a ordenar los pasos.",
-  "En la mesa hay un bastón de mando. Con él, Tuli dará órdenes al robot.",
-  "Los ojos de Tuli están apagados. Para encenderlos, aprende a decidir: si pasa algo, entonces…",
-  "Los brazos de Tuli son rígidos. Para doblarlos, aprende a repetir sin cansarte.",
-  "Falta la capa del taller. Para elegirla, mira si las dos partes son verdaderas, o si basta con una.",
-  "Falta la antena. Para instalarla, aprende a encontrar y arreglar los errores."
+  "Tuli está de pie en su pedestal, con la pantalla apagada. Aquí aprenderás qué es programar y le encenderás el chip cerebro.",
+  "Tuli necesita un panel de pasos en el pecho. Para armarlo, aprende a ordenar los pasos de un algoritmo.",
+  "El pedestal de Tuli puede volverse una base flotante. Para activarla, dale órdenes en secuencia, una por una.",
+  "Tuli todavía no ve lo que pasa a su alrededor. Para darle ojos sensores, aprende a decidir: si pasa algo, entonces…",
+  "Tuli todavía no tiene brazos. Para ponerle brazos con pinza, aprende a repetir sin cansarte.",
+  "Tuli necesita antenas dobles. Para encenderlas, mira si las dos partes son verdaderas, o si basta con una.",
+  "Falta el escáner de errores. Para instalarlo, aprende a encontrar y arreglar los errores."
 ];
-const PIEZAS = [
-  {k:'sombrero', n:'Sombrero de mago', d:'Tuli ya tiene sombrero. Tu primera pieza.'},
-  {k:'placa', n:'Placa de engranajes', d:'Un engranaje en el pecho: todo funciona junto.'},
-  {k:'baston', n:'Bastón de mando', d:'Con el bastón, Tuli da las órdenes.'},
-  {k:'ojos', n:'Ojos de cristal', d:'Sus ojos se encienden cuando entiende una condición.'},
-  {k:'brazos', n:'Brazos articulados', d:'Ahora sus brazos doblan. Puede repetir movimientos.'},
-  {k:'capa', n:'Capa de taller', d:'Una capa para proteger su cuerpo de cobre.'},
-  {k:'antena', n:'Antena de depuración', d:'Capta los errores antes de que se vuelvan problemas.'}
+const MEJORAS = [
+  {k:'chip', n:'Chip cerebro', d:'Se enciende la pantalla de Tuli: ya entiende instrucciones.', logro:'¡Tuli encendió su chip cerebro!', concepto:'Programar es darle instrucciones a una máquina.'},
+  {k:'panel', n:'Panel de pasos', d:'Un panel en el pecho con luces que se encienden en orden: 1, 2, 3.', logro:'¡Tuli tiene panel de pasos!', concepto:'Un algoritmo es una lista de pasos en orden.'},
+  {k:'base', n:'Base flotante', d:'Su pedestal ahora es un disco que flota bajo sus pies y lo mueve paso a paso.', logro:'¡Tuli ya flota en su base!', concepto:'Una secuencia de órdenes mueve al robot paso a paso.'},
+  {k:'ojos', n:'Ojos sensores', d:'Detecta lo que pasa y decide qué hacer.', logro:'¡Tuli tiene ojos sensores!', concepto:'Con «si…» el robot decide según lo que percibe.'},
+  {k:'brazos', n:'Brazos con pinza', d:'Repite movimientos las veces que haga falta, sin cansarse.', logro:'¡Tuli tiene brazos con pinza!', concepto:'Un bucle repite una acción sin escribirla muchas veces.'},
+  {k:'antenas', n:'Antenas dobles', d:'Con Y deben encenderse las dos; con O, basta con una.', logro:'¡Tuli tiene antenas dobles!', concepto:'Combinar condiciones: las dos, o al menos una.'},
+  {k:'escaner', n:'Escáner de errores', d:'Una lupa-escáner en el hombro que encuentra los errores.', logro:'¡Tuli tiene escáner de errores!', concepto:'Depurar es buscar el error y corregirlo.'}
 ];
-const TULI_HOLA = '¡Hola! Soy Tuli. Estoy en el taller y me faltan piezas. Completa una misión y te doy una pieza nueva.';
+const TULI_HOLA = '¡Hola! Soy Tuli. Estoy en el taller y me faltan mejoras. Completa una zona y me instalas una nueva.';
 const TULI_PISTA = [
   'Empecemos por lo básico. Las instrucciones claras son tu mejor herramienta.',
   'En el banco, el orden de los pasos cambia el resultado. Prueba cambiar uno y mira qué pasa.',
@@ -535,12 +535,12 @@ const TULI_PISTA = [
 ];
 
 /* =========================================================
-   TULI: el robot de taller. Sus piezas aparecen al completar cada zona.
+   TULI: el robot de taller. Sus mejoras aparecen al completar cada zona.
    ========================================================= */
 function eqActual(){
-  return {sombrero: unitDone(0), placa: unitDone(1), baston: unitDone(2), ojos: unitDone(3),
-          brazos: unitDone(4), capa: unitDone(5), antena: unitDone(6)};
+  return Object.fromEntries(MEJORAS.map((m, i) => [m.k, unitDone(i)]));
 }
+function mejorasInstaladas(){ return UNIDADES.filter((_, i) => unitDone(i)).length; }
 function tuliSVG(estado = 'idle', eq = {}, clase = ''){
   const cls = estado === 'feliz' ? 't-cheer' : (estado === 'pensar' ? 't-shake' : 't-bob');
   const k = Math.min(6, Object.values(eq).filter(Boolean).length);
@@ -659,7 +659,7 @@ function siguienteMision(){
   return null;
 }
 function htmlBienvenida(){
-  return `<div class="card bienvenida">${tuliHTML('¡Hola! Soy Tuli, un robot al que le faltan piezas. ¿Me ayudas a armarme?')}
+  return `<div class="card bienvenida">${tuliHTML('¡Hola! Soy Tuli, un robot al que le faltan mejoras. ¿Me ayudas a armarme?')}
     <h2>¿Cómo te llamas?</h2>
     <div class="fila-clave"><input id="nombreIn" class="campo" maxlength="30" autocomplete="off" placeholder="Tu nombre" aria-label="Tu nombre" onkeydown="if (event.key === 'Enter') guardarNombre(this.value)">
       <button class="btn big" onclick="guardarNombre($('nombreIn').value)">¡Empezar!</button></div></div>`;
@@ -677,13 +677,13 @@ function htmlMapa(){
 
   const sig = siguienteMision();
 
-  const saludoTuli = pasadas === 0 ? TULI_HOLA : (sig ? TULI_PISTA[sig.i] : '¡Gracias! Ya tengo todas mis piezas.');
-  const piezasHTML = PIEZAS.map((p,i) => `<div class="pieza ${unitDone(i)?'ok':''}"><span class="pico">${unitDone(i) ? ['🧙','⚙️','🪄','👁️','🦾','🧥','📡'][i] : '?'}</span><span class="ptxt"><b>${unitDone(i) ? escapar(p.n) : 'Pieza ' + (i+1)}</b><small>${unitDone(i) ? '¡Instalada!' : 'Por desbloquear'}</small></span></div>`).join('');
+  const saludoTuli = pasadas === 0 ? TULI_HOLA : (sig ? TULI_PISTA[sig.i] : '¡Gracias! Ya tengo mis siete mejoras.');
+  const piezasHTML = MEJORAS.map((p,i) => `<div class="pieza ${unitDone(i)?'ok':''}"><span class="pico">${unitDone(i) ? ['💡','⚙️','🛸','👁️','🦾','📶','🔍'][i] : '?'}</span><span class="ptxt"><b>${unitDone(i) ? escapar(p.n) : 'Pieza ' + (i+1)}</b><small>${unitDone(i) ? '¡Instalada!' : 'Por desbloquear'}</small></span></div>`).join('');
   const misiones = UNIDADES.map((U,i) => {
     const hecha = unitDone(i);
     const ok = unlocked(i);
-    const estado = hecha ? 'Pieza instalada' : (!ok ? 'Bloqueada' : (exDone(i) ? 'Lista para el reto final' : 'En curso · ' + hechos(i) + '/' + U.ejercicios.length));
-    const pieza = PIEZAS[i].n;
+    const estado = hecha ? 'Mejora instalada' : (!ok ? 'Bloqueada' : (exDone(i) ? 'Lista para el reto final' : 'En curso · ' + hechos(i) + '/' + U.ejercicios.length));
+    const pieza = MEJORAS[i].n;
     const actual = sig && sig.i === i;
     return `<div class="nodo ${hecha?'hecha':''} ${actual?'actual':''} ${ok?'':'bloq'}">
       <button class="mis" ${ok?`onclick="ir('unidad',${i})"`:'disabled'}>
@@ -1773,10 +1773,10 @@ async function enviarCharla(texto){
 function htmlEval(i){
   const U = UNIDADES[i], ev = S.ev['u'+i] || {};
   if (ev.pasada){
-    return `<div class="card recompensa"><div class="num">Pieza instalada</div>
+    return `<div class="card recompensa"><div class="num">Mejora instalada</div>
       ${tuliSVG('feliz', eqActual())}
-      <h2>${PIEZAS[i].n}</h2>
-      <div class="pieza-nueva pieza-pop">${PIEZAS[i].d}</div>
+      <h2>${MEJORAS[i].n}</h2>
+      <div class="pieza-nueva pieza-pop">${MEJORAS[i].d}</div>
       <p>Sacaste ${ev.score} de ${ev.total} en el reto final.</p>
       <button class="btn big" onclick="ir('mapa')">Volver al taller</button></div>`;
   }
@@ -1910,10 +1910,10 @@ function htmlProgresoPadres(){
 function htmlPadres(){
   let h = `<div class="volver"><button class="btn sec" onclick="ir('mapa')">← Volver al taller</button></div>
     <div class="card"><h2>Panel para padres</h2><p>Avance de la escuelita.</p>
-    <table class="tabla"><tr><th>Zona</th><th>Ejercicios</th><th>Reto final</th><th>Pieza</th></tr>`;
+    <table class="tabla"><tr><th>Zona</th><th>Ejercicios</th><th>Reto final</th><th>Mejora</th></tr>`;
   UNIDADES.forEach((U,i) => {
     const ev = S.ev['u'+i];
-    const pieza = unitDone(i) ? '✔ ' + PIEZAS[i].n : (unlocked(i) ? 'En curso' : 'Bloqueada');
+    const pieza = unitDone(i) ? '✔ ' + MEJORAS[i].n : (unlocked(i) ? 'En curso' : 'Bloqueada');
     h += `<tr><td>${i+1}. ${U.titulo}</td><td>${hechos(i)}/${U.ejercicios.length}</td><td>${ev ? ev.score+'/'+ev.total : '—'}</td><td>${pieza}</td></tr>`;
   });
   h += `</table><p>Si un reto final sale bajo, conviene revisar juntas esa zona.</p></div>`;

@@ -83,6 +83,7 @@ test('Tuli sabe qué hay en su pantalla: inicio, zona o editor', async () => {
   assert.match(sys, /Lleva al robot a la estrella/);
   assert.match(sys, /2 de 7 zonas/);
   assert.match(sys, /Pantalla de inicio \(el tablero\)/, 'Conoce cómo es el taller');
+  assert.doesNotMatch(sys, /XP/, 'El tablero ya no tiene XP');
 
   await charlar({ mensajes: [ELLA('no entiendo')], pantalla: { tipo: 'zona', zona: 4, hechos: 2, totalEj: 6, falta: '¿Cuántas veces aplaude?', retoFinal: 'bloqueado', viendo: 'range(5) repite 5 veces' } });
   sys = llamadas[1].cuerpo.system;
