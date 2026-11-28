@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=17">
+<link rel="stylesheet" href="estilos.css?v=18">
 </head>
 <body>
 <header class="top">
@@ -792,17 +792,16 @@ function gridHTML(ex, rb){
     const muro = ex.muros.some(m => m[0]===r && m[1]===c);
     let d = '';
     if (p.r===r && p.c===c){
-      const lado = p.d === 1 ? 'right' : (p.d === 3 ? 'left' : 'habla');
-      const flecha = (p.d === 0 || p.d === 2) ? `<span class="rob-dir" style="transform:rotate(${p.d*90}deg)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 9h-4.5v4h-5v-4H5z" fill="currentColor"/></svg></span>` : '';
-      d = `<span class="rob"><img class="rob-tuli" src="img/tuli-${lado}.webp" alt="" width="384" height="576" decoding="async">${flecha}</span>`;
+      const lado = ['up', 'right', 'habla', 'left'][p.d];
+      d = `<span class="rob"><img class="rob-tuli" src="img/tuli-${lado}.webp" alt="" width="384" height="576" decoding="async"></span>`;
     }
     else if (ex.meta.r===r && ex.meta.c===c) d = icono('estrella', 'meta');
     h += `<div class="cell${muro?' muro':''}">${d}</div>`;
   }
   return h;
 }
-/* Precarga las tres vistas de Tuli en la cuadrícula para que no parpadee al girar */
-if (typeof Image === 'function') ['habla', 'right', 'left'].forEach(n => { try { new Image().src = 'img/tuli-' + n + '.webp'; } catch(e){} });
+/* Precarga las cuatro vistas de Tuli en la cuadrícula para que no parpadee al girar */
+if (typeof Image === 'function') ['up', 'habla', 'right', 'left'].forEach(n => { try { new Image().src = 'img/tuli-' + n + '.webp'; } catch(e){} });
 function pintar(key, ex, rb){ const el = $('g-'+key); if (el) el.innerHTML = gridHTML(ex, rb); }
 function botonesRob(key, off){ document.querySelectorAll(`[data-rob="${key}"]`).forEach(b => b.disabled = off); }
 function htmlRobot(i,j,ex){

@@ -201,8 +201,6 @@ details{margin:8px 0} summary{cursor:pointer;font-family:var(--f-nota);color:var
 .cell{position:relative}
 .rob{position:absolute;inset:0;display:block;overflow:hidden}
 .rob-tuli{position:absolute;left:50%;top:50%;height:185%;width:auto;max-width:none;transform:translate(-50%,-50%)}
-.rob-dir{position:absolute;inset:0;display:block;color:#FFC93C;transition:transform var(--t-normal) ease-out}
-.rob-dir svg{position:absolute;top:0;left:50%;width:46%;height:46%;margin-left:-23%;filter:drop-shadow(0 0 1px #1B2257) drop-shadow(0 0 1px #1B2257) drop-shadow(0 0 1px #1B2257)}
 
 /* ===== Editor de código (ventana) ===== */
 .hoja.codigo{border-left:6px solid var(--plano)}
