@@ -348,26 +348,82 @@ else:
 },
 {
   titulo: "Repetir (bucles)",
-  svg: flujoSVG([{e:'🔁',t:'Repetir 3 veces'},{e:'👏',t:'Aplaudir'}]),
+  tarjetas: true,
   secciones: [
-    "<p>Cuando una acción se repite muchas veces, usamos <b>repetir</b>. A eso se le llama <b>bucle</b>.</p>",
-    "<div class='ej'><b>Ejemplo:</b> \"repetir 3 veces: aplaudir\" es lo mismo que \"aplaudir, aplaudir, aplaudir\".</div>",
-    "<div class='ej'><b>¿Para qué sirve?</b> Para no escribir la misma instrucción muchas veces. Imagina escribir 100 veces 'avanzar'. ¡Con repetir es una línea!</div>"
+    pasoCard(1, 'cian', 'Repetir es hacer algo varias veces',
+      `<p>Cuando una acción se hace muchas veces, no la escribimos una por una. Usamos <b>repetir</b>. A eso se le llama <b>bucle</b>.</p>
+       ${cajaCard('ejemplo', 'Ejemplo: aplaudir', '<p>«Aplaudir, aplaudir, aplaudir» es lo mismo que:</p><p><b>repetir 3 veces:</b> aplaudir</p>')}
+       <p>Imagina escribir 100 veces «avanzar». Con un bucle son solo unas palabras.</p>`,
+      figM(5, 'repetir', 'Un robot aplaude tres veces seguidas, con una flecha circular que indica que la acción se repite.', 'Una acción, repetida varias veces.')),
+
+    pasoCard(2, 'oro', 'Qué se repite y cuántas veces',
+      `<p>Todo bucle tiene dos partes:</p>
+       <div class="tiles">
+         <div class="t-a"><b>Qué se repite</b><span>La acción, o el grupo de acciones.</span></div>
+         <div class="t-b"><b>Cuántas veces</b><span>El número de repeticiones.</span></div>
+       </div>
+       ${cajaCard('ejemplo', 'Ejemplo: repetir un grupo', '<p><b>repetir 3 veces:</b> (saltar, aplaudir)</p><p>Es lo mismo que: saltar, aplaudir, saltar, aplaudir, saltar, aplaudir.</p>')}
+       ${cajaCard('truco', 'Truco para contar', '<p>Total de acciones = <b>veces</b> × <b>acciones del grupo</b>. En el ejemplo: 3 veces × 2 acciones = 6 acciones, y 3 de ellas son saltos.</p>')}`, '', true),
+
+    pasoCard(3, 'cobre', 'Los bucles en el robot',
+      `<p>Con el robot, un bucle ahorra mucho. Si la estrella está a 4 casillas, en vez de escribir cuatro «avanzar» escribes:</p>
+       ${cajaCard('ejemplo', 'Ejemplo: caminar recto', '<p><b>repetir 4 veces:</b> avanzar</p>')}
+       <p>También puedes repetir un patrón. Una <b>escalera</b> sube repitiendo: avanzar, girar a la derecha, avanzar, girar a la izquierda.</p>
+       ${figM(5, 'robot', 'Un robot sube una escalera de bloques, con una flecha circular sobre el patrón que se repite en cada escalón.', 'Cada escalón repite el mismo patrón.')}`, '', true),
+
+    pasoCard(4, 'lavanda', 'Repetir en Python: for y range',
+      `<p>En Python un bucle se escribe con <b>for</b> y <b>range</b>:</p>
+       <pre class="cm-ejemplo">for i in range(3):
+    print("¡Aplaudo!")</pre>
+       <ul>
+         <li><b>for</b> significa «repite».</li>
+         <li><b>range(3)</b> significa «3 veces». El número que pones adentro es cuántas veces.</li>
+         <li><b>i</b> es una variable que cuenta las vueltas (la caja de la que hablamos en la misión anterior). Por ahora solo la escribimos así.</li>
+         <li>Los dos puntos <b>:</b> y la <b>sangría</b> (4 espacios) son obligatorios.</li>
+       </ul>
+       <p>La terminal muestra «¡Aplaudo!» tres veces. Para repetir 100 veces, solo cambias el 3 por 100.</p>
+       ${figM(5, 'codigo', 'Un robot aplaudiendo junto a un monitor que muestra un bucle de código con una flecha circular.', 'Una línea con for repite lo que tiene adentro.')}`, '', true),
+
+    pasoCard(5, 'cian', 'La sangría marca lo que se repite',
+      `<p>Solo se repite lo que tiene <b>sangría</b>. Lo que está pegado a la izquierda se hace <b>una sola vez</b>.</p>
+       <div class="tiles">
+         <div class="t-a"><b>Con sangría</b><pre class="cm-ejemplo">for i in range(2):
+    print("Salto")
+    print("Giro")</pre><span>Salto, Giro, Salto, Giro</span></div>
+         <div class="t-b"><b>Sin sangría</b><pre class="cm-ejemplo">for i in range(2):
+    print("Salto")
+print("Giro")</pre><span>Salto, Salto, Giro</span></div>
+       </div>
+       ${cajaCard('truco', 'Truco', '<p>Antes de ejecutar, tacha con el dedo las líneas que tienen sangría. Esas son las que se repiten.</p>')}`, '', true),
+
+    cajaCard('casa', 'Juega en casa (sin pantalla)', '<p>Inventa una coreografía: «repetir 4 veces: (aplaudir, dar un paso)». Pide a alguien que la haga contigo y que cuente cuántos aplausos y cuántos pasos se dieron en total. ¿Coincide con tu cuenta de veces × acciones?</p>'),
+
+    `<div class="recuerda"><b>Recuerda</b><ul><li>Un bucle repite una acción, o un grupo de acciones, varias veces.</li><li>Total de acciones = veces × acciones del grupo.</li><li>En Python: for i in range(N): repite N veces lo que tiene sangría.</li></ul></div>`
+  ],
+  resumen: [
+    "Un bucle repite una acción, o un grupo de acciones, varias veces.",
+    "Todo bucle tiene dos partes: qué se repite y cuántas veces.",
+    "Para contar acciones: veces × acciones del grupo.",
+    "En Python: for i in range(N): repite N veces lo que tiene sangría.",
+    "Solo se repite lo que tiene sangría; lo demás se hace una sola vez."
   ],
   ejercicios: [
-    {t:"quiz", q:"Quiero dar 6 saltos y después 2 aplausos. ¿Cuál programa es más corto?", o:["Repetir 6 veces: saltar; repetir 2 veces: aplaudir","Saltar, saltar, saltar, saltar, saltar, saltar, aplaudir, aplaudir","Repetir 8 veces: saltar"], a:0},
-    {t:"quiz", q:"¿Cuántos aplausos da: repetir 3 veces: aplaudir, aplaudir?", o:["3","5","6"], a:2},
-    {t:"quiz", q:"¿Cuántos avanzar da el robot con: repetir 3 veces: (avanzar, girar a la derecha)?", o:["3","6","12"], a:0},
-    {t:"quiz", q:"Repetir 2 veces: girar a la derecha. Si el robot empezó mirando arriba, ¿hacia dónde mira al final?", o:["Arriba","Abajo","Izquierda"], a:1},
-    {t:"quiz", q:"Un programa dice: repetir 4 veces: decir hola. Un amigo dice que la computadora dirá 'hola' 4 veces. ¿Tiene razón?", o:["Sí","No, dirá 'hola' una sola vez","No, dirá 'hola' 16 veces"], a:0},
-    {t:"predecir", q:"¿Qué muestra la terminal con este programa?", codigo:'for i in range(3):\n    print("¡Salto!")\nprint("¡Listo!")', o:["¡Salto!\n¡Listo!\n¡Salto!\n¡Listo!\n¡Salto!\n¡Listo!","¡Salto!\n¡Salto!\n¡Salto!\n¡Listo!","¡Salto!\n¡Listo!"], e:"Solo la línea con sangría se repite. ¡Listo! no tiene sangría, así que sale una sola vez, al final."}
+    {t:"quiz", q:"Quiero dar 6 saltos y después 2 aplausos. ¿Cuál programa es más corto?", o:["Repetir 6 veces: saltar; repetir 2 veces: aplaudir","Saltar, saltar, saltar, saltar, saltar, saltar, aplaudir, aplaudir","Repetir 8 veces: saltar"], a:0, e:"Con dos bucles escribes solo dos líneas. La tercera opción haría 8 saltos y ningún aplauso."},
+    {t:"quiz", q:"¿Cuántos aplausos da: repetir 3 veces: (aplaudir, aplaudir)?", o:["3","5","6"], a:2, e:"3 veces × 2 aplausos cada vez = 6 aplausos."},
+    {t:"quiz", q:"La estrella está a 5 casillas en línea recta. Un amigo escribió «repetir 4 veces: avanzar». ¿Qué pasa?", o:["El robot llega a la estrella","El robot se queda una casilla antes","El robot se pasa de la estrella"], a:1, e:"4 pasos no alcanzan para llegar a 5 casillas. Faltó una repetición."},
+    {t:"robot", q:"Nivel 2: sube la escalera hasta la estrella. Se repite un patrón.", inicio:{r:4,c:0,d:0}, meta:{r:2,c:2}, muros:[[2,0],[3,2],[4,1]], pista:"Avanza, gira a la derecha, avanza y gira a la izquierda. Repite ese patrón y termina con avanzar, gira a la derecha, avanzar."},
+    {t:"quiz", q:"¿Cuántos «avanzar» da el robot con: repetir 3 veces: (avanzar, avanzar, girar a la derecha)?", o:["3","6","9"], a:1, e:"3 veces × 2 avanzar cada vez = 6 avanzar."},
+    {t:"clasificar", q:"¿Cuántos saltos da cada programa?", grupos:["4 saltos","6 saltos","8 saltos"], items:[{x:"Repetir 4 veces: saltar",g:0},{x:"Repetir 2 veces: (saltar, saltar)",g:0},{x:"Repetir 2 veces: (saltar, saltar, saltar)",g:1},{x:"Repetir 3 veces: (saltar, saltar)",g:1},{x:"Repetir 8 veces: saltar",g:2},{x:"Repetir 4 veces: (saltar, saltar)",g:2}], e:"Multiplica las veces por los saltos del grupo: 4×1, 2×2, 2×3, 3×2, 8×1 y 4×2."},
+    {t:"emparejar", q:"Une cada palabra con su significado.", pares:[["Bucle","Instrucciones que se repiten varias veces"],["for","La palabra de Python que repite"],["range(4)","Repite 4 veces"],["Sangría","Marca qué líneas se repiten"]], e:"for y range crean el bucle; la sangría dice qué se repite."},
+    {t:"predecir", q:"¿Qué muestra la terminal con este programa?", codigo:'for i in range(3):\n    print("¡Salto!")\nprint("¡Listo!")', o:["¡Salto!\n¡Listo!\n¡Salto!\n¡Listo!\n¡Salto!\n¡Listo!","¡Salto!\n¡Salto!\n¡Salto!\n¡Listo!","¡Salto!\n¡Listo!"], e:"Solo la línea con sangría se repite. ¡Listo! no tiene sangría, así que sale una sola vez, al final."},
+    {t:"vfrazon", q:"¿Verdadero o falso? Si en range(3) cambias el 3 por 100, el programa repite 100 veces sin escribir nada más.", v:true, razones:["El número de range dice cuántas veces se repite","La computadora se cansa y repite menos","Hay que copiar la línea 100 veces"], a:0, e:"El número dentro de range es el de repeticiones. Por eso un bucle ahorra tanto trabajo."}
   ],
   evaluacion: [
-    {q:"Quieres dibujar 10 cuadrados iguales. ¿Qué te conviene más?", o:["Escribir 40 instrucciones una por una","Repetir 10 veces: dibujar un cuadrado","Pedir a alguien que los dibuje"], a:1, e:"Repetir evita escribir lo mismo muchas veces."},
-    {q:"¿Cuántos 'avanzar' hay en: repetir 2 veces: (avanzar, avanzar, girar)?", o:["2","4","6"], a:1, e:"Se repiten 2 veces y cada vez hay 2 avanzar."},
-    {q:"Cambias 'repetir 3 veces: saltar' por 'repetir 3 veces: (saltar, saltar)'. ¿Cuántos saltos hace ahora?", o:["3","6","9"], a:1, e:"3 repeticiones × 2 saltos = 6."},
-    {q:"Repetir 4 veces: (saltar, aplaudir). ¿Cuántos aplausos hay en total?", o:["4","8","2"], a:0, e:"Se repite 4 veces y cada vez hay un aplauso."},
-    {q:"¿Qué instrucción hace lo mismo que 'aplaudir, aplaudir'?", o:["Repetir 2 veces: aplaudir","Repetir 5 veces: caminar","Aplaudir una vez"], a:0, e:"Repetir 2 veces: aplaudir hace dos aplausos."}
+    {q:"Quieres dibujar 10 cuadrados iguales. ¿Qué te conviene más?", o:["Escribir 40 instrucciones una por una","Repetir 10 veces: dibujar un cuadrado","Pedir a alguien que los dibuje"], a:1, e:"Repetir evita escribir lo mismo muchas veces.", pista:"Piensa en qué te ahorra trabajo: escribir lo mismo muchas veces o decir cuántas veces repetirlo.", ref:{id:"paso-1", t:"Paso 1 · Repetir es hacer algo varias veces"}},
+    {q:"¿Cuántos «avanzar» hay en: repetir 2 veces: (avanzar, avanzar, girar)?", o:["2","4","6"], a:1, e:"Se repite 2 veces y cada vez hay 2 avanzar: 2 × 2 = 4.", pista:"Multiplica las veces por los avanzar de un solo grupo, sin contar los giros.", ref:{id:"paso-2", t:"Paso 2 · Qué se repite y cuántas veces"}},
+    {q:"Cambias «repetir 3 veces: saltar» por «repetir 3 veces: (saltar, saltar)». ¿Cuántos saltos hace ahora?", o:["3","6","9"], a:1, e:"3 repeticiones × 2 saltos = 6.", pista:"Usa el truco: veces × acciones del grupo.", ref:{id:"paso-2", t:"Paso 2 · Qué se repite y cuántas veces"}},
+    {q:"En Python: for i in range(5): print(\"Hola\"). ¿Cuántas veces escribe Hola?", o:["1","4","5"], a:2, e:"El número dentro de range es cuántas veces se repite: 5.", pista:"Mira el número que va dentro de range().", ref:{id:"paso-4", t:"Paso 4 · Repetir en Python: for y range"}},
+    {q:"<pre class=\"cm-ejemplo\">for i in range(2):\n    print(\"A\")\nprint(\"B\")</pre>¿Qué muestra la terminal, en orden?", o:["A, A, B","A, B, A, B","A, B"], a:0, e:"Solo print(\"A\") tiene sangría, así que se repite 2 veces. print(\"B\") sale una sola vez, al final.", pista:"Fíjate cuál línea tiene sangría: solo esa se repite.", ref:{id:"paso-5", t:"Paso 5 · La sangría marca lo que se repite"}}
   ]
 },
 {
@@ -426,7 +482,7 @@ const EJEMPLOS = [
   "<p><b>Problema:</b> escribir el algoritmo para dejar lista la mochila. Vamos a construirlo con calma.</p><ol><li><b>¿Qué quiero lograr?</b> Que la mochila esté lista para salir.</li><li><b>Escribo las acciones sueltas:</b> abrir la mochila, meter el cuaderno, cerrar la mochila, ponérmela.</li><li><b>Las ordeno</b> preguntando qué necesita ir antes. No puedo meter el cuaderno con la mochila cerrada, así que abrir va primero.</li><li><b>Reviso:</b> ¿está completo? ¿se entiende? ¿termina? Sí a las tres.</li></ol><p><b>Algoritmo final:</b> 1) Abrir la mochila. 2) Meter el cuaderno. 3) Cerrar la mochila. 4) Ponérmela.</p><p>Si cambio el paso 1 al final, intento meter el cuaderno en una mochila cerrada y el algoritmo falla.</p>",
   "<p><b>Problema:</b> el robot empieza abajo a la izquierda y la estrella está 2 casillas arriba y 1 a la derecha.</p><ol><li>Primero, avanzar 2 veces: sube dos casillas.</li><li>Segundo, girar a la derecha: ahora mira a la derecha.</li><li>Tercero, avanzar 1 vez: llega a la estrella.</li></ol><p><b>Programa:</b> Avanzar, Avanzar, Girar a la derecha, Avanzar.</p>",
   "<p><b>Regla:</b> si el número es mayor que 10, digo «grande»; si no, digo «pequeño». El número de hoy es 7.</p><ol><li>Miro la condición: ¿7 es mayor que 10? No.</li><li>Como la condición es falsa, me voy por el camino del «si no».</li><li>Digo: «pequeño».</li></ol><p>Si el número fuera 12, la condición sería verdadera y diría «grande».</p>",
-  "<p><b>Problema:</b> dar 3 saltos.</p><ol><li>¿Qué se repite? Saltar.</li><li>¿Cuántas veces? 3.</li></ol><p>Con <b>repetir</b> escribimos: <i>repetir 3 veces: saltar</i>. El resultado es: salto, salto, salto.</p>",
+  "<p><b>Problema:</b> aplaudir 4 veces y después decir «¡Gracias!» una sola vez.</p><ol><li>¿Qué se repite? Aplaudir.</li><li>¿Cuántas veces? 4.</li><li>¿Qué se hace una sola vez, al final? Decir «¡Gracias!».</li></ol><p><b>Programa:</b> repetir 4 veces: aplaudir. Después, fuera del bucle, decir «¡Gracias!».</p><p>En Python, el aplauso lleva sangría y «¡Gracias!» no.</p>",
   "<p><b>Problema:</b> ¿tengo chocolate (verdadero) <b>Y</b> tengo galleta (falso)?</p><ol><li>Escribo lo que dice cada parte: verdadero y falso.</li><li>Con <b>Y</b>, las dos partes deben ser verdaderas.</li><li>Una parte es falsa, así que el resultado es <b>falso</b>.</li></ol>",
   "<p><b>Problema:</b> el programa debía girar a la derecha, pero gira a la izquierda y el robot se equivoca.</p><ol><li>Leo los comandos uno por uno.</li><li>Comparo: debía decir derecha, pero dice izquierda.</li><li>Corrijo ese comando y pruebo otra vez.</li></ol>"
 ];
