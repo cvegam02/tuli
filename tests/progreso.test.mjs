@@ -19,7 +19,7 @@ test('la primera vez Tuli pregunta el nombre y después la saluda', () => {
   p.evaluar('guardarNombre("Lucía")');
   assert.doesNotMatch(app(p), /¿Cómo te llamas\?/);
   assert.match(app(p), /Hola, Lucía/);
-  assert.equal(p.elementos.nombreTop.textContent, 'Aprendiz: Lucía');
+  assert.equal(p.elementos.nombreTop.textContent, 'planos de Lucía');
   assert.equal(JSON.parse(p.almacen.get('escuelita-v2')).nombre, 'Lucía');
 });
 

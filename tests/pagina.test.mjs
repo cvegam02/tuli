@@ -35,11 +35,21 @@ test('la página no depende de window.claude ni de la voz', () => {
   for (const s of ["use('sample')", "use('tts')", "use('dictation')", 'htmlTutor', 'enviarTutor', 'PROMPT_TUTOR']) {
     assert.ok(!js.includes(s), 'Todavía aparece: ' + s);
   }
-  assert.ok(!/\.chat\{/.test(html), 'Quedan estilos del chat');
+  const css = readFileSync(fileURLToPath(new URL('../estilos.css', import.meta.url)), 'utf8');
+  assert.ok(!/\.chat\{/.test(html + css), 'Quedan estilos del chat');
 });
 
 test('Tuli da una pista en cada zona y saluda en el tablero', () => {
   assert.equal(constante('TULI_PISTA').length, 7);
   assert.ok(js.includes('tuliHTML(TULI_PISTA[i])'), 'La zona no muestra la pista de Tuli');
   assert.match(js, /\? TULI_HOLA\s*:/, 'El tablero no usa TULI_HOLA');
+});
+
+test('los íconos son SVG con aria-hidden y existen todos los que usa la página', () => {
+  const ini = js.indexOf('const ICONOS = {');
+  assert.ok(ini >= 0, 'No encontré ICONOS');
+  const usados = [...js.matchAll(/icono\('([a-z-]+)'/g)].map(m => m[1]);
+  const definidos = [...js.slice(ini, js.indexOf('\n};', ini)).matchAll(/^\s*'?([a-z-]+)'?\s*:/gm)].map(m => m[1]);
+  for (const u of usados) assert.ok(definidos.includes(u), 'Falta el ícono ' + u);
+  assert.match(js, /function icono\(nombre, clase = ''\)\{\s*return `<svg[^`]*aria-hidden="true"/);
 });
