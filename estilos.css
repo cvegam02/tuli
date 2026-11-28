@@ -2,7 +2,7 @@
 :root{
   --plano:#26306E; --plano-linea:#3A4590; --plano-sombra:#0E1440;
   --papel:#F7F4EC; --tinta:#1F2A44; --cobre:#A3552B; --cobre-hondo:#6E3519;
-  --cian:#3FE0EE; --oro:#FFD27A; --lavanda:#A3ACE6; --bien:#17704C; --mal:#C2412B;
+  --cian:#3FE0EE; --oro:#FFD27A; --lavanda:#CDD2F4; --bien:#17704C; --mal:#C2412B;
   --gris-papel:#5A6380; --linea-papel:#D9D4C7;
   --f-titulo:'Grandstander',system-ui,sans-serif;
   --f-texto:'Lexend',system-ui,sans-serif;
@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;background-color:var(--plano);
-  background-image:linear-gradient(var(--plano-linea) 1px,transparent 1px),linear-gradient(90deg,var(--plano-linea) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
   background-size:24px 24px;color:var(--papel);font-family:var(--f-texto);font-size:17px;line-height:1.5}
 h1,h2,h3{font-family:var(--f-titulo);font-weight:800;line-height:1.15;margin:0 0 8px}
 h1{font-size:22px} h2{font-size:28px} h3{font-size:20px}
@@ -42,7 +42,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 72px}
 .hoja.ladeada{transform:rotate(-.7deg)}
 .hoja.ladeada.der{transform:rotate(.6deg)}
 .nota-mano{font-family:var(--f-nota);font-weight:500;color:var(--cobre);font-size:16px;margin:0 0 2px}
-.plano-nota{font-family:var(--f-nota);color:var(--oro);font-size:16px}
+.plano-nota{font-family:var(--f-nota);font-weight:700;color:var(--oro);font-size:17px}
 .relato{color:var(--gris-papel)}
 .num{font-family:var(--f-nota);color:var(--cobre);font-size:15px;margin-bottom:2px}
 .ej{border-left:4px solid var(--cian);background:#fff;padding:10px 14px;margin:10px 0}
@@ -85,12 +85,12 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 72px}
 .tablero{display:grid;gap:28px}
 @media (min-width:900px){.tablero{grid-template-columns:1.1fr 1fr;align-items:start}}
 .saludo{font-size:34px;color:#fff;margin:0}
-.dice-tuli{font-family:var(--f-nota);color:var(--lavanda);margin:4px 0 8px;max-width:46ch}
+.dice-tuli{color:var(--lavanda);font-size:18px;margin:4px 0 8px;max-width:46ch}
 .plano-tuli{position:relative}
 .tuli-lienzo{position:relative;width:min(100%,340px);margin:0 auto}
 .tuli-svg{width:180px;height:auto;display:block}
 .tuli-svg.grande{width:100%}
-.nota-plano{position:absolute;display:inline-flex;align-items:center;gap:4px;font-family:var(--f-nota);font-size:15px;white-space:nowrap;color:var(--papel)}
+.nota-plano{position:absolute;display:inline-flex;align-items:center;gap:4px;font-family:var(--f-nota);font-weight:700;font-size:15px;white-space:nowrap;color:var(--papel)}
 .nota-plano::after{content:"";width:56px;border-top:2px solid currentColor}
 .np-txt{display:inline-flex;align-items:center;gap:4px;background:var(--plano);padding:1px 6px;border-radius:6px}
 .nota-plano.izq{transform:translate(-100%,-50%)}
@@ -120,7 +120,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 72px}
 .zona{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;text-align:left;font:inherit;cursor:pointer;background:var(--papel);color:var(--tinta);border:0;box-shadow:var(--sombra-hoja);border-radius:3px;transition:transform var(--t-rapido) ease-out}
 .zona:hover{transform:translateX(3px)}
 .zona.actual{box-shadow:var(--sombra-hoja),inset 6px 0 0 var(--cian)}
-.zona.bloq{background:transparent;color:var(--lavanda);box-shadow:none;border:2px dashed var(--plano-linea);cursor:not-allowed}
+.zona.bloq{background:rgba(255,255,255,.05);color:var(--lavanda);box-shadow:none;border:2px dashed var(--lavanda);cursor:not-allowed}
 .zona.bloq:hover{transform:none}
 .zona-n{width:30px;height:30px;flex:0 0 auto;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-titulo);font-weight:800}
 .zona-t{flex:1;display:grid}

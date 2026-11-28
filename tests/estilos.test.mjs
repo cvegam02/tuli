@@ -17,7 +17,7 @@ const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n -
 
 test('el CSS vive en estilos.css y la página lo enlaza', () => {
   assert.ok(!/<style>/.test(html), 'Todavía hay un bloque <style> en index.html');
-  assert.match(html, /<link rel="stylesheet" href="estilos\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="estilos\.css\?v=\d+">/, 'Con versión, para que el navegador no use un CSS viejo');
 });
 
 test('estilos.css define los colores del Plano azul', () => {
@@ -68,4 +68,12 @@ test('el foco del teclado se distingue de la zona actual y se ve sobre papel', (
   assert.doesNotMatch(regla('.zona.actual'), /outline/, 'La zona actual no debe usar el mismo anillo que el foco');
   assert.match(css, /\.charla :focus-visible/);
   assert.match(css, /\.cm-left :focus-visible/);
+});
+
+test('el texto secundario sobre el fondo azul se distingue con claridad (7 a 1)', () => {
+  for (const t of ['lavanda', 'oro', 'papel']) {
+    const r = contraste(tokens[t], tokens.plano);
+    assert.ok(r >= 7, `--${t} sobre --plano: ${r.toFixed(2)}`);
+  }
+  assert.doesNotMatch(css, /body\{[^}]*linear-gradient\(var\(--plano-linea\)/, 'La cuadrícula del fondo debe ser tenue');
 });
