@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=19">
+<link rel="stylesheet" href="estilos.css?v=21">
 </head>
 <body>
 <header class="top">
@@ -1436,15 +1436,13 @@ function abrirCodigo(i){
     <section class="cm-left">
       <div class="cm-lefthead"><span class="nota-mano">${escapar(ZONAS[i])}</span><button class="btn sec" onclick="cerrarCodigo()">${icono('cruz')}Cerrar</button></div>
       <h2>Reto de código</h2>
-      <div class="ej"><b>Tu misión:</b> ${escapar(C.mision)}</div>
-      ${C.esperado ? '<p class="esperado-t"><b>Al ejecutar, la terminal debe mostrar:</b></p><pre class="cm-ejemplo cm-esperado">' + escapar(C.esperado) + '</pre>' : ''}
-      <details class="cm-pista"><summary>Ver pista</summary><p>${escapar(C.pista)}</p></details>
+      <div class="cm-mision"><span class="cm-etiq">Tu misión</span><p>${escapar(C.mision)}</p></div>
+      ${C.esperado ? '<div class="cm-meta"><span class="cm-etiq">La terminal debe mostrar</span><ol class="cm-esp" id="esp' + i + '">' + C.esperado.split('\n').map(l => '<li>' + escapar(l) + '</li>').join('') + '</ol></div>' : ''}
+      <details class="cm-ayuda cm-pistabtn"><summary>Ver pista</summary><p>${escapar(C.pista)}</p></details>
       ${/^\s*#/m.test(C.inicial) ? '<p class="nota-com"><b>Nota:</b> las líneas que empiezan con # son <b>comentarios</b>. La computadora las ignora: son solo notas para ti.</p>' : ''}
       ${C.tipo === 'robot' ? '<div class="grid cm-grid" id="gc' + i + '">' + gridHTML(ex, null) + '</div>' : ''}
-      <h3>Consejos</h3>
-      <ul class="cm-tips">${A.consejos.map(t => '<li>' + escapar(t) + '</li>').join('')}</ul>
-      <h3>Ejemplo</h3>
-      <pre class="cm-ejemplo">${escapar(A.ejemplo)}</pre>
+      <details class="cm-ayuda"><summary>Consejos</summary><ul class="cm-tips">${A.consejos.map(t => '<li>' + escapar(t) + '</li>').join('')}</ul></details>
+      <details class="cm-ayuda" open><summary>Ejemplo</summary><pre class="cm-ejemplo">${escapar(A.ejemplo)}</pre></details>
       <div class="cm-continuar" id="cmcont${i}"></div>
     </section>
     <section class="cm-right">
@@ -1740,6 +1738,13 @@ function codTecla(i, k){
   }).catch(() => {});
 }
 function codPintar(i, rb){ const el = $('gc'+i); if (el) el.innerHTML = gridHTML(UNIDADES[i].ejercicios[0], rb); }
+/* Marca con una palomita cada línea esperada que ya coincide con la terminal */
+function marcarEsperado(i, texto){
+  const ol = $('esp' + i);
+  if (!ol || !ol.children) return;
+  const salida = String(texto || '').split('\n').map(l => l.trim());
+  Array.from(ol.children).forEach((li, k) => { li.className = salida[k] !== undefined && salida[k] === li.textContent.trim() ? 'ok' : ''; });
+}
 function codReset(i){
   codEdit[i] = CODIGOS[i].inicial;
   const v = editores[i];
@@ -1747,6 +1752,7 @@ function codReset(i){
   const ed = $('ed'+i); if (ed) ed.value = CODIGOS[i].inicial;
   codRevisar(i);
   const t = $('term'+i); if (t) t.textContent = '';
+  marcarEsperado(i, '');
   const f = $('cfb'+i); if (f) f.innerHTML = '';
   limpiarPista(i);
   if (CODIGOS[i].tipo === 'robot') codPintar(i, null);
@@ -1852,6 +1858,7 @@ async function codRun(i){
   limpiarPista(i);
   const r = pyRun(codigo);
   const texto = r.out.join('\n').trim();
+  marcarEsperado(i, texto);
   if (r.error){
     term.textContent = (texto ? texto + '\n' : '') + r.error;
     return fallo('Hay un error. Léelo en la terminal y corrígelo.',
